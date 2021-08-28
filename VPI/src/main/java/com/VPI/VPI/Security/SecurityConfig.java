@@ -51,11 +51,6 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     }
     }
 
-   /*
-   @Bean
-   public org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder bCryptPasswordEncoder(){
-       return new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder();
-   }
-*/
+
 
 }
