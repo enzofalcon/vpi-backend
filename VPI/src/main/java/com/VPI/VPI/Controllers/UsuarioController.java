@@ -1,17 +1,15 @@
 package com.VPI.VPI.Controllers;
 
 
-import com.VPI.VPI.Models.UsuarioModel;
+import com.VPI.VPI.Entities.UsuarioEntity;
 import com.VPI.VPI.Services.UsuarioService;
 import io.swagger.annotations.Api;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.security.Principal;
 import java.util.List;
 
 //@PreAuthorize("authenticated")//seguridad basica del controlador
@@ -35,31 +33,18 @@ public class UsuarioController {
         return ("<h1> Welcome Admin</h1>");
     }
 
-
-
-    @PreAuthorize("authenticated")
-    @GetMapping("/GetLogeado")
-    public Principal user(Principal user) {
-        return user;
+    @GetMapping("/Home")
+    public String HomePage(){
+        return ("<h1> Home</h1>");
     }
+
 
     @PreAuthorize("hasAuthority('UAdmin') OR hasAuthority('Restaurant')")
     @GetMapping("/GetAll")
-    public List<UsuarioModel> getAllUsuarios() {
+    public List<UsuarioEntity> getAllUsuarios() {
         return usuarioService.getAllUsuarios();
     }
 
-
-    @PostMapping("/CrearUsuario")
-    public UsuarioModel createUsuario(UsuarioModel usuario) {
-        return usuarioService.createUsuario(usuario);
-    }
-
-    /* @PostMapping("/employees")
-    public Employee createEmployee(@Valid @RequestBody Employee employee) {
-
-        return employeeRepository.save(employee);
-    }*/
    
 /*
     @RequestMapping(method = RequestMethod.GET, value = "/employees/{id}")

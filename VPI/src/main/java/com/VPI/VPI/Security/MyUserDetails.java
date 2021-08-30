@@ -1,6 +1,6 @@
 package com.VPI.VPI.Security;
 
-import com.VPI.VPI.Models.UsuarioModel;
+import com.VPI.VPI.Entities.UsuarioEntity;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -17,7 +17,7 @@ public class MyUserDetails implements UserDetails {
     private boolean active;
     private List<GrantedAuthority> authorities;
 
-    public MyUserDetails(UsuarioModel user) {
+    public MyUserDetails(UsuarioEntity user) {
         this.email = user.getEmail();
         this.password = user.getPassWord();
         this.active = user.isActive();

@@ -1,15 +1,16 @@
 package com.VPI.VPI.Repositories;
 
-import com.VPI.VPI.Models.UsuarioModel;
+import com.VPI.VPI.Entities.UsuarioEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
 @Repository
-public interface IUsuarioRepository extends JpaRepository<UsuarioModel, String> {
+public interface IUsuarioRepository extends JpaRepository<UsuarioEntity, String> {
 
-   Optional<UsuarioModel> findByEmail(String email);
+   Optional<UsuarioEntity> findByEmail(String email);
+   Boolean existsByEmail(String  email);
 
 }
 

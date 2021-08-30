@@ -1,6 +1,6 @@
 package com.VPI.VPI;
 
-import com.VPI.VPI.Models.UsuarioModel;
+import com.VPI.VPI.Entities.UsuarioEntity;
 import com.VPI.VPI.Repositories.IUsuarioRepository;
 import com.VPI.VPI.Services.IUsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +22,7 @@ public class VpiApplication {
 
 
 	@PostConstruct
-	public UsuarioModel createUsuarioAFuego() {
+	public UsuarioEntity createUsuarioAFuego() {
 		System.out.println("User: admin Pass: 1234");
 		return usuarioService.createUsuarioAFuego();
 

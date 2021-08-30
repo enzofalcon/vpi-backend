@@ -1,7 +1,7 @@
 package com.VPI.VPI.Services;
 
 
-import com.VPI.VPI.Models.UsuarioModel;
+import com.VPI.VPI.Entities.UsuarioEntity;
 import com.VPI.VPI.Repositories.IUsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -19,42 +19,45 @@ public class UsuarioService implements IUsuarioService {
     private PasswordEncoder passwordEncoder;
 
 
-    public List<UsuarioModel> getAllUsuarios() {
+    public List<UsuarioEntity> getAllUsuarios() {
 
         return usuarioRepository.findAll();
     }
 
 
-    public UsuarioModel createUsuario( UsuarioModel usuario) {
+    public UsuarioEntity createUsuario(UsuarioEntity usuario) {
         String pass = usuario.getPassWord();
         String passEncript = passwordEncoder.encode(pass);
 
-        UsuarioModel usuarioModel = new UsuarioModel();
-        usuarioModel.setEmail(usuario.getEmail());
-        usuarioModel.setPassWord(passEncript);
-        usuarioModel.setFirstName(usuario.getFirstName());
-        usuarioModel.setLastName(usuario.getLastName());
-        usuarioModel.setActive(true);
-        usuarioModel.setRol(usuario.getRol());
+        UsuarioEntity usuarioEntity = new UsuarioEntity();
+        usuarioEntity.setEmail(usuario.getEmail());
+        usuarioEntity.setPassWord(passEncript);
+        usuarioEntity.setNombre(usuario.getNombre());
+        usuarioEntity.setApellido(usuario.getApellido());
+        usuarioEntity.setActive(true);
+        usuarioEntity.setRol(usuario.getRol());
 
-        //return usuarioRepository.save(usuarioModel);
-
-        return usuarioRepository.save(usuarioModel);
+        return usuarioRepository.save(usuarioEntity);
     }
 
-    public UsuarioModel createUsuarioAFuego( ) {
+    public UsuarioEntity createUsuarioAFuego( ) {
         String pass = "1234";
         String passEncript = passwordEncoder.encode(pass);
 
-        UsuarioModel usuarioModel = new UsuarioModel();
-        usuarioModel.setEmail("Admin");
-        usuarioModel.setPassWord(passEncript);
-        usuarioModel.setFirstName("Admin");
-        usuarioModel.setLastName("Admin");
-        usuarioModel.setActive(true);
-        usuarioModel.setRol(UsuarioModel.Rol.Admin);
+        UsuarioEntity usuarioEntity = new UsuarioEntity();
+        usuarioEntity.setEmail("Admin");
+        usuarioEntity.setPassWord(passEncript);
+        usuarioEntity.setNombre("Admin");
+        usuarioEntity.setApellido("Admin");
+        usuarioEntity.setActive(true);
+        usuarioEntity.setRol(UsuarioEntity.Rol.Admin);
 
-        return usuarioRepository.save(usuarioModel);
+        return usuarioRepository.save(usuarioEntity);
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return usuarioRepository.existsByEmail(email);
     }
 
 

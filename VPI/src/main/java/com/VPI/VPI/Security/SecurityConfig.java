@@ -1,18 +1,23 @@
 package com.VPI.VPI.Security;
 
 
+import com.VPI.VPI.Security.Jwt.JwtEntryPoint;
+import com.VPI.VPI.Security.Jwt.JwtRequestFilter;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
@@ -21,6 +26,13 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Autowired
     UserDetailsService userDetailsServiceImpl;
+    @Autowired
+    private JwtEntryPoint jwtEntryPoint;
+    @Bean
+    public JwtRequestFilter jwtRequestFilter(){
+        return  new JwtRequestFilter();
+    }
+
 
 
 
@@ -35,20 +47,44 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     }
 
+    private static final String[] AUTH_WHITELIST = {
+            "/v2/api-docs",
+            "/swagger-resources",
+            "/swagger-resources/**",
+            "/swagger-ui.html#/",
+            "/swagger-ui.html",
+            "/usuarios/Home",
+            "/swagger-ui/**",
+            "/auth/**",
+    };
+
+
 
     @Override
-    protected void configure(HttpSecurity http) throws Exception {{
-        http.authorizeRequests()
-            .antMatchers("/index.html", "/", "/home", "/login").permitAll()//acceso sin login
+    protected void configure(HttpSecurity http) throws Exception {
+        http.cors().and().csrf().disable().authorizeRequests()
+            .antMatchers(AUTH_WHITELIST).permitAll()//acceso sin login
             .anyRequest().authenticated()
-            .and().formLogin()
-           // .and().csrf().disable();//habilita los post sin token (formularios falcificados)
-            .and().csrf()//falsificacion de solicitudes entre sitios
-                .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse());
-            /*ver prePostEnabled para limitar el acceso a los recursos*/
+                .and().sessionManagement()
+                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)//spring security no maneja sesiones
+                .and()
+                .exceptionHandling().authenticationEntryPoint(jwtEntryPoint);
+
+        http.addFilterBefore(jwtRequestFilter(), UsernamePasswordAuthenticationFilter.class);
+
 
 
     }
+
+    @Override
+    @Bean
+    public AuthenticationManager authenticationManager() throws  Exception{
+        return super.authenticationManager();
+    }
+
+    @Bean
+    public ModelMapper modelMapper() {
+        return new ModelMapper();
     }
 
 
