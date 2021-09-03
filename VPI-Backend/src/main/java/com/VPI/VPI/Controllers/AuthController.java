@@ -68,8 +68,10 @@ public class AuthController {
 
         UsuarioEntity usuarioEntity = mapToEntity(usuario);
          usuarioService.createUsuario(usuarioEntity);
-        return new ResponseEntity(("Usuario guardado"), HttpStatus.CREATED);
+        return new ResponseEntity(HttpStatus.OK);
     }
+
+
 
 
     @PostMapping("/Login")

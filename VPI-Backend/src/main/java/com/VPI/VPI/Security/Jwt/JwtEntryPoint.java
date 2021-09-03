@@ -13,11 +13,14 @@ import java.io.IOException;
 @Component
 public class JwtEntryPoint implements AuthenticationEntryPoint {
 
+
+
     @Override
-    public void commence(HttpServletRequest httpServletReq, HttpServletResponse httpServletRes,
+    public void commence(HttpServletRequest request, HttpServletResponse response,
                          AuthenticationException e) throws IOException, ServletException {
-        httpServletRes.sendError(HttpServletResponse.SC_UNAUTHORIZED, "No autorizado");
+      response.sendError(HttpServletResponse.SC_UNAUTHORIZED,"No autorizado");
 
 
     }
+
 }

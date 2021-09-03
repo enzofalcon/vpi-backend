@@ -56,19 +56,28 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
             "/usuarios/Home",
             "/swagger-ui/**",
             "/auth/**",
+            "/v2/api-docs",
+            "/configuration/ui",
+            "/swagger-resources/**",
+            "/configuration/security",
+            "/swagger-ui.html",
+            "/webjars/**"
+
     };
 
 
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
-        http.cors().and().csrf().disable().authorizeRequests()
-            .antMatchers(AUTH_WHITELIST).permitAll()//acceso sin login
-            .anyRequest().authenticated()
-                .and().sessionManagement()
-                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)//spring security no maneja sesiones
+        http.cors().and().csrf().disable()
+                .authorizeRequests()
+                .antMatchers(AUTH_WHITELIST).permitAll()//acceso sin login
+                .anyRequest().authenticated()
                 .and()
-                .exceptionHandling().authenticationEntryPoint(jwtEntryPoint);
+                .exceptionHandling().authenticationEntryPoint(jwtEntryPoint)
+                .and().sessionManagement()
+                .sessionCreationPolicy(SessionCreationPolicy.STATELESS);//spring security no maneja sesiones
+
 
         http.addFilterBefore(jwtRequestFilter(), UsernamePasswordAuthenticationFilter.class);
 

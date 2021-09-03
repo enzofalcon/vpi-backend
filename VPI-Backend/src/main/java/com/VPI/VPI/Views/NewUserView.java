@@ -12,11 +12,11 @@ public class NewUserView {
     private String email;
     @NotBlank
     private String password;
-    private Rol rol;
+    private String rol;
 
-    public enum Rol {
+    /*public enum Rol {
         Cliente,Admin, Restaurant;
-    }
+    }*/
 
     public String getNombre() {
         return nombre;
@@ -50,11 +50,11 @@ public class NewUserView {
         this.password = password;
     }
 
-    public Rol getRol() {
+    public String getRol() {
         return rol;
     }
 
-    public void setRol(Rol rol) {
+    public void setRol(String rol) {
         this.rol = rol;
     }
 
