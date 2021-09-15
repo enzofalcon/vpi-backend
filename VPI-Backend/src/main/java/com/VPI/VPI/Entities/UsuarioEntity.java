@@ -15,6 +15,7 @@ public class UsuarioEntity {
     private String apellido;
     private boolean active;
     private Rol rol;
+    private String tokenPassWord;
 
 
 
@@ -89,6 +90,14 @@ public class UsuarioEntity {
         this.active = active;
     }
 
+    @Column(name = "tokenPass")
+    public String getTokenPassWord() {
+        return tokenPassWord;
+    }
+
+    public void setTokenPassWord(String tokenPassWord) {
+        this.tokenPassWord = tokenPassWord;
+    }
 
     @Override
     public String toString() {

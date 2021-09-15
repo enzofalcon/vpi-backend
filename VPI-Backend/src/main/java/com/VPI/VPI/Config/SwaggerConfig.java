@@ -1,4 +1,4 @@
-package com.VPI.VPI;
+package com.VPI.VPI.Config;
 
 import com.google.common.collect.Lists;
 import org.springframework.context.annotation.Bean;

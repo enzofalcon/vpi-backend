@@ -8,6 +8,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 
@@ -36,6 +37,7 @@ public class UsuarioService implements IUsuarioService {
         usuarioEntity.setApellido(usuario.getApellido());
         usuarioEntity.setActive(true);
         usuarioEntity.setRol(usuario.getRol());
+        usuarioEntity.setTokenPassWord(usuario.getTokenPassWord());
 
         return usuarioRepository.save(usuarioEntity);
     }
@@ -58,6 +60,16 @@ public class UsuarioService implements IUsuarioService {
     @Override
     public boolean existsByEmail(String email) {
         return usuarioRepository.existsByEmail(email);
+    }
+
+    @Override
+    public Optional<UsuarioEntity> findByEmail(String email) {
+        return usuarioRepository.findByEmail(email);
+    }
+
+    @Override
+    public Optional<UsuarioEntity> findByTokenPassword(String tokenPassword) {
+        return usuarioRepository.findByTokenPassWord(tokenPassword);
     }
 
 
