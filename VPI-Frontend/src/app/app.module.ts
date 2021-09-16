@@ -19,16 +19,23 @@ import { TokenService } from './service/token.service';
 import { AuthService } from './service/auth.service';
 import { InterceptorService, interceptorProvider } from './service/interceptor/interceptor.service';
 import { AdminComponent } from './admin/admin.component';
+import { ChangePasswordComponent } from './changePassword/change-password/change-password.component';
+import { SendEmailComponent } from './changePassword/send-email/send-email.component';
+
 
 
 @NgModule({
-  declarations: [			
+  declarations: [				
     AppComponent,
     LoginComponent,
     RegistroComponent,
       MenuComponent,
       IndexComponent,
-      AdminComponent
+      AdminComponent,
+      ChangePasswordComponent,
+      SendEmailComponent
+      
+      
    ],
   imports: [
     BrowserModule,

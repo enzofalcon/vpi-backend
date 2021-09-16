@@ -16,6 +16,9 @@
                     <li class="nav-item">
                         <a class="nav-link" routerLink="/registro">Registrarse</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link " routerLink="/sendemail">Recuperar contraseña</a>
+                    </li>
                 </ul>
             </div>
             <div class="card-body mb-4">
@@ -29,13 +32,19 @@
                         <label for="email">Password</label>
                         <input type="password" name="password" id="password" class="form-control" [(ngModel)]="password" required>
                     </div>
+                    <div class="col text-center  mb-3">
+                        <!-- Simple link -->
+                        <a href="#!">Olvido su contraseña?</a>
+                    </div>
+
+
 
                     <button class="btn btn-primary btn-block mb-4" [disabled]="!f.valid">
                             <i class="fas fa-pizza-slice"></i> Iniciar Sesion
                         </button>
 
                 </form>
-                <div *ngIf="f.submitted && isLoginFail" class="alert.lart-danger. mt-3">
+                <div *ngIf="f.submitted " class="alert.lart-danger. mt-3">
                     {{errMsj}}</div>
 
             </div>

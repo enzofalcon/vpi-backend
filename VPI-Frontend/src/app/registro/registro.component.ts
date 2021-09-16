@@ -45,16 +45,16 @@ export class RegistroComponent implements OnInit {
       this.toastr.success('Cuenta creada con exito', '',{
         timeOut: 3000, positionClass: 'toast-top-center'
       });
-
+      console.log(data);
           
         this.router.navigate(['/login']);
       },
       err=>{
         this.errMsj = err.error;
-        this.toastr.error(this.errMsj, 'Error:',{
+        this.toastr.error(this.errMsj, '',{
           timeOut: 3000, positionClass: 'toast-top-center',
         });
-        console.log(err.error);
+        console.log(err);
       }
     );
   }

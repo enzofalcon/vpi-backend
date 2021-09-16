@@ -3,7 +3,9 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  emailChangePassUrl: 'http://localhost:8282/auth/emailChangePassword',
+  changePassUrl: 'http://localhost:8282/auth/changePassword'
 };
 
 /*
