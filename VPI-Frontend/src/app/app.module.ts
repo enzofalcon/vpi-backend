@@ -21,6 +21,14 @@ import { InterceptorService, interceptorProvider } from './service/interceptor/i
 import { AdminComponent } from './admin/admin.component';
 import { ChangePasswordComponent } from './changePassword/change-password/change-password.component';
 import { SendEmailComponent } from './changePassword/send-email/send-email.component';
+import { LoginPantallaComponent } from './Pantallas/login-pantalla/login-pantalla.component';
+import { MenuPantallaComponent } from './Pantallas/menu-pantalla/menu-pantalla.component';
+import { ResetPassPantallaComponent } from './Pantallas/resetPass-Pantalla/resetPass-Pantalla.component';
+import { RegistroPantallaComponent } from './Pantallas/registro-pantalla/registro-pantalla.component';
+import { RegistroAdminPantallaComponent } from './Pantallas/registroAdmin-Pantalla/registroAdmin-Pantalla.component';
+import { ClienteRestaurantesComponent } from './Pantallas/Cliente/clienteRestaurantes/clienteRestaurantes.component';
+import { FooterComponent } from './Pantallas/footer/footer.component';
+import { RestauranteMenuComponent } from './Pantallas/Cliente/restaurante-menu/restaurante-menu.component';
 
 
 
@@ -33,7 +41,15 @@ import { SendEmailComponent } from './changePassword/send-email/send-email.compo
       IndexComponent,
       AdminComponent,
       ChangePasswordComponent,
-      SendEmailComponent
+      SendEmailComponent,
+      LoginPantallaComponent,
+      MenuPantallaComponent,
+      ResetPassPantallaComponent,
+      RegistroPantallaComponent,
+      RegistroAdminPantallaComponent,
+      ClienteRestaurantesComponent,
+      FooterComponent,
+      RestauranteMenuComponent
       
       
    ],

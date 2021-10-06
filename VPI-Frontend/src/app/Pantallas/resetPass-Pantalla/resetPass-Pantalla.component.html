@@ -1,0 +1,40 @@
+<app-menu-pantalla></app-menu-pantalla>
+
+<div class="container d-flex justify-content-center">
+    <div class="card">
+        <div class="card-header">
+            <ul class="nav nav-pills nav-justified mb-3" id="ex1" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link active" style="background-color: #FFA900;">Ingresa una nueva contraseña</a>
+                </li>
+            </ul>
+        </div>
+        <div class="card-body mb-4">
+            <form #f="ngForm" (ngSubmit)="onChangePass()" novalidate>
+
+                <div class="text-center mb-3">
+
+                    <img src="./assets/fondoLogin.png" height="220" alt="..." />
+
+                </div>
+
+
+                <div class="form-outline mb-4">
+                    <input type="password" id="password" name="password" class="form-control" [(ngModel)]="password" required/>
+                    <label class="form-label" for="loginPassword">Contraseña</label>
+                </div>
+
+                <!-- Password input -->
+                <div class="form-outline mb-4">
+                    <input type="password" id="confirmarPassword" name="confirmarPassword" class="form-control" [(ngModel)]="confirmarPassword" required/>
+                    <label class="form-label" for="loginPassword">Repetir Contraseña</label>
+                </div>
+
+                <button class="btn btn-primary btn-block mb-4" style="background-color: #FFA900;" [disabled]="!f.valid">
+                    <i class="fas fa-key"></i> Cambiar contraseña</button>
+
+            </form>
+
+        </div>
+    </div>
+</div>

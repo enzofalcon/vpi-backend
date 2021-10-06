@@ -1,0 +1,350 @@
+<header>
+    <app-menu-pantalla></app-menu-pantalla>
+
+    <div class="container text-center mb-2">
+        <!--Buscador-->
+        <div class="input-group justify-content-center align-items-center text-center mb-2">
+            <div class="form-outline">
+                <input type="search" id="form1" class="form-control" />
+                <label class="form-label" for="form1">Buscar</label>
+            </div>
+            <button type="button" class="btn btn-primary" style="background-color: #f30909;">
+  <i class="fas fa-search"></i>
+  </button>
+        </div>
+        <!--Filtros-->
+        <div class="btn-group justify-content-center align-items-center text-center " role="group mb-4">
+            <button type="button" class="btn btn-outline-warning">Promociones</button>
+            <button type="button" class="btn btn-outline-warning">Mas vendidos</button>
+            <button type="button" class="btn btn-outline-warning">Chivitos</button>
+            <button type="button" class="btn btn-outline-warning">Pizzas</button>
+            <button type="button" class="btn btn-outline-warning">Milanesas</button>
+        </div>
+    </div>
+
+    <!--Restaurante-->
+    <div class="container ">
+        <div class="card ">
+            <div class="justify-content-center align-items-center text-center">
+                <img src="./assets/laPasiva.png" class="card-img-top" height="250" style="max-width: 25rem;" />
+            </div>
+            <div class="card-body ">
+                <p class="card-text">
+                    <i class="fas fa-2x fa-star" style="color: #ff0808"> 3,8 &nbsp; </i>
+                    <i class="fas fa-lg fa-stopwatch"> 30-45 min &nbsp; Envio gratis</i>
+                </p>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+<body>
+
+    <div class="row   ">
+        <div class="col-md-10">
+            <!--Categoria 1-->
+            <div class="container justify-content-center align-items-center text-center">
+                <h3 class="mt-5  text-white" style="background-color: #e92012;">Promociones </h3>
+                <div class="row row-cols-1 row-cols-md-5 g-4  justify-content-center align-items-center text-center ">
+                    <div class="col ">
+                        <div class="card border h-70 border-danger shadow-0 " style="max-width: 15rem;">
+                            <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
+                                <img src="./assets/pizza2.png" height="160" alt="" loading="lazy" data-mdb-toggle="modal" data-mdb-target="#exampleModal" />
+
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">2x1 Pizza </h5>
+                                <p class="card-text">
+                                    Some quick example text to build on the card title and make up the bulk of the card's content.
+                                </p>
+                                <h5 class="card-title">$ 120</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card border h-70 border-danger shadow-0 " style="max-width: 15rem;">
+                            <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
+                                <img src="./assets/muzza.png" height="160" alt="" loading="lazy" />
+                                <a href="#!">
+                                </a>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">2x1 Muzza </h5>
+                                <p class="card-text">
+                                    Some quick example text to build on the card title and make up the bulk of the card's content.
+                                </p>
+                                <h5 class="card-title">$ 230</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card border h-70 border-danger shadow-0 " style="max-width: 15rem;">
+                            <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
+                                <img src="./assets/chivito.png" height="160" alt="" loading="lazy" />
+                                <a href="#!">
+                                </a>
+
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Chivito para 2</h5>
+                                <p class="card-text">
+                                    Some quick example text to build on the card title and make up the bulk of the card's content.
+                                </p>
+                                <h5 class="card-title">$ 600 </h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card border h-70 border-danger shadow-0 " style="max-width: 15rem;">
+                            <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
+                                <img src="./assets/mila.png" height="160" alt="" loading="lazy" />
+                                <a href="#!">
+                                </a>
+
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Milanesa para 2</h5>
+                                <p class="card-text">
+                                    Some quick example text to build on the card title and make up the bulk of the card's content.
+                                </p>
+                                <h5 class="card-title">$ 500 </h5>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!--Categoria 2-->
+            <div class="container text-center mb-3">
+
+                <h3 class="mt-5  text-white" style="background-color: #FFA900;">Pizzas </h3>
+                <div class="row row-cols-1 row-cols-md-5 g-4  justify-content-center align-items-center text-center ">
+                    <div class="col">
+                        <div class="card border h-70 border-warning shadow-0 " style="max-width: 15rem;">
+                            <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
+                                <img src="./assets/pizza2.png" height="160" alt="" loading="lazy" />
+                                <a href="#!">
+
+                                </a>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Pizza(procion) </h5>
+                                <p class="card-text">
+                                    Some quick example text to build on the card title and make up the bulk of the card's content.
+                                </p>
+                                <h5 class="card-title">$ 120</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card border h-70 border-warning shadow-0 " style="max-width: 15rem;">
+                            <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
+                                <img src="./assets/muzza.png" height="160" alt="" loading="lazy" />
+                                <a href="#!">
+                                </a>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">2x1 Pizza </h5>
+                                <p class="card-text">
+                                    Some quick example text to build on the card title and make up the bulk of the card's content.
+                                </p>
+                                <h5 class="card-title">$ 230</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card border h-70 border-warning shadow-0 " style="max-width: 15rem;">
+                            <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
+                                <img src="./assets/faina.png" height="160" alt="" loading="lazy" />
+                                <a href="#!">
+                                </a>
+
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Faina</h5>
+                                <p class="card-text">
+                                    Some quick example text to build on the card title and make up the bulk of the card's content.
+                                </p>
+                                <h5 class="card-title">$ 100 </h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card border h-70 border-warning shadow-0 " style="max-width: 15rem;">
+                            <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
+                                <img src="./assets/pizzeta.png" height="160" alt="" loading="lazy" />
+                                <a href="#!">
+                                </a>
+
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Pizzeta</h5>
+                                <p class="card-text">
+                                    Some quick example text to build on the card title and make up the bulk of the card's content.
+                                </p>
+                                <h5 class="card-title">$ 380 </h5>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Mis Pedidos-->
+        <div class="col-md-2">
+            <div class="container justify-content-center align-items-center text-center mb-3">
+                <h5 class="mt-5  text-white" style="background-color: #FFA900;">Mi pedido </h5>
+                <div class="card  h-70 shadow-0 " style="max-width: 20rem;">
+                    <div class="card-body">
+                        <table class="table " style="max-width: 20rem;">
+                            <thead>
+                                <tr>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>(2)Muzarella</td>
+
+                                    <td>
+                                        <button type="button" class="btn btn-danger btn-sm px-3">
+                                <i class="fas fa-times"></i>
+                              </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>(1)Faina</td>
+
+                                    <td>
+                                        <button type="button" class="btn btn-danger btn-sm px-3">
+                                <i class="fas fa-times"></i>
+                              </button>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                        <a href="#!" class="btn btn-primary" style="background-color: #FFA900;">Finalizar Pedido</a>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog  ">
+            <div class="modal-content justify-content-center align-items-center ">
+                <div class="modal-header">
+
+                    <img src="./assets/pizza2.png" height="220" alt="" loading="lazy" data-mdb-toggle="modal" data-mdb-target="#exampleModal" />
+                </div>
+                <h4 class="card-title">2x1 Pizza </h4>
+                <div class="modal-body  ">
+                    <div class="card  shadow-0 " style="max-width: 30rem;">
+                        <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
+
+                        </div>
+
+                        <div class="card-body justify-content-center align-items-center text-center ">
+
+                            <div class="container-fluid ">
+
+
+                                <div class="col-12 col-m-6 col-lg-7">
+
+
+                                    <div class="input-group mb-3">
+                                        <span class="input-group-text border-0">Unidades</span>
+                                        <span class="input-group-text"> - </span>
+                                        <input type="number" class="form-control" placeholder="1" aria-label="Amount (to the nearest dollar)" />
+                                        <span class="input-group-text">+</span>
+                                    </div>
+                                    <hr/>
+                                    <div class="col-12 col-m-6 col-lg-7">
+                                        <h5 class="card-title">Extras</h5>
+                                        <table class="table">
+                                            <thead>
+
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" />
+                                                        </div>
+                                                    </th>
+                                                    <td>Aceitunas</td>
+                                                    <td>$20 </td>
+
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" />
+                                                        </div>
+                                                    </th>
+                                                    <td>Huevo</td>
+                                                    <td>$30</td>
+
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" />
+                                                        </div>
+                                                    </th>
+                                                    <td>Morron</td>
+                                                    <td>$15</td>
+
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <hr />
+
+                                    <div class="col-12 col-m-6 col-lg-7">
+                                        <h5 class="card-title">Total $ 140</h5>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger btn-rounded btn-lg" data-mdb-dismiss="modal" aria-label="Close">Cerrar</button>
+                    <button type="button" class="btn btn-warning btn-rounded btn-lg">Agregar al pedido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <app-footer></app-footer>
+
+</body>
