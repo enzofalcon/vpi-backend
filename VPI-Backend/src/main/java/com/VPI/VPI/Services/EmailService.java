@@ -1,6 +1,6 @@
 package com.VPI.VPI.Services;
 
-import com.VPI.VPI.Views.EmailView;
+import com.VPI.VPI.Dtos.EmailView;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
@@ -42,7 +42,7 @@ public class EmailService {
 
             Map<String, Object> model = new HashMap<>();
             model.put("userName",emailView.getUserName());
-            model.put("url",urlFront + emailView.getTokenPassword());
+            model.put("url",urlFront + emailView.getPasswordTemporal());
             context.setVariables(model);
 
 

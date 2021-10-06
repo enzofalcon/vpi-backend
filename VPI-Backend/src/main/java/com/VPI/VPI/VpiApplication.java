@@ -1,8 +1,8 @@
 package com.VPI.VPI;
 
-import com.VPI.VPI.Entities.UsuarioEntity;
+import com.VPI.VPI.Entities.AdminEntity;
 import com.VPI.VPI.Repositories.IUsuarioRepository;
-import com.VPI.VPI.Services.IUsuarioService;
+import com.VPI.VPI.Services.IAdminService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -18,19 +18,15 @@ import javax.annotation.PostConstruct;
 public class VpiApplication {
 
 	@Autowired
-	IUsuarioService usuarioService;
+	IAdminService adminService;
 
 
 	@PostConstruct
-	public UsuarioEntity createUsuarioAFuego() {
+	public AdminEntity createAdminAFuego() {
 		System.out.println("User: admin Pass: 1234");
-		return usuarioService.createUsuarioAFuego();
+		return adminService.createAdminAFuego();
 
 	}
-
-
-
-
 
 
 	public static void main(String[] args) {
@@ -40,8 +36,6 @@ public class VpiApplication {
 
 
 	}
-
-
 
 
 

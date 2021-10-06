@@ -14,13 +14,11 @@ public class MyUserDetails implements UserDetails {
 
     private String email;
     private String password;
-    private boolean active;
     private List<GrantedAuthority> authorities;
 
     public MyUserDetails(UsuarioEntity user) {
         this.email = user.getEmail();
         this.password = user.getPassWord();
-        this.active = user.isActive();
         this.authorities = Arrays.stream(user.getRol().toString().split(","))
                 .map(SimpleGrantedAuthority::new)
                 .collect(Collectors.toList());
@@ -58,6 +56,6 @@ public class MyUserDetails implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return active;
+        return true;
     }
 }

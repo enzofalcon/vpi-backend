@@ -1,12 +1,16 @@
-package com.VPI.VPI.Views;
+package com.VPI.VPI.Dtos;
 
+import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
 
-public class LoginView {
-    @NotBlank
+public class NewUserView {
+    @Email
     private String email;
     @NotBlank
     private String password;
+    @NotBlank
+    private String rol;
+
 
     public String getEmail() {
         return email;
@@ -23,5 +27,13 @@ public class LoginView {
     public void setPassword(String password) {
         this.password = password;
     }
-}
 
+    public String getRol() {
+        return rol;
+    }
+
+    public void setRol(String rol) {
+        this.rol = rol;
+    }
+
+}

@@ -12,6 +12,6 @@ public interface IUsuarioService {
     UsuarioEntity createUsuarioAFuego( );
     boolean existsByEmail(String email);
     Optional<UsuarioEntity> findByEmail(String email);
-    Optional<UsuarioEntity> findByTokenPassword(String tokenPassword);
+    Optional<UsuarioEntity> findByPassWordTemporal(String passWordTemporal);
 
 }

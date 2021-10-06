@@ -2,23 +2,21 @@ package com.VPI.VPI.Entities;
 
 
 import javax.persistence.*;
+import java.util.Date;
 
 
 @Entity
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 @Table(name = "usuarios")
 public class UsuarioEntity {
 
     @Id
     private String email;
-    private String passWord;
-    private String nombre;
-    private String apellido;
-    private boolean active;
+    @Enumerated(EnumType.STRING)
     private Rol rol;
-    private String tokenPassWord;
-
-
-
+    private String passWord;
+    private String passwordTemporal;
+    private Date fecha;
 
 
     public enum Rol {
@@ -28,82 +26,49 @@ public class UsuarioEntity {
     public UsuarioEntity() {
 
     }
-    //sin id xq es autogenerado
-    public UsuarioEntity(String nombre, String apellido, String email) {
-         this.nombre = nombre;
-         this.apellido = apellido;
-         this.email = email;
+
+    public UsuarioEntity(String email, Rol rol, String passWord, String passwordTemporal, Date fecha) {
+        this.email = email;
+        this.rol = rol;
+        this.passWord = passWord;
+        this.passwordTemporal = passwordTemporal;
+        this.fecha = fecha;
     }
- 
 
 
     @Column(name = "email", nullable = false)
     public String getEmail() {
         return email;
     }
+    public void setEmail(String email) {
+        this.email = email; }
+
+    @Column(name = "rol")
+    public Rol getRol() {return rol;}
+    public void setRol(Rol rol) {
+        this.rol = rol; }
 
     @Column(name = "password", nullable = false)
     public String getPassWord() {
         return passWord;
     }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
     public void setPassWord(String passWord) {
         this.passWord = passWord;
     }
 
-    @Column(name = "nombre", nullable = false)
-    public String getNombre() {
-        return nombre;
+    @Column(name = "passwordTemporal")
+    public String getPasswordTemporal() {
+        return passwordTemporal;
     }
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
- 
-    @Column(name = "apellido", nullable = false)
-    public String getApellido() {
-        return apellido;
-    }
-    public void setApellido(String apellido) {
-        this.apellido = apellido;
+    public void setPasswordTemporal(String passwordTemporal) {
+        this.passwordTemporal = passwordTemporal;
     }
 
-    @Column(name = "rol")
-    //@Enumerated(EnumType.STRING)
-    public Rol getRol() {
-        return rol;
-    }
+    public Date getFecha() {return fecha;}
+    public void setFecha(Date fecha) {
+        this.fecha = fecha;}
 
-    public void setRol(Rol rol) {
-        this.rol = rol;
-    }
 
-    @Column(name = "active")
-    public boolean isActive() {
-        return active;
-    }
-
-    public void setActive(boolean active) {
-        this.active = active;
-    }
-
-    @Column(name = "tokenPass")
-    public String getTokenPassWord() {
-        return tokenPassWord;
-    }
-
-    public void setTokenPassWord(String tokenPassWord) {
-        this.tokenPassWord = tokenPassWord;
-    }
-
-    @Override
-    public String toString() {
-        return "Usuario [email=" + email + ", nombre=" + nombre + "," +
-                " lastName=" + apellido + ", rol=" +rol +"]";
-    }
     
  
 }

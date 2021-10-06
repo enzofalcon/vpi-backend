@@ -1,4 +1,4 @@
-package com.VPI.VPI.Views;
+package com.VPI.VPI.Dtos;
 
 public class EmailView {
 
@@ -6,17 +6,17 @@ public class EmailView {
     private String mailTo;
     private String subject;
     private String userName;
-    private String tokenPassword;
+    private String passwordTemporal;
 
     public  EmailView() {
     }
 
-    public EmailView(String mailFrom, String mailTo, String subject, String userName, String tokenPassword) {
+    public EmailView(String mailFrom, String mailTo, String subject, String userName, String passwordTemporal) {
         this.mailFrom = mailFrom;
         this.mailTo = mailTo;
         this.subject = subject;
         this.userName = userName;
-        this.tokenPassword = tokenPassword;
+        this.passwordTemporal = passwordTemporal;
     }
 
     public String getMailFrom() {
@@ -51,11 +51,11 @@ public class EmailView {
         this.userName = userName;
     }
 
-    public String getTokenPassword() {
-        return tokenPassword;
+    public String getPasswordTemporal() {
+        return passwordTemporal;
     }
 
-    public void setTokenPassword(String tokenPassword) {
-        this.tokenPassword = tokenPassword;
+    public void setPasswordTemporal(String passwordTemporal) {
+        this.passwordTemporal = passwordTemporal;
     }
 }

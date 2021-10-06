@@ -11,7 +11,7 @@ public interface IUsuarioRepository extends JpaRepository<UsuarioEntity, String>
 
    Optional<UsuarioEntity> findByEmail(String email);
    Boolean existsByEmail(String  email);
-   Optional<UsuarioEntity> findByTokenPassWord(String tokenPassWord);
+   Optional<UsuarioEntity> findByPasswordTemporal(String passwordTemporal);
 
 
 }

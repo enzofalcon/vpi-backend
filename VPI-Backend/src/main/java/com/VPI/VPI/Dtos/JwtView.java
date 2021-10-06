@@ -1,4 +1,4 @@
-package com.VPI.VPI.Views;
+package com.VPI.VPI.Dtos;
 
 import org.springframework.security.core.GrantedAuthority;
 

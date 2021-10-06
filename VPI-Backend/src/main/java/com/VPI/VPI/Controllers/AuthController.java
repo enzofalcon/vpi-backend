@@ -6,7 +6,7 @@ import com.VPI.VPI.Security.MyUserDetails;
 import com.VPI.VPI.Security.UserDetailsServiceImpl;
 import com.VPI.VPI.Services.EmailService;
 import com.VPI.VPI.Services.UsuarioService;
-import com.VPI.VPI.Views.*;
+import com.VPI.VPI.Dtos.*;
 import io.swagger.annotations.Api;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -105,24 +105,24 @@ public class AuthController {
         return new ResponseEntity("Correo enviado con exito", HttpStatus.OK);
     }
 
-    @PostMapping("/recuperarContraseña")
+    @PostMapping("/emailChangePassword")
     public ResponseEntity<?> sendEmailTemplate(@RequestBody EmailView emailView){
         Optional<UsuarioEntity> usuarioOpt = usuarioService.findByEmail(emailView.getMailTo());
         if(!usuarioOpt.isPresent())
-            return new ResponseEntity("No existe nigun usuario con el correo ingresado", HttpStatus.NOT_FOUND);
+            return new ResponseEntity("No existe ningun usuario con el correo ingresado", HttpStatus.BAD_REQUEST);
 
         UsuarioEntity usuario = usuarioOpt.get();
         emailView.setMailFrom(mailFrom);
         emailView.setMailTo(usuario.getEmail());
         emailView.setSubject("Cambio de contraseña");
-        emailView.setUserName(usuario.getNombre());
+        //emailView.setUserName(usuario.getNombre());
         UUID uuid = UUID.randomUUID();
-        String tokenPassword = uuid.toString();
-        emailView.setTokenPassword(tokenPassword);
-        usuario.setTokenPassWord(tokenPassword);
+        String passwordTemporal = uuid.toString();
+        emailView.setPasswordTemporal(passwordTemporal);
+        usuario.setPasswordTemporal(passwordTemporal);
         usuarioService.createUsuario(usuario);
         emailService.sendEmailTemplate(emailView);
-        return new ResponseEntity("Correo enviado con exito", HttpStatus.OK);
+        return new ResponseEntity(HttpStatus.OK);
     }
 
     @PostMapping("/changePassword")
@@ -131,17 +131,17 @@ public class AuthController {
             return new ResponseEntity("Campos mal ingresados", HttpStatus.BAD_REQUEST);
         if(!changePassView.getPassword().equals(changePassView.getConfirmPass()))
             return new ResponseEntity("Las contraseñas no coinciden", HttpStatus.BAD_REQUEST);
-        Optional<UsuarioEntity>  usuarioOpt = usuarioService.findByTokenPassword(changePassView.getTokenPassword());
+        Optional<UsuarioEntity>  usuarioOpt = usuarioService.findByPassWordTemporal(changePassView.getPasswordTemporal());
         if(!usuarioOpt.isPresent())
             return new ResponseEntity("No existe ningun usuario con estas credenciales", HttpStatus.NOT_FOUND);
 
         UsuarioEntity usuario = usuarioOpt.get();
-        //String newPassword = passwordEncoder.encode(changePassView.getPassword());
+
         usuario.setPassWord(changePassView.getPassword());
-        usuario.setTokenPassWord(null);
+        usuario.setPasswordTemporal(null);
         usuarioService.createUsuario(usuario);
 
-        return new ResponseEntity("Contraseña actualizada", HttpStatus.OK);
+        return new ResponseEntity(HttpStatus.OK);
 
     }
 

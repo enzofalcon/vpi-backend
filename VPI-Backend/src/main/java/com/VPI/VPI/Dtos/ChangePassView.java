@@ -1,4 +1,4 @@
-package com.VPI.VPI.Views;
+package com.VPI.VPI.Dtos;
 
 import javax.validation.constraints.NotBlank;
 
@@ -9,15 +9,15 @@ public class ChangePassView {
     @NotBlank
     private String confirmPass;
     @NotBlank
-    private String tokenPassword;
+    private String passwordTemporal;
 
     public ChangePassView() {
     }
 
-    public ChangePassView(String password, String confirmPass, String tokenPassword) {
+    public ChangePassView(String password, String confirmPass, String passwordTemporal) {
         this.password = password;
         this.confirmPass = confirmPass;
-        this.tokenPassword = tokenPassword;
+        this.passwordTemporal = passwordTemporal;
     }
 
     public String getPassword() {
@@ -36,11 +36,11 @@ public class ChangePassView {
         this.confirmPass = confirmPass;
     }
 
-    public String getTokenPassword() {
-        return tokenPassword;
+    public String getPasswordTemporal() {
+        return passwordTemporal;
     }
 
-    public void setTokenPassword(String tokenPassword) {
-        this.tokenPassword = tokenPassword;
+    public void setPasswordTemporal(String passwordTemporal) {
+        this.passwordTemporal = passwordTemporal;
     }
 }

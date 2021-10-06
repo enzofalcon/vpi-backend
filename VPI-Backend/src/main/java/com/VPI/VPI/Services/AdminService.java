@@ -1,0 +1,78 @@
+package com.VPI.VPI.Services;
+
+
+import com.VPI.VPI.Entities.AdminEntity;
+import com.VPI.VPI.Entities.UsuarioEntity;
+import com.VPI.VPI.Repositories.IAdminRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import java.sql.Date;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+
+public class AdminService implements IAdminService {
+    @Autowired
+    private IAdminRepository adminRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+
+    public List<AdminEntity> getAllAdmins() {
+
+        return adminRepository.findAll();
+    }
+
+    /*   List<AdminEntity> getAllAdmins();
+    AdminEntity createAdmin(AdminEntity admin);
+    AdminEntity createAdminAFuego( );
+    boolean existsByEmail(String email);
+    Optional<AdminEntity> findByEmail(String email);*/
+
+
+    public AdminEntity createAdmin(AdminEntity admin) {
+        String pass = admin.getPassWord();
+        String passEncript = passwordEncoder.encode(pass);
+
+        AdminEntity usuarioEntity = new AdminEntity();
+        usuarioEntity.setEmail(admin.getEmail());
+        usuarioEntity.setPassWord(passEncript);
+        usuarioEntity.setRol(admin.getRol());
+
+        return adminRepository.save(usuarioEntity);
+    }
+
+    public AdminEntity createAdminAFuego( ) {
+        String pass = "1234";
+        String passEncript = passwordEncoder.encode(pass);
+        Date currentSqlDate = new Date(System.currentTimeMillis());
+
+        AdminEntity adminEntity = new AdminEntity();
+        adminEntity.setEmail("Admin");
+        adminEntity.setPassWord(passEncript);
+        adminEntity.setRol(UsuarioEntity.Rol.Admin);
+        adminEntity.setPasswordTemporal(null);
+        adminEntity.setFecha(currentSqlDate);
+
+        return adminRepository.save(adminEntity);
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return adminRepository.existsByEmail(email);
+    }
+
+    @Override
+    public Optional<AdminEntity> findByEmail(String email) {
+        return adminRepository.findByEmail(email);
+    }
+
+
+
+
+    
+}

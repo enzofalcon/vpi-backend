@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.sql.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -33,11 +34,11 @@ public class UsuarioService implements IUsuarioService {
         UsuarioEntity usuarioEntity = new UsuarioEntity();
         usuarioEntity.setEmail(usuario.getEmail());
         usuarioEntity.setPassWord(passEncript);
-        usuarioEntity.setNombre(usuario.getNombre());
-        usuarioEntity.setApellido(usuario.getApellido());
-        usuarioEntity.setActive(true);
+       // usuarioEntity.setNombre(usuario.getNombre());
+        //usuarioEntity.setApellido(usuario.getApellido());
+       // usuarioEntity.setActive(true);
         usuarioEntity.setRol(usuario.getRol());
-        usuarioEntity.setTokenPassWord(usuario.getTokenPassWord());
+        //usuarioEntity.setTokenPassWord(usuario.getTokenPassWord());
 
         return usuarioRepository.save(usuarioEntity);
     }
@@ -45,14 +46,14 @@ public class UsuarioService implements IUsuarioService {
     public UsuarioEntity createUsuarioAFuego( ) {
         String pass = "1234";
         String passEncript = passwordEncoder.encode(pass);
+        Date currentSqlDate = new Date(System.currentTimeMillis());
 
         UsuarioEntity usuarioEntity = new UsuarioEntity();
         usuarioEntity.setEmail("Admin");
         usuarioEntity.setPassWord(passEncript);
-        usuarioEntity.setNombre("Admin");
-        usuarioEntity.setApellido("Admin");
-        usuarioEntity.setActive(true);
         usuarioEntity.setRol(UsuarioEntity.Rol.Admin);
+        usuarioEntity.setPasswordTemporal(null);
+        usuarioEntity.setFecha(currentSqlDate);
 
         return usuarioRepository.save(usuarioEntity);
     }
@@ -68,15 +69,15 @@ public class UsuarioService implements IUsuarioService {
     }
 
     @Override
-    public Optional<UsuarioEntity> findByTokenPassword(String tokenPassword) {
-        return usuarioRepository.findByTokenPassWord(tokenPassword);
+    public Optional<UsuarioEntity> findByPassWordTemporal(String passWordTemporal) {
+        return usuarioRepository.findByPasswordTemporal(passWordTemporal);
     }
 
 
    
 /*
     @RequestMapping(method = RequestMethod.GET, value = "/employees/{id}")
-    public ResponseEntity<Employee> getEmployeeById(@PathVariable(value = "id") Long employeeId)
+    public ResponseEntity<Employee> getEmployeeByIdsq(@PathVariable(value = "id") Long employeeId)
         throws ResourceNotFoundException {
         Employee employee = employeeRepository.findById(employeeId)
           .orElseThrow(() -> new ResourceNotFoundException("Employee not found for this id :: " + employeeId));
