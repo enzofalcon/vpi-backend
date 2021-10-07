@@ -14,11 +14,11 @@ public class ItemEntity {
     public ItemEntity() {
     }
 
-    public ItemEntity(Integer idItem, Integer cantidad, Double precio, MenuEntity menu) {
+    public ItemEntity(Integer idItem, Integer cantidad, Double precio) {
         this.idItem = idItem;
         this.cantidad = cantidad;
         this.precio = precio;
-        this.menu = menu;
+
     }
 
     public Integer getIdItem() {
@@ -45,18 +45,9 @@ public class ItemEntity {
         this.precio = precio;
     }
 
-    public MenuEntity getMenu() {
-        return menu;
-    }
 
-    public void setMenu(MenuEntity menu) {
-        this.menu = menu;
-    }
 
     /*Relaciones*/
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "idMenu",referencedColumnName = "idMenu")
-    private MenuEntity menu;
 
     @ManyToOne
     @JoinColumn(name = "idPedido",referencedColumnName = "idPedido")

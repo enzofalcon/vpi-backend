@@ -27,7 +27,9 @@ public class MenuEntity {
     public MenuEntity() {
     }
 
-    public MenuEntity(Integer idMenu, String nombre, Categoria categoria, Boolean promocion, String descripcion, Double costo, Double descuento, String imagen, RestauranteEntity restaurante, Set<AgregadoEntity> agregados) {
+    public MenuEntity(Integer idMenu, String nombre, Categoria categoria, Boolean promocion,
+                      String descripcion, Double costo, Double descuento, String imagen, RestauranteEntity restaurante,
+                      Set<AgregadoEntity> agregados) {
         this.idMenu = idMenu;
         this.nombre = nombre;
         this.categoria = categoria;
@@ -95,8 +97,7 @@ public class MenuEntity {
     @ManyToMany(mappedBy = "menu")
     private Set<AgregadoEntity> agregados = new HashSet<>();
 
-    @OneToMany(mappedBy = "menu")
-    private Set<ItemEntity> item;
+
 }
 
 
