@@ -107,4 +107,7 @@ public class RestauranteEntity extends UsuarioEntity{
 
     @OneToMany(mappedBy = "restaurante")
     private Set<MenuEntity> menus;
+
+    @OneToMany(mappedBy = "restaurante")
+    private Set<AgregadoEntity> agregado;
 }

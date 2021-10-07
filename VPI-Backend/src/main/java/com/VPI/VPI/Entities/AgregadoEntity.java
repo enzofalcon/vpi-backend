@@ -8,16 +8,26 @@ import java.util.Set;
 @Table(name="Agregados")
 public class AgregadoEntity {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
     private String nombre;
     private Double costo;
 
     public AgregadoEntity() {
     }
 
-    public AgregadoEntity(String nombre, Double costo, Set<MenuEntity> menu) {
+    public AgregadoEntity(Integer id, String nombre, Double costo) {
+        this.id = id;
         this.nombre = nombre;
         this.costo = costo;
-        this.menu = menu;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
     }
 
     public String getNombre() {
@@ -51,4 +61,8 @@ public class AgregadoEntity {
             joinColumns = { @JoinColumn(name = "agregado_id") },
             inverseJoinColumns = { @JoinColumn(name = "menu_id") })
     private Set<MenuEntity> menu = new HashSet<>();
+
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "Restaurante_id", referencedColumnName = "email")
+    private RestauranteEntity restaurante;
 }
