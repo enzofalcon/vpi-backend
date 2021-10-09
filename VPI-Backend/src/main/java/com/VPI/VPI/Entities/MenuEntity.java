@@ -19,10 +19,9 @@ public class MenuEntity {
     private Double descuento;
     private String imagen;
 
-    public enum Categoria {
-        Pizza, Sushi, Empanadas, Saludable, Hamburguesas,
+    public enum Categoria {Pizza, Sushi, Empanadas, Saludable, Hamburguesas,
         Milanesas, Helados, Postres, Vegetariana, Italiana, Pastas,
-        Chivito, Panadería, Parrilla, Vegano, Celiaco, Otros}
+        Chivito, Panadería, Parrilla, Vegano, Celiaco, Otros;}
 
     public MenuEntity() {
     }

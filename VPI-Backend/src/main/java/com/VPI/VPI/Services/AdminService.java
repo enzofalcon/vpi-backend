@@ -27,12 +27,6 @@ public class AdminService implements IAdminService {
         return adminRepository.findAll();
     }
 
-    /*   List<AdminEntity> getAllAdmins();
-    AdminEntity createAdmin(AdminEntity admin);
-    AdminEntity createAdminAFuego( );
-    boolean existsByEmail(String email);
-    Optional<AdminEntity> findByEmail(String email);*/
-
 
     public AdminEntity createAdmin(AdminEntity admin) {
         String pass = admin.getPassWord();
@@ -61,10 +55,6 @@ public class AdminService implements IAdminService {
         return adminRepository.save(adminEntity);
     }
 
-    @Override
-    public boolean existsByEmail(String email) {
-        return adminRepository.existsByEmail(email);
-    }
 
     @Override
     public Optional<AdminEntity> findByEmail(String email) {

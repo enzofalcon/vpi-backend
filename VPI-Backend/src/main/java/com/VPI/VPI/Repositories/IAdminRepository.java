@@ -10,7 +10,6 @@ import java.util.Optional;
 public interface IAdminRepository extends JpaRepository<AdminEntity, String> {
 
    Optional<AdminEntity> findByEmail(String email);
-   Boolean existsByEmail(String  email);
    Optional<AdminEntity> findByPasswordTemporal(String passwordTemporal);
 
 

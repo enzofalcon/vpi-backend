@@ -8,7 +8,6 @@ import java.util.Optional;
 public interface IClienteService {
     List<ClienteEntity> getAllClientes();
     ClienteEntity createCliente(ClienteEntity cliente);
-    boolean existsByEmail(String email);
     Optional<ClienteEntity> findByEmail(String email);
 
 

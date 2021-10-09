@@ -10,7 +10,6 @@ import java.util.Optional;
 public interface IClienteRepository extends JpaRepository<ClienteEntity, String> {
 
    Optional<ClienteEntity> findByEmail(String email);
-   Boolean existsByEmail(String  email);
    Optional<ClienteEntity> findByPasswordTemporal(String passwordTemporal);
 
 

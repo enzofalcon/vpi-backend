@@ -1,12 +1,15 @@
 package com.VPI.VPI.Controllers;
 
 import com.VPI.VPI.Entities.ClienteEntity;
+import com.VPI.VPI.Entities.MenuEntity;
+import com.VPI.VPI.Entities.RestauranteEntity;
 import com.VPI.VPI.Entities.UsuarioEntity;
 import com.VPI.VPI.Security.Jwt.JwtUtil;
 import com.VPI.VPI.Security.MyUserDetails;
 import com.VPI.VPI.Security.UserDetailsServiceImpl;
 import com.VPI.VPI.Services.ClienteService;
 import com.VPI.VPI.Services.EmailService;
+import com.VPI.VPI.Services.RestauranteService;
 import com.VPI.VPI.Services.UsuarioService;
 import com.VPI.VPI.Dtos.*;
 import io.swagger.annotations.Api;
@@ -47,6 +50,8 @@ public class AuthController {
     @Autowired
     ClienteService clienteService;
     @Autowired
+    RestauranteService restauranteService;
+    @Autowired
     private ModelMapper modelMapper;
     @Autowired
     private EmailService emailService;
@@ -63,6 +68,16 @@ public class AuthController {
     private ClienteEntity mapToEntity(NuevoClienteDto clienteDto)  {
         ClienteEntity clienteEntity = modelMapper.map(clienteDto, ClienteEntity.class);
         return clienteEntity;
+    }
+
+    private RestauranteEntity mapToEntity(NuevoRestauranteDto restauranteDto)  {
+        RestauranteEntity restauranteEntity = modelMapper.map(restauranteDto, RestauranteEntity.class);
+        return restauranteEntity;
+    }
+
+    private MenuEntity mapToEntity(NuevoMenuDto menuDto)  {
+        MenuEntity menuEntity = modelMapper.map(menuDto, MenuEntity.class);
+        return menuEntity;
     }
 
 
@@ -86,6 +101,20 @@ public class AuthController {
 
         UsuarioEntity usuarioEntity = mapToEntity(usuario);
          usuarioService.createUsuario(usuarioEntity);
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
+    @PostMapping("/RegistroRestaurante")
+    public ResponseEntity<?> registroRestaurante (@Valid @RequestBody NuevoRestauranteDto restauranteDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        if(usuarioService.existsByEmail(restauranteDto.getEmail())){
+            return new ResponseEntity(("El email ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
+        }
+
+        RestauranteEntity restaurante= mapToEntity(restauranteDto);
+        restauranteService.createRestaurante(restaurante);
         return new ResponseEntity(HttpStatus.OK);
     }
 
@@ -166,6 +195,21 @@ public class AuthController {
 
         return new ResponseEntity(HttpStatus.OK);
 
+    }
+
+    @PostMapping("/altaMenu")
+    public ResponseEntity<?> alltaMenu (@Valid @RequestBody NuevoMenuDto menuDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        if(restauranteService.existsMenu(menuDto.getNombre())){
+            return new ResponseEntity(("El menu ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
+        }
+
+        MenuEntity menu= mapToEntity(menuDto);
+        String idRestaurante = menuDto.getRestaurante();
+        restauranteService.createMenu(menu, idRestaurante);
+        return new ResponseEntity(HttpStatus.OK);
     }
 
 

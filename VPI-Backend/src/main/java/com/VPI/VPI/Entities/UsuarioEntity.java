@@ -20,7 +20,7 @@ public class UsuarioEntity {
 
 
     public enum Rol {
-        Cliente,Admin, Restaurant;
+        Cliente,Admin, Restaurante;
     }
 
     public UsuarioEntity() {

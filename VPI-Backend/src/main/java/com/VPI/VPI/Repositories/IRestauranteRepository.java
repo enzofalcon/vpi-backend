@@ -1,0 +1,18 @@
+package com.VPI.VPI.Repositories;
+
+import com.VPI.VPI.Entities.RestauranteEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface IRestauranteRepository extends JpaRepository<RestauranteEntity, String> {
+
+   Optional<RestauranteEntity> findByEmail(String email);
+   Optional<RestauranteEntity> findByPasswordTemporal(String passwordTemporal);
+
+
+}
+
+

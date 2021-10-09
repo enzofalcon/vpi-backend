@@ -49,11 +49,6 @@ public class ClienteService implements IClienteService {
 
 
     @Override
-    public boolean existsByEmail(String email) {
-        return clienteRepository.existsByEmail(email);
-    }
-
-    @Override
     public Optional<ClienteEntity> findByEmail(String email) {
         return clienteRepository.findByEmail(email);
     }

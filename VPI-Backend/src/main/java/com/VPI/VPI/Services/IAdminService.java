@@ -9,7 +9,6 @@ public interface IAdminService {
     List<AdminEntity> getAllAdmins();
     AdminEntity createAdmin(AdminEntity admin);
     AdminEntity createAdminAFuego( );
-    boolean existsByEmail(String email);
     Optional<AdminEntity> findByEmail(String email);
 
 
