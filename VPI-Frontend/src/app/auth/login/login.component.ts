@@ -20,7 +20,7 @@ export class LoginComponent implements OnInit {
   password: string; 
   roles : string[] =[];
   errMsj: string;
-
+  resetearPass = false;
 
   constructor(
     private tokenService : TokenService,
@@ -64,5 +64,12 @@ export class LoginComponent implements OnInit {
       }
     );
   }
+  ResetPass():void{
+    this.resetearPass = true;
+  }
 
 }
+
+
+
+

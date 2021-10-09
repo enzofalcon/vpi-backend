@@ -18,16 +18,13 @@ public class ClienteEntity extends UsuarioEntity{
     public ClienteEntity() {
     }
 
-    public ClienteEntity(String nombre, String apellido, Boolean bloqueado, String celular, String foto, Set<RestauranteEntity> restaurantes, CalificacionEntity calificacion, Set<PedidoEntity> pedido, Set<DireccionEntity> direccion) {
+    public ClienteEntity(String nombre, String apellido, Boolean bloqueado, String celular, String foto) {
         this.nombre = nombre;
         this.apellido = apellido;
         this.bloqueado = bloqueado;
         this.celular = celular;
         this.foto = foto;
-        this.restaurantes = restaurantes;
-        this.calificacion = calificacion;
-        this.pedido = pedido;
-        this.direccion = direccion;
+
     }
 
     @Column(name = "nombre", nullable = false)

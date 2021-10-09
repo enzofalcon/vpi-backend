@@ -1,9 +1,11 @@
 package com.VPI.VPI.Controllers;
 
+import com.VPI.VPI.Entities.ClienteEntity;
 import com.VPI.VPI.Entities.UsuarioEntity;
 import com.VPI.VPI.Security.Jwt.JwtUtil;
 import com.VPI.VPI.Security.MyUserDetails;
 import com.VPI.VPI.Security.UserDetailsServiceImpl;
+import com.VPI.VPI.Services.ClienteService;
 import com.VPI.VPI.Services.EmailService;
 import com.VPI.VPI.Services.UsuarioService;
 import com.VPI.VPI.Dtos.*;
@@ -43,6 +45,8 @@ public class AuthController {
     @Autowired
     UsuarioService usuarioService;
     @Autowired
+    ClienteService clienteService;
+    @Autowired
     private ModelMapper modelMapper;
     @Autowired
     private EmailService emailService;
@@ -54,6 +58,11 @@ public class AuthController {
     private UsuarioEntity mapToEntity(NewUserView newUserView)  {
        UsuarioEntity usuarioEntity = modelMapper.map(newUserView, UsuarioEntity.class);
        return usuarioEntity;
+    }
+
+    private ClienteEntity mapToEntity(NuevoClienteDto clienteDto)  {
+        ClienteEntity clienteEntity = modelMapper.map(clienteDto, ClienteEntity.class);
+        return clienteEntity;
     }
 
 
@@ -77,6 +86,20 @@ public class AuthController {
 
         UsuarioEntity usuarioEntity = mapToEntity(usuario);
          usuarioService.createUsuario(usuarioEntity);
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
+    @PostMapping("/RegistroCliente")
+    public ResponseEntity<?> registroCliente (@Valid @RequestBody NuevoClienteDto clienteDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        if(usuarioService.existsByEmail(clienteDto.getEmail())){
+            return new ResponseEntity(("El email ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
+        }
+
+        ClienteEntity cliente= mapToEntity(clienteDto);
+        clienteService.createCliente(cliente);
         return new ResponseEntity(HttpStatus.OK);
     }
 

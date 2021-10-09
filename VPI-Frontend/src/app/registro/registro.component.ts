@@ -2,8 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../service/auth.service';
 import { TokenService } from '../service/token.service';
-import { UsuarioNuevo } from '../models/usuario/usuario-nuevo';
 import { ToastrService } from 'ngx-toastr';
+import { NuevoCliente } from '../models/Cliente/NuevoCliente';
 
 @Component({
   selector: 'app-registro',
@@ -13,16 +13,19 @@ import { ToastrService } from 'ngx-toastr';
 export class RegistroComponent implements OnInit {
 
  
-  usuarioNuevo : UsuarioNuevo;
+  nuevoCliente : NuevoCliente;
   email: string;
   nombre: string;
   apellido: string;
   password: string; 
-  //roles : string[] =[];
+  celular: string;
+  foto: string;
   errMsj: string;
   isLogged = false;
-  //rol : string;
-  rol = "Cliente";
+  lista: string[]=[];
+  seleccionado: string = "Cliente";
+  capturado: string;
+  cliente: boolean = true;
 
   constructor(
     private tokenService : TokenService,
@@ -33,14 +36,15 @@ export class RegistroComponent implements OnInit {
 
   ngOnInit() {
     if (this.tokenService.getToken()){
-      this.isLogged = true;
-     
+      this.isLogged = true;     
     }
+    this.lista.push("Cliente")
+    this.lista.push("Restaurante")
   }
 
-  onRegister():void{
-    this.usuarioNuevo = new UsuarioNuevo(this.nombre, this.apellido ,this.email, this.password, this.rol);
-    this.authService.nuevo(this.usuarioNuevo).subscribe(
+  onRegisterCliente():void{
+    this.nuevoCliente = new NuevoCliente(this.nombre, this.apellido ,this.email, this.password, this.celular, this.foto);
+    this.authService.registroCliente(this.nuevoCliente).subscribe(
       data=> {
       this.toastr.success('Cuenta creada con exito', '',{
         timeOut: 3000, positionClass: 'toast-top-center'
@@ -59,4 +63,11 @@ export class RegistroComponent implements OnInit {
     );
   }
 
+  capturar() {
+    this.capturado = this.seleccionado;
+    if (this.capturado === "Restaurante")
+      this.cliente = false;
+      else
+      this.cliente = true;
+  }
 }

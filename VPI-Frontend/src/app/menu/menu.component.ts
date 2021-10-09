@@ -10,11 +10,11 @@ import { TokenService } from '../service/token.service';
 export class MenuComponent implements OnInit {
 
   isLogged = false;
-  isAdmin = false;
+  isCliente = false;
   roles : string[];
 
 
-  constructor(private tokenService: TokenService/*, private toastr: ToastrService*/) { }
+  constructor(private tokenService: TokenService) { }
 
   ngOnInit() {
     if(this.tokenService.getToken()){
@@ -23,10 +23,10 @@ export class MenuComponent implements OnInit {
       this.isLogged = false;
     }
 
-    this.roles = this.tokenService.getAuthorities();
+   this.roles = this.tokenService.getAuthorities();
     this.roles.forEach( rol=>{
-      if(rol === 'Admin'){
-        this.isAdmin = true; 
+      if(rol === 'Cliente'){
+        this.isCliente = true; 
       }
     })
 
