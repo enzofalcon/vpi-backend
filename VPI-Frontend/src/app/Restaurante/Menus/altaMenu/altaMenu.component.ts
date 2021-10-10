@@ -4,6 +4,7 @@ import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/service/auth.service';
 import { TokenService } from 'src/app/service/token.service';
 import { NuevoMenu } from '../../../models/Restaurante/NuevoMenu';
+import Stepper from 'bs-stepper';
 
 @Component({
   selector: 'app-altaMenu',
@@ -27,10 +28,12 @@ export class AltaMenuComponent implements OnInit {
   isLogged = false;
   lista: string[]=[];
   opcionSeleccionado: string  = '0';
-  verSeleccion: string        = '';
-  capturado: string;
-  cliente: boolean = true;
- 
+
+  cantMenu: number;
+  isPromo: boolean = false;
+  
+
+
 
   constructor(
     private tokenService : TokenService,
@@ -38,11 +41,9 @@ export class AltaMenuComponent implements OnInit {
     private router : Router,
     private toastr : ToastrService
   ) { }
+  
 
   ngOnInit() {
-   /* if (this.tokenService.getToken()){
-      this.isLogged = true;     
-    }*/
     this.lista.push("Pizza")
     this.lista.push("Sushi")
     this.lista.push("Empanadas")
@@ -63,7 +64,11 @@ export class AltaMenuComponent implements OnInit {
     
     this.promocion = false;
     this.restaurante = localStorage.getItem('idResturante')
+    localStorage.setItem('cantMenu', '0')
+
+    document.getElementById("progressBar").style.width = "0%";
     
+     
   }
 
 
@@ -76,8 +81,25 @@ export class AltaMenuComponent implements OnInit {
         timeOut: 3000, positionClass: 'toast-top-center'
       });
       console.log(data);
-          
-        this.router.navigate(['/menu']);
+      if((this.cantMenu = parseInt(localStorage.getItem('cantMenu')))<2){
+        this.cantMenu++;
+        localStorage.setItem('cantMenu', this.cantMenu.toString());
+        this.router.navigate(['/altaMenu']);
+
+        if(this.cantMenu==1)
+          document.getElementById("progressBar").style.width = "33%";
+          if(this.cantMenu==2)
+          document.getElementById("progressBar").style.width = "66%"; 
+               
+        
+       
+      }  
+      else{
+        document.getElementById("progressBar").style.width = "66%";
+        this.router.navigate(['/index']);
+        localStorage.clear();
+      }
+        
       },
       err=>{
         this.errMsj = err.error;
@@ -91,7 +113,12 @@ export class AltaMenuComponent implements OnInit {
 
   capturar() {
     this.categoria = this.opcionSeleccionado;
-    
-
   }
+  onChange(){
+    if(this.isPromo==false)
+      this.isPromo=true;
+    else
+    this.isPromo=false
+  }
+  
 }
