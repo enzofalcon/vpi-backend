@@ -4,6 +4,7 @@ import { AuthService } from '../service/auth.service';
 import { TokenService } from '../service/token.service';
 import { ToastrService } from 'ngx-toastr';
 import { NuevoCliente } from '../models/Cliente/NuevoCliente';
+import { NuevoRestaurante } from '../models/Restaurante/NuevoRestaurante';
 
 @Component({
   selector: 'app-registro',
@@ -12,7 +13,7 @@ import { NuevoCliente } from '../models/Cliente/NuevoCliente';
 })
 export class RegistroComponent implements OnInit {
 
- 
+ /*Cliente*/
   nuevoCliente : NuevoCliente;
   email: string;
   nombre: string;
@@ -20,6 +21,16 @@ export class RegistroComponent implements OnInit {
   password: string; 
   celular: string;
   foto: string;
+  /*Restaurante*/
+  NuevoRestaurante : NuevoRestaurante;
+  nombreRestaurante: string;
+  nroHabilitacion: string;
+  razonSocial: string;
+  rut: string;
+  direccion: string;
+  descripcionMenues: string;
+  precioEnvio: Number;
+  horario: string;
   errMsj: string;
   isLogged = false;
   lista: string[]=[];
@@ -52,6 +63,29 @@ export class RegistroComponent implements OnInit {
       console.log(data);
           
         this.router.navigate(['/login']);
+      },
+      err=>{
+        this.errMsj = err.error;
+        this.toastr.error(this.errMsj, '',{
+          timeOut: 3000, positionClass: 'toast-top-center',
+        });
+        console.log(err);
+      }
+    );
+  }
+
+  onRegisterRestaurante():void{
+    this.NuevoRestaurante = new NuevoRestaurante(this.email, this.password, this.nombreRestaurante,
+      this.nroHabilitacion, this.razonSocial, this.rut, this.direccion, this.descripcionMenues, this.celular,
+      this.foto, this.precioEnvio, this.horario);
+    this.authService.registroRestaurante(this.NuevoRestaurante).subscribe(
+      data=> {
+      this.toastr.success('Cuenta creada con exito', '',{
+        timeOut: 3000, positionClass: 'toast-top-center'
+      });
+      console.log(data);
+          
+        this.router.navigate(['/menu']);
       },
       err=>{
         this.errMsj = err.error;

@@ -29,6 +29,7 @@ import { RegistroAdminPantallaComponent } from './Pantallas/registroAdmin-Pantal
 import { ClienteRestaurantesComponent } from './Pantallas/Cliente/clienteRestaurantes/clienteRestaurantes.component';
 import { FooterComponent } from './Pantallas/footer/footer.component';
 import { RestauranteMenuComponent } from './Pantallas/Cliente/restaurante-menu/restaurante-menu.component';
+import { AltaMenuComponent } from './Restaurante/Menus/altaMenu/altaMenu.component';
 
 
 
@@ -49,7 +50,9 @@ import { RestauranteMenuComponent } from './Pantallas/Cliente/restaurante-menu/r
       RegistroAdminPantallaComponent,
       ClienteRestaurantesComponent,
       FooterComponent,
-      RestauranteMenuComponent
+      RestauranteMenuComponent,
+      AltaMenuComponent
+      
       
       
    ],

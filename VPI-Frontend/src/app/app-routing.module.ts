@@ -13,6 +13,7 @@ import { RegistroPantallaComponent } from './Pantallas/registro-pantalla/registr
 import { RegistroAdminPantallaComponent } from './Pantallas/registroAdmin-Pantalla/registroAdmin-Pantalla.component';
 import { ClienteRestaurantesComponent } from './Pantallas/Cliente/clienteRestaurantes/clienteRestaurantes.component';
 import { RestauranteMenuComponent } from './Pantallas/Cliente/restaurante-menu/restaurante-menu.component';
+import { AltaMenuComponent } from './Restaurante/Menus/altaMenu/altaMenu.component';
 
 
 
@@ -32,6 +33,7 @@ const routes: Routes = [
   {path: 'registro', component: RegistroComponent},
   {path: 'sendemail', component: SendEmailComponent},
   {path: 'changePassword/:tokenPassword', component: ChangePasswordComponent},
+  {path: 'altaMenu', component: AltaMenuComponent},
   {path: 'admin', component: AdminComponent, canActivate: [guard], data:{expectedRol: ['Admin']}},
   {path: '**', redirectTo: '', pathMatch: 'full'}
 ];

@@ -5,6 +5,8 @@ import { Observable } from 'rxjs';
 import { UsuarioLogin } from '../models/usuario/usuario-login';
 import { JwtDto } from '../models/usuario/jwt-dto';
 import { NuevoCliente } from '../models/Cliente/NuevoCliente';
+import { NuevoRestaurante } from '../models/Restaurante/NuevoRestaurante';
+import { NuevoMenu } from '../models/Restaurante/NuevoMenu';
 
 @Injectable({
   providedIn: 'root'
@@ -25,6 +27,14 @@ public registroCliente(nuevoCliente: NuevoCliente): Observable<NuevoCliente>{
 
 public login(usuarioLogin: UsuarioLogin): Observable<JwtDto>{
   return this.httpClient.post<JwtDto>(this.authURL + 'Login', usuarioLogin);
+}
+
+public registroRestaurante(nuevoRestaurante: NuevoRestaurante): Observable<NuevoRestaurante>{
+  return this.httpClient.post<NuevoRestaurante>(this.authURL + 'RegistroRestaurante', nuevoRestaurante);
+}
+
+public altaMenu(nuevoMenu: NuevoMenu): Observable<NuevoMenu>{
+  return this.httpClient.post<NuevoMenu>(this.authURL + 'altaMenu', nuevoMenu);
 }
 
 }
