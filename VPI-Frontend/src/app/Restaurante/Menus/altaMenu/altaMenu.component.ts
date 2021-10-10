@@ -14,7 +14,7 @@ export class AltaMenuComponent implements OnInit {
 
   
   nuevoMenu : NuevoMenu;
-  Restaurante_id: string;
+  restaurante: string;
   nombre: string;
   categoria: string;
   promocion: boolean;
@@ -30,7 +30,7 @@ export class AltaMenuComponent implements OnInit {
   verSeleccion: string        = '';
   capturado: string;
   cliente: boolean = true;
-  datos;
+ 
 
   constructor(
     private tokenService : TokenService,
@@ -61,12 +61,14 @@ export class AltaMenuComponent implements OnInit {
     this.lista.push("Celiaco")
     this.lista.push("Otros")
     
-    this.datos=["Pizza", "Sushi"]
+    this.promocion = false;
+    this.restaurante = localStorage.getItem('idResturante')
+    
   }
 
 
   onRegisterMenu():void{
-    this.nuevoMenu = new NuevoMenu(this.Restaurante_id, this.nombre, this.categoria, this.promocion, this.descripcion,
+    this.nuevoMenu = new NuevoMenu(this.restaurante, this.nombre, this.categoria, this.promocion, this.descripcion,
       this.costo, this.descuento, this.imagen);
     this.authService.altaMenu(this.nuevoMenu).subscribe(
       data=> {
@@ -88,8 +90,8 @@ export class AltaMenuComponent implements OnInit {
   }
 
   capturar() {
-    this.verSeleccion = this.opcionSeleccionado;
-    //this.categoria = this.seleccionado;
+    this.categoria = this.opcionSeleccionado;
+    
 
   }
 }

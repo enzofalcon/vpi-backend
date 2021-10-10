@@ -84,8 +84,8 @@ export class RegistroComponent implements OnInit {
         timeOut: 3000, positionClass: 'toast-top-center'
       });
       console.log(data);
-          
-        this.router.navigate(['/menu']);
+        localStorage.setItem('idResturante', this.email)  
+        this.router.navigate(['/altaMenu']);
       },
       err=>{
         this.errMsj = err.error;

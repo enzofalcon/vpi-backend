@@ -1,6 +1,6 @@
 export class NuevoMenu {
 
-    Restaurante_id: string;
+    restaurante: string;
     nombre: string;
     categoria: string;
     promocion: boolean;
@@ -11,10 +11,10 @@ export class NuevoMenu {
     
     
 
-    constructor(  Restaurante_id: string, nombre: string, categoria: string, promocion: boolean,
+    constructor(restaurante: string, nombre: string, categoria: string, promocion: boolean,
         descripcion: string, costo: number, descuento: number, imagen: string)
         {
-            this.Restaurante_id = Restaurante_id;
+            this.restaurante = restaurante;
             this.nombre = nombre;
             this.categoria = categoria;
             this.promocion = promocion;

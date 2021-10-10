@@ -3,8 +3,8 @@ package com.VPI.VPI.Dtos;
 import javax.validation.constraints.NotBlank;
 
 public class NuevoMenuDto {
-    @NotBlank
-    private String Restaurante_id;
+
+    private String restaurante;
     @NotBlank
     private String nombre;
     private String categoria;
@@ -16,11 +16,11 @@ public class NuevoMenuDto {
     private String imagen;
 
     public String getRestaurante() {
-        return Restaurante_id;
+        return restaurante;
     }
 
-    public void setRestaurante(String Restaurante_id) {
-        this.Restaurante_id = Restaurante_id;
+    public void setRestaurante(String restaurante) {
+        this.restaurante = restaurante;
     }
 
     public String getNombre() {

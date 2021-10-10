@@ -1,11 +1,14 @@
 package com.VPI.VPI.Services;
 
 
+import com.VPI.VPI.Dtos.NuevoMenuDto;
+import com.VPI.VPI.Dtos.NuevoRestauranteDto;
 import com.VPI.VPI.Entities.ClienteEntity;
 import com.VPI.VPI.Entities.MenuEntity;
 import com.VPI.VPI.Entities.RestauranteEntity;
 import com.VPI.VPI.Repositories.IMenuRepository;
 import com.VPI.VPI.Repositories.IRestauranteRepository;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -21,9 +24,20 @@ public class RestauranteService implements IRestauranteService {
     private IRestauranteRepository restauranteRepository;
     @Autowired
     private IMenuRepository menuRepository;
-
+    @Autowired
+    private ModelMapper modelMapper;
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    private MenuEntity mapToEntity(NuevoMenuDto menuDto)  {
+        MenuEntity menuEntity = modelMapper.map(menuDto, MenuEntity.class);
+        return menuEntity;
+    }
+
+    private RestauranteEntity mapToEntity(NuevoRestauranteDto restauranteDto)  {
+        RestauranteEntity restauranteEntity = modelMapper.map(restauranteDto, RestauranteEntity.class);
+        return restauranteEntity;
+    }
 
 
     public List<RestauranteEntity> getAllClientes() {
@@ -31,7 +45,9 @@ public class RestauranteService implements IRestauranteService {
     }
 
 
-    public RestauranteEntity createRestaurante(RestauranteEntity restaurante ) {
+    public RestauranteEntity createRestaurante(NuevoRestauranteDto restauranteDto ) {
+        RestauranteEntity restaurante= mapToEntity(restauranteDto);
+
         String pass = restaurante.getPassWord();
         String passEncript = passwordEncoder.encode(pass);
 
@@ -59,8 +75,9 @@ public class RestauranteService implements IRestauranteService {
         return restauranteRepository.save(restauranteEntity);
     }
 
-    public MenuEntity createMenu(MenuEntity menu,String idRestaurante) {
-        //Optional<UsuarioEntity>  usuarioOpt = usuarioService.findByPassWordTemporal(changePassView.getPasswordTemporal());
+    public MenuEntity createMenu(NuevoMenuDto menuDto,String idRestaurante) {
+        MenuEntity menu= mapToEntity(menuDto);
+
         Optional<RestauranteEntity>  restauranteEntity = restauranteRepository.findByEmail(idRestaurante);
         RestauranteEntity restaurante = restauranteEntity.get();
         MenuEntity menuEntity = new MenuEntity();
@@ -79,16 +96,13 @@ public class RestauranteService implements IRestauranteService {
 
 
     @Override
-    public Optional<RestauranteEntity> findByEmail(String email) {
-        return restauranteRepository.findByEmail(email);
+    public boolean existsMenu(String nombre, String idRestaurante) {
+
+        Integer count = menuRepository.cantMenu(nombre,idRestaurante);
+        if (count==0){
+            return false;
+        }else
+            return  true;
     }
 
-
-    @Override
-    public boolean existsMenu(String nombre) {
-        return menuRepository.existsByNombre(nombre);
-    }
-
-
-    
 }

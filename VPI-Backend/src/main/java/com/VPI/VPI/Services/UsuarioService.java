@@ -1,13 +1,14 @@
 package com.VPI.VPI.Services;
 
 
+import com.VPI.VPI.Dtos.NewUserView;
 import com.VPI.VPI.Entities.UsuarioEntity;
 import com.VPI.VPI.Repositories.IUsuarioRepository;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.sql.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -16,10 +17,17 @@ import java.util.Optional;
 public class UsuarioService implements IUsuarioService {
     @Autowired
     private IUsuarioRepository usuarioRepository;
-
     @Autowired
     private PasswordEncoder passwordEncoder;
+    @Autowired
+    private ModelMapper modelMapper;
 
+
+
+    private UsuarioEntity mapToEntity(NewUserView newUserView)  {
+        UsuarioEntity usuarioEntity = modelMapper.map(newUserView, UsuarioEntity.class);
+        return usuarioEntity;
+    }
 
     public List<UsuarioEntity> getAllUsuarios() {
 
@@ -34,29 +42,11 @@ public class UsuarioService implements IUsuarioService {
         UsuarioEntity usuarioEntity = new UsuarioEntity();
         usuarioEntity.setEmail(usuario.getEmail());
         usuarioEntity.setPassWord(passEncript);
-       // usuarioEntity.setNombre(usuario.getNombre());
-        //usuarioEntity.setApellido(usuario.getApellido());
-       // usuarioEntity.setActive(true);
         usuarioEntity.setRol(usuario.getRol());
-        //usuarioEntity.setTokenPassWord(usuario.getTokenPassWord());
 
         return usuarioRepository.save(usuarioEntity);
     }
 
-    public UsuarioEntity createUsuarioAFuego( ) {
-        String pass = "1234";
-        String passEncript = passwordEncoder.encode(pass);
-        Date currentSqlDate = new Date(System.currentTimeMillis());
-
-        UsuarioEntity usuarioEntity = new UsuarioEntity();
-        usuarioEntity.setEmail("Admin");
-        usuarioEntity.setPassWord(passEncript);
-        usuarioEntity.setRol(UsuarioEntity.Rol.Admin);
-        usuarioEntity.setPasswordTemporal(null);
-        usuarioEntity.setFecha(currentSqlDate);
-
-        return usuarioRepository.save(usuarioEntity);
-    }
 
     @Override
     public boolean existsByEmail(String email) {

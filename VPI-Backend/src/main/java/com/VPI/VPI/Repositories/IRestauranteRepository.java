@@ -10,8 +10,6 @@ import java.util.Optional;
 public interface IRestauranteRepository extends JpaRepository<RestauranteEntity, String> {
 
    Optional<RestauranteEntity> findByEmail(String email);
-   Optional<RestauranteEntity> findByPasswordTemporal(String passwordTemporal);
-
 
 }
 

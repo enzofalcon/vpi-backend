@@ -1,14 +1,15 @@
 package com.VPI.VPI.Services;
 
 
+import com.VPI.VPI.Dtos.NuevoClienteDto;
 import com.VPI.VPI.Entities.ClienteEntity;
 import com.VPI.VPI.Repositories.IClienteRepository;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.sql.Date;
-import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -16,17 +17,20 @@ import java.util.Optional;
 public class ClienteService implements IClienteService {
     @Autowired
     private IClienteRepository clienteRepository;
-
+    @Autowired
+    private ModelMapper modelMapper;
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-
-    public List<ClienteEntity> getAllClientes() {
-        return clienteRepository.findAll();
+    private ClienteEntity mapToEntity(NuevoClienteDto clienteDto)  {
+        ClienteEntity clienteEntity = modelMapper.map(clienteDto, ClienteEntity.class);
+        return clienteEntity;
     }
 
 
-    public ClienteEntity createCliente(ClienteEntity cliente ) {
+    public ClienteEntity createCliente(NuevoClienteDto clienteDto ) {
+        ClienteEntity cliente= mapToEntity(clienteDto);
+
         String pass = cliente.getPassWord();
         String passEncript = passwordEncoder.encode(pass);
 

@@ -1,17 +1,17 @@
 package com.VPI.VPI.Services;
 
+import com.VPI.VPI.Dtos.NuevoMenuDto;
+import com.VPI.VPI.Dtos.NuevoRestauranteDto;
 import com.VPI.VPI.Entities.MenuEntity;
 import com.VPI.VPI.Entities.RestauranteEntity;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface IRestauranteService {
     List<RestauranteEntity> getAllClientes();
-    RestauranteEntity createRestaurante(RestauranteEntity restaurante);
-    Optional<RestauranteEntity> findByEmail(String email);
-    MenuEntity createMenu(MenuEntity menu, String idRestaurante);
-    boolean existsMenu(String nombre);
+    RestauranteEntity createRestaurante(NuevoRestauranteDto restauranteDto);
+    MenuEntity createMenu(NuevoMenuDto menuDto, String idRestaurante);
+    boolean existsMenu(String nombre,String idRestaurante);
 
 
 }

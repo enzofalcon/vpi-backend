@@ -105,9 +105,9 @@ public class RestauranteEntity extends UsuarioEntity{
     @OneToOne(mappedBy = "restaurante")
     private CalificacionEntity calificacion;
 
-    @OneToMany(mappedBy = "restaurante")
-    private Set<MenuEntity> menus;
+    @OneToMany(mappedBy = "restaurante",cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<MenuEntity> menus = new HashSet<>();
 
-    @OneToMany(mappedBy = "restaurante")
-    private Set<AgregadoEntity> agregado;
+    @OneToMany(mappedBy = "restaurante", cascade = CascadeType.ALL)
+    private Set<AgregadoEntity> agregado = new HashSet<>();
 }

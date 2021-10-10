@@ -28,28 +28,36 @@
   </div>
 
  
-    
+  <div class="text-center mb-3">
+    <label class="visually-hiden" for="inlineFormSelectPref"></label>
+    <select class="form-select" aria-label="Default select example"  [(ngModel)]="opcionSeleccionado" (change)="capturar()">
+      <option value="0">Selecciona una categoria</option>
+      <option *ngFor="let dato of lista">{{dato}}</option>
+                
+    </select>
+    <!-- Prueba para ver la opción seleccionado -->
+    <p >Haz seleccionado la opción # {{ categoria }}</p>
+  </div>
      
     <form #f="ngForm" (ngSubmit)="onRegisterMenu()" novalidate>
         <div class=" mb-3">
           <label class="form-label" for="registerName">Nombre</label>
           <input type="text"  name="nombre" id="nombre" class="form-control" [(ngModel)]="nombre" required />
-        </div>  
-
-        <div class="text-center mb-3">
-          <label class="visually-hiden" for="inlineFormSelectPref"></label>
-          <select class="form-select" aria-label="Default select example"  [(ngModel)]="opcionSeleccionado" (change)="capturar()">
-            <option value="0">Selecciona una categoria</option>
-            <option *ngFor="let dato of datos">{{dato}}</option>          
-          </select>
-          <!-- Prueba para ver la opción seleccionado -->
-          <p >Haz seleccionado la opción # {{ verSeleccion }}</p>
-        </div>
+        </div> 
 
         <div class="mb-3">
           <label class="form-label" for="registerUsername">Descripcion</label>
           <input type="text"  name="descripcion" id="descripcion" class="form-control" [(ngModel)]="descripcion" required />
         </div>
+        
+        <div class="form-check">
+          
+            <label>
+                <input class="form-check-input" type="checkbox" name="promocion"  [(ngModel)]="promocion">
+                Promocion
+            </label>
+       
+        </div>     
 
         <div class="mb-3">
           <label class="form-label" for="registerEmail">Costo</label>
@@ -57,18 +65,16 @@
         </div>
 
         <div class="mb-3">
-          <label class="form-label" for="registerPassword">Imagen</label>
-          <input type="text"  name="imagen" id="imagen" class="form-control" [(ngModel)]="imagen" required />
-            
+          <label class="form-label" for="registerPassword">descuento</label>
+          <input type="text"  name="descuento" id="descuento" class="form-control" [(ngModel)]="descuento" />
         </div>
+
         <div class="mb-3">
-          <label for="formFileLg" class="form-label">Foto de perfil</label>
+          <label for="formFileLg" class="form-label">Imagen</label>
           <input class="form-control form-control-lg" id="formFileLg" type="file" />
         </div>
-        <button type="submit" class="btn btn-primary btn-block mb-3" style="background-color: #FFA900;" >Registrarse</button>
+        <button type="submit" class="btn btn-primary btn-block mb-3" style="background-color: #FFA900;" >Crear Menu</button>
     </form>
-
-
 
   
       

@@ -89,8 +89,8 @@ public class MenuEntity {
     }
 
     /*Relaciones*/
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "Restaurante_id", referencedColumnName = "email")
+    @ManyToOne()//orderDetail
+    @JoinColumn(name = "restaurante_id", referencedColumnName = "email")
     private RestauranteEntity restaurante;
 
     @ManyToMany(mappedBy = "menu")

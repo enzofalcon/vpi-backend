@@ -87,18 +87,18 @@
 
   
        <!-- Form Restaurante -->
-       <form  *ngIf="!cliente" >
+      <form  *ngIf="!cliente" #f="ngForm" (ngSubmit)="onRegisterRestaurante()" novalidate >
         <div class=" mb-1">
           <label class="form-label" for="registerName">Nombre</label>
-          <input type="text" id="registerName" class="form-control" /> 
+          <input type="text" name="nombre" id="nombre" class="form-control" [(ngModel)]="nombre" required  /> 
         </div>
         <div class="mb-1">
           <label class="form-label" for="registerUsername">Razon social</label>
-          <input type="text" id="registerUsername" class="form-control" />
+          <input type="text" name="razonSocial" id="razonSocial" class="form-control" [(ngModel)]="razonSocial" required />
         </div>
         <div class="mb-1">
           <label class="form-label" for="registerUsername">Descripcion</label>
-          <input type="text" id="registerUsername" class="form-control" />
+          <input type="text" name="descripcionMenues" id="descripcionMenues" class="form-control" [(ngModel)]="descripcionMenues" required />
         </div>
         <div class="row mb-1">
           <div class="col d-flex justify-content-center">
@@ -111,10 +111,10 @@
         </div>
         <div class="row mb-1">
           <div class="col d-flex justify-content-center">
-            <input type="text" id="registerUsername" class="form-control" />
+            <input type="text" name="horario" id="horario" class="form-control" [(ngModel)]="horario" required />
           </div>
           <div class="col d-flex justify-content-center">
-              <input type="number" id="registerUsername" class="form-control" />
+              <input type="number" name="celular" id="celular" class="form-control" [(ngModel)]="celular" required />
           </div>
         </div>
         <div class="row mb-1">
@@ -128,16 +128,16 @@
         </div>
         <div class="row mb-1">
           <div class="col d-flex justify-content-center">
-            <input type="number" id="registerUsername" class="form-control" />
+            <input type="number" name="nroHabilitacion" id="nroHa" class="form-control" [(ngModel)]="nroHabilitacion" required />
           </div>
           <div class="col d-flex justify-content-center">
-              <input type="number" id="registerUsername" class="form-control" />
+              <input type="number" name="rut" id="rut" class="form-control" [(ngModel)]="rut" required />
           </div>
         </div>
        
         <div class="mb-1">
         <label class="form-label" for="registerUsername">Direccion</label>
-          <input type="text" id="registerUsername" class="form-control" />
+          <input type="text" name="direccion" id="direccion" class="form-control" [(ngModel)]="direccion" required />
         </div>
         <div class="row mb-1">
           <div class="col d-flex justify-content-center">
@@ -150,15 +150,15 @@
         </div>
         <div class="row mb-1">
           <div class="col d-flex justify-content-center">
-            <input type="email" id="registerUsername" class="form-control" />
+            <input type="email" name="email" id="email" class="form-control" [(ngModel)]="email" required/>
           </div>
           <div class="col d-flex justify-content-center">
-              <input type="password" id="registerUsername" class="form-control" />
+              <input type="password" name="password" id="pass" class="form-control" [(ngModel)]="password" required />
           </div>
         </div>
         <div class="mb-1">
           <label for="formFileLg" class="form-label">Foto de perfil</label>
-          <input class="form-control form-control-lg" id="formFileLg" type="file" />
+          <input class="form-control form-control-lg" id="formFileLg" type="file" name="foto" id="foto" class="form-control" [(ngModel)]="foto" />
         </div>
         <button type="submit" class="btn btn-primary btn-block mb-3" style="background-color: #FFA900;" >Registrarse</button>
     </form>
