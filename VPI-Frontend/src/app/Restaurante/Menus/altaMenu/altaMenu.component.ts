@@ -67,8 +67,7 @@ export class AltaMenuComponent implements OnInit {
     localStorage.setItem('cantMenu', '0')
 
     document.getElementById("progressBar").style.width = "0%";
-    
-     
+       
   }
 
 
