@@ -90,7 +90,7 @@
       <form  *ngIf="!cliente" #f="ngForm" (ngSubmit)="onRegisterRestaurante()" novalidate >
         <div class=" mb-1">
           <label class="form-label" for="registerName">Nombre</label>
-          <input type="text" name="nombre" id="nombre" class="form-control" [(ngModel)]="nombre" required  /> 
+          <input type="text" name="nombreRestaurante" id="nombreRestaurante" class="form-control" [(ngModel)]="nombreRestaurante" required  /> 
         </div>
         <div class="mb-1">
           <label class="form-label" for="registerUsername">Razon social</label>
@@ -121,10 +121,12 @@
           <div class="col d-flex justify-content-center">
             <label class="form-label" for="registerUsername">Numero de habilitacion</label>
           </div>
-            <div class="col d-flex justify-content-center">
-              <label class="form-label" for="registerUsername">Rut</label>
-          
-            </div>
+          <div class="col d-flex justify-content-center">
+            <label class="form-label" for="registerUsername">Rut</label>
+          </div>
+          <div class="col d-flex justify-content-center">
+            <label class="form-label" for="registerUsername">Precio de envio</label>
+          </div>
         </div>
         <div class="row mb-1">
           <div class="col d-flex justify-content-center">
@@ -133,6 +135,9 @@
           <div class="col d-flex justify-content-center">
               <input type="number" name="rut" id="rut" class="form-control" [(ngModel)]="rut" required />
           </div>
+          <div class="col d-flex justify-content-center">
+            <input type="number" name="precioEnvio" id="precioEnvio" class="form-control" [(ngModel)]="precioEnvio" required />
+        </div>
         </div>
        
         <div class="mb-1">

@@ -73,6 +73,12 @@ public class AuthController {
         if(usuarioService.existsByEmail(restauranteDto.getEmail())){
             return new ResponseEntity(("El email ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
         }
+        if(restauranteService.existsByNombreRestaurante(restauranteDto.getNombreRestaurante())){
+            return new ResponseEntity(("El nombre ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
+        }
+        if(restauranteService.existsByNroHabilitacion(restauranteDto.getNroHabilitacion())){
+            return new ResponseEntity(("El numero de habilitación ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
+        }
 
         restauranteService.createRestaurante(restauranteDto);
         return new ResponseEntity(HttpStatus.OK);
@@ -155,15 +161,13 @@ public class AuthController {
     }
 
     @PostMapping("/altaMenu")
-    public ResponseEntity<?> alltaMenu (@RequestBody NuevoMenuDto menuDto, BindingResult bindingResult){
+    public ResponseEntity<?> altaMenu (@RequestBody NuevoMenuDto menuDto, BindingResult bindingResult){
         if(bindingResult.hasErrors())
             return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
 
         if(restauranteService.existsMenu(menuDto.getNombre(),menuDto.getRestaurante())){
             return new ResponseEntity(("El menu ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
         }
-
-
         String idRestaurante = menuDto.getRestaurante();
         restauranteService.createMenu(menuDto, idRestaurante);
         return new ResponseEntity(HttpStatus.OK);

@@ -105,4 +105,15 @@ public class RestauranteService implements IRestauranteService {
             return  true;
     }
 
+    @Override
+    public Boolean existsByNombreRestaurante(String nombreRestaurante) {
+        return restauranteRepository.existsByNombreRestaurante(nombreRestaurante);
+    }
+
+    @Override
+    public Boolean existsByNroHabilitacion(String nroHabilitacion) {
+        return restauranteRepository.existsByNroHabilitacion(nroHabilitacion);
+    }
+
+
 }

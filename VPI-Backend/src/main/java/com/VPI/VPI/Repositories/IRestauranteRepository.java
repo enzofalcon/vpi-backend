@@ -10,6 +10,10 @@ import java.util.Optional;
 public interface IRestauranteRepository extends JpaRepository<RestauranteEntity, String> {
 
    Optional<RestauranteEntity> findByEmail(String email);
+   Boolean existsByNombreRestaurante(String  nombreRestaurante);
+   Boolean existsByNroHabilitacion(String  nroHabilitacion);
+
+
 
 }
 

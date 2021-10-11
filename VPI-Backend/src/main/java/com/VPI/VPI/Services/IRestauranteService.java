@@ -12,6 +12,9 @@ public interface IRestauranteService {
     RestauranteEntity createRestaurante(NuevoRestauranteDto restauranteDto);
     MenuEntity createMenu(NuevoMenuDto menuDto, String idRestaurante);
     boolean existsMenu(String nombre,String idRestaurante);
+    Boolean existsByNombreRestaurante(String  nombreRestaurante);
+    Boolean existsByNroHabilitacion(String  nroHabilitacion);
+
 
 
 }
