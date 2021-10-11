@@ -94,10 +94,3 @@ export class LoginComponent implements OnInit {
 
 }
 
-
-
-/*err => {
-        this.toastrService.error(err.error , '',{
-          timeOut: 3000, positionClass: 'toast-top-center',
-        });
-        console.log(err);*/
