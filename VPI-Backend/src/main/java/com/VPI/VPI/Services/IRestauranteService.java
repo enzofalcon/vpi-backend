@@ -14,6 +14,8 @@ public interface IRestauranteService {
     boolean existsMenu(String nombre,String idRestaurante);
     Boolean existsByNombreRestaurante(String  nombreRestaurante);
     Boolean existsByNroHabilitacion(String  nroHabilitacion);
+    boolean isBloqueado(String email);
+    boolean isConfirmado(String email);
 
 
 

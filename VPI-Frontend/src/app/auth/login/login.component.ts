@@ -58,10 +58,8 @@ export class LoginComponent implements OnInit {
         console.log(data);
       },
       err=>{
-        this.isLogged = false;
-       
-       
-        this.toastr.error('Usuario o password incorrectos', 'Error:',{
+        this.isLogged = false;   
+        this.toastr.error(err.error, '',{
           timeOut: 3000, positionClass: 'toast-top-center',
         });
         console.log(err.error);
@@ -98,4 +96,8 @@ export class LoginComponent implements OnInit {
 
 
 
-
+/*err => {
+        this.toastrService.error(err.error , '',{
+          timeOut: 3000, positionClass: 'toast-top-center',
+        });
+        console.log(err);*/

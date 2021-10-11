@@ -10,6 +10,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.sql.Date;
+import java.util.Optional;
 
 @Service
 
@@ -54,9 +55,12 @@ public class ClienteService implements IClienteService {
         return clienteRepository.save(clienteEntity);
     }
 
+    @Override
+    public boolean isBloqueado(String email) {
+        Optional<ClienteEntity> clienteOpt = clienteRepository.findByEmail(email);
+        ClienteEntity cliente = clienteOpt.get();
+        return cliente.getBloqueado();
+    }
 
 
-
-
-    
 }

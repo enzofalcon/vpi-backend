@@ -115,5 +115,19 @@ public class RestauranteService implements IRestauranteService {
         return restauranteRepository.existsByNroHabilitacion(nroHabilitacion);
     }
 
+    @Override
+    public boolean isBloqueado(String email) {
+        Optional<RestauranteEntity> restOpt = restauranteRepository.findByEmail(email);
+        RestauranteEntity restaurante = restOpt.get();
+        return restaurante.getBloqueado();
+    }
+
+    @Override
+    public boolean isConfirmado(String email) {
+        Optional<RestauranteEntity> restOpt = restauranteRepository.findByEmail(email);
+        RestauranteEntity restaurante = restOpt.get();
+        return restaurante.getConfirmado();
+    }
+
 
 }
