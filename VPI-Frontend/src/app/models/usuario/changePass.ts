@@ -2,11 +2,11 @@ export class ChangePass {
 
     password: string;
     confirmPass: string;
-    tokenPassword: string;
+    passwordTemporal: string;
 
-    constructor(password: string,confirmPass: string, tokenPassword: string ){
+    constructor(password: string,confirmPass: string, passwordTemporal: string ){
         this.password = password;
         this.confirmPass = confirmPass;
-        this.tokenPassword = tokenPassword;
+        this.passwordTemporal = passwordTemporal;
     }
 }

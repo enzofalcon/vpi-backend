@@ -13,42 +13,48 @@
             </ul>
         <div class="tab-content">
             <div class="tab-pane fade show active" id="pills-login" role="tabpanel" aria-labelledby="tab-login">
-                <form #f="ngForm" (ngSubmit)="onLogin()" novalidate>
+                <form *ngIf="!resetearPass" #f="ngForm" (ngSubmit)="onLogin()" novalidate>
                     <div class="text-center mb-3">
-
                         <img src="./assets/fondoLogin.png" height="220" alt="..." />
+                    </div>           
+                        <div class="mb-4">
+                            <label class="form-label" for="loginName">Correo electronico</label>
+                            <input type="email" name="email" id="email" class="form-control" [(ngModel)]="email" required />
+                        </div>
 
-                    </div>
-               
+                        <div class="mb-4" >
+                            <label class="form-label" for="loginPassword">Contraseña</label>
+                            <input type="password" name="password" id="password" class="form-control" [(ngModel)]="password" required />  
+                        </div>
 
-                            <div class="mb-4">
-                                <label class="form-label" for="loginName">Correo electronico</label>
-                                <input type="email" name="email" id="email" class="form-control" [(ngModel)]="email" required />
-                            </div>
-
-                            <!-- Password input -->
-                            <div class="mb-4" *ngIf="!resetearPass">
-                                <label class="form-label" for="loginPassword">Contraseña</label>
-                                <input type="password" name="password" id="password" class="form-control" [(ngModel)]="password" required />  
-                            </div>
-
-
-
-
-
-                            <div class=" mb-4 d-flex justify-content-center "  *ngIf="!resetearPass">
-                                <!-- Simple link -->
-                                <a class="link-warning" type="button" (click)="ResetPass()">Olvido su contraseña?</a>
+                        <div class=" mb-4 d-flex justify-content-center "  >
+                            <!-- Simple link -->
+                            <a class="link-warning" type="button" (click)="ResetPass()">Olvido su contraseña?</a>
         </div>
 
         <!-- Submit button -->
-        <button type="submit" class="btn btn-primary btn-block mb-4" style="background-color: #FFA900;" *ngIf="!resetearPass"><i class="fas fa-pizza-slice"></i> Iniciar sesion</button>
-
-        <!-- Submit button -->
-        <button type="submit" class="btn btn-primary btn-block mb-4" style="background-color: #FFA900;" *ngIf="resetearPass">Recuperar Contraseña</button>
+        <button type="submit" class="btn btn-primary btn-block mb-4" style="background-color: #FFA900;"><i class="fas fa-pizza-slice"></i> Iniciar sesion</button>
         </form>
-        <div *ngIf="f.submitted " class="alert.lart-danger. mt-3">
-            {{errMsj}}</div>
+
+        <!--Form recuperar Contraseña-->
+        <form *ngIf="resetearPass" #f="ngForm" (ngSubmit)="onSendEmail()" novalidate>
+            <div class="text-center mb-3">
+                <img src="./assets/fondoLogin.png" height="220" alt="..." />
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label" for="loginName">Correo electronico</label>
+                <input type="email" name="email" id="email" class="form-control" [(ngModel)]="email" required />
+            </div>
+
+            <div class=" mb-4 d-flex justify-content-center ">
+                <!-- Simple link -->
+                <a class="link-warning" type="button" (click)="ResetPass()">Volver</a>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit" class="btn btn-primary btn-block mb-4" style="background-color: #FFA900;" [disabled]="!f.valid">Recuperar Contraseña</button>
+        </form>
 
     </div>
     </div>

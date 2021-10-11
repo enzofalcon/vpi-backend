@@ -1,6 +1,6 @@
 package com.VPI.VPI.Dtos;
 
-public class EmailView {
+public class EmailDto {
 
     private String mailFrom;
     private String mailTo;
@@ -8,10 +8,10 @@ public class EmailView {
     private String userName;
     private String passwordTemporal;
 
-    public  EmailView() {
+    public EmailDto() {
     }
 
-    public EmailView(String mailFrom, String mailTo, String subject, String userName, String passwordTemporal) {
+    public EmailDto(String mailFrom, String mailTo, String subject, String userName, String passwordTemporal) {
         this.mailFrom = mailFrom;
         this.mailTo = mailTo;
         this.subject = subject;

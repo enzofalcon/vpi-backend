@@ -1,6 +1,6 @@
 package com.VPI.VPI.Services;
 
-import com.VPI.VPI.Dtos.EmailView;
+import com.VPI.VPI.Dtos.EmailDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
@@ -34,22 +34,22 @@ public class EmailService {
         javaMailSender.send(message);
     }
 
-    public void sendEmailTemplate(EmailView emailView){
+    public void sendEmailTemplate(EmailDto emailDto){
         MimeMessage message =  javaMailSender.createMimeMessage();
         try{
             MimeMessageHelper helper = new MimeMessageHelper( message,true);
             Context context = new Context();
 
             Map<String, Object> model = new HashMap<>();
-            model.put("userName",emailView.getUserName());
-            model.put("url",urlFront + emailView.getPasswordTemporal());
+            //model.put("userName", emailDto.getUserName());
+            model.put("url",urlFront + emailDto.getPasswordTemporal());
             context.setVariables(model);
 
 
             String htmlText= templateEngine.process("email-template",context);
-            helper.setFrom(emailView.getMailFrom());
-            helper.setTo(emailView.getMailTo());
-            helper.setSubject(emailView.getSubject());
+            helper.setFrom(emailDto.getMailFrom());
+            helper.setTo(emailDto.getMailTo());
+            helper.setSubject(emailDto.getSubject());
             helper.setText(htmlText,true);
             javaMailSender.send(message);
         }catch (MessagingException e){

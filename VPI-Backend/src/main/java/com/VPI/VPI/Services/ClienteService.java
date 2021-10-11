@@ -10,7 +10,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.sql.Date;
-import java.util.Optional;
 
 @Service
 
@@ -25,6 +24,11 @@ public class ClienteService implements IClienteService {
     private ClienteEntity mapToEntity(NuevoClienteDto clienteDto)  {
         ClienteEntity clienteEntity = modelMapper.map(clienteDto, ClienteEntity.class);
         return clienteEntity;
+    }
+
+    private NuevoClienteDto mapToDto(ClienteEntity clienteEntity)  {
+        NuevoClienteDto clienteDto = modelMapper.map(clienteEntity, NuevoClienteDto.class);
+        return clienteDto;
     }
 
 
@@ -50,12 +54,6 @@ public class ClienteService implements IClienteService {
         return clienteRepository.save(clienteEntity);
     }
 
-
-
-    @Override
-    public Optional<ClienteEntity> findByEmail(String email) {
-        return clienteRepository.findByEmail(email);
-    }
 
 
 

@@ -121,22 +121,20 @@ public class AuthController {
     }
 
     @PostMapping("/emailChangePassword")
-    public ResponseEntity<?> sendEmailTemplate(@RequestBody EmailView emailView){
-        Optional<UsuarioEntity> usuarioOpt = usuarioService.findByEmail(emailView.getMailTo());
+    public ResponseEntity<?> sendEmailTemplate(@RequestBody EmailDto emailDto){
+        Optional<UsuarioEntity> usuarioOpt = usuarioService.findByEmail(emailDto.getMailTo());
         if(!usuarioOpt.isPresent())
             return new ResponseEntity("No existe ningun usuario con el correo ingresado", HttpStatus.BAD_REQUEST);
 
         UsuarioEntity usuario = usuarioOpt.get();
-        emailView.setMailFrom(mailFrom);
-        emailView.setMailTo(usuario.getEmail());
-        emailView.setSubject("Cambio de contraseña");
-        //emailView.setUserName(usuario.getNombre());
+        emailDto.setMailFrom(mailFrom);
+        emailDto.setMailTo(usuario.getEmail());
+        emailDto.setSubject("Cambio de contraseña");
         UUID uuid = UUID.randomUUID();
         String passwordTemporal = uuid.toString();
-        emailView.setPasswordTemporal(passwordTemporal);
-        usuario.setPasswordTemporal(passwordTemporal);
-        usuarioService.createUsuario(usuario);
-        emailService.sendEmailTemplate(emailView);
+        emailDto.setPasswordTemporal(passwordTemporal);
+        usuarioService.setpasswordTemporal(usuario.getEmail(),passwordTemporal,usuario.getRol().toString());
+        emailService.sendEmailTemplate(emailDto);
         return new ResponseEntity(HttpStatus.OK);
     }
 
@@ -149,12 +147,6 @@ public class AuthController {
         Optional<UsuarioEntity>  usuarioOpt = usuarioService.findByPassWordTemporal(changePassView.getPasswordTemporal());
         if(!usuarioOpt.isPresent())
             return new ResponseEntity("No existe ningun usuario con estas credenciales", HttpStatus.NOT_FOUND);
-
-        UsuarioEntity usuario = usuarioOpt.get();
-
-        usuario.setPassWord(changePassView.getPassword());
-        usuario.setPasswordTemporal(null);
-        usuarioService.createUsuario(usuario);
 
         return new ResponseEntity(HttpStatus.OK);
 
