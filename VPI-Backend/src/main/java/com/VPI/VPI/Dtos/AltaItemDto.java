@@ -2,7 +2,7 @@ package com.VPI.VPI.Dtos;
 
 import javax.validation.constraints.NotBlank;
 
-public class ItemDto {
+public class AltaItemDto {
 
     @NotBlank
     private String pedido;
