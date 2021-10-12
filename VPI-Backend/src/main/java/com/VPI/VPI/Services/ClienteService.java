@@ -4,10 +4,8 @@ package com.VPI.VPI.Services;
 import com.VPI.VPI.Dtos.AltaItemDto;
 import com.VPI.VPI.Dtos.AltaPedidoDto;
 import com.VPI.VPI.Dtos.NuevoClienteDto;
-import com.VPI.VPI.Entities.ClienteEntity;
-import com.VPI.VPI.Entities.ItemEntity;
-import com.VPI.VPI.Entities.PedidoEntity;
-import com.VPI.VPI.Entities.RestauranteEntity;
+import com.VPI.VPI.Dtos.RestauranteDto;
+import com.VPI.VPI.Entities.*;
 import com.VPI.VPI.Repositories.IClienteRepository;
 import com.VPI.VPI.Repositories.IItemRepository;
 import com.VPI.VPI.Repositories.IPedidoRepository;
@@ -61,7 +59,15 @@ public class ClienteService implements IClienteService {
         List<ItemEntity> itemEntities = Arrays.asList(modelMapper.map(altaItemDto, ItemEntity[].class));
         return itemEntities;
     }
-    //List<PostDTO> postDtoList = Arrays.asList(modelMapper.map(postEntityList, PostDTO[].class));
+
+    private List<RestauranteDto> mapToDto(List<RestauranteEntity> restauranteEntities) {
+        List<RestauranteDto> restauranteDtos = Arrays.asList(modelMapper.map(restauranteEntities, RestauranteDto[].class));
+        return restauranteDtos;
+    }
+
+
+
+
     public ClienteEntity createCliente(NuevoClienteDto clienteDto ) {
         ClienteEntity cliente= mapToEntity(clienteDto);
 
@@ -125,11 +131,12 @@ public class ClienteService implements IClienteService {
 
         return pedidoRepository.save(pedidoEntity);
     }
-/*Author author = new Author();
-Book book = new Book();
-Book book2 = new Book();
-author.getBooks().add(book);
-author.getBooks().add(book2);
-authorRepo.save(author);*/
+
+    @Override
+    public List<RestauranteDto> getRestaurantes() {
+        List<RestauranteDto> restauranteDtos = mapToDto(restauranteRepository.findByConfirmadoTrueAndAbiertoTrueAndBloqueadoFalse());
+        return restauranteDtos;
+    }
+
 
 }
