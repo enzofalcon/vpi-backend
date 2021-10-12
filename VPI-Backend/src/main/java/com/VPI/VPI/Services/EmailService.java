@@ -56,4 +56,22 @@ public class EmailService {
             e.printStackTrace();
         }
     }
+
+    public void sendEmailAprobacion(String emailRestaurante){
+        MimeMessage message =  javaMailSender.createMimeMessage();
+        try{
+            MimeMessageHelper helper = new MimeMessageHelper( message,true);
+
+            Context context = new Context();
+            String htmlText= templateEngine.process("email-template-aprobacion",context);
+            helper.setFrom("notificacionesVPI@gmail.com");
+            helper.setTo(emailRestaurante);
+            helper.setSubject("Aprobacion de registro");
+            helper.setText(htmlText,true);
+            javaMailSender.send(message);
+        }catch (MessagingException e){
+            e.printStackTrace();
+        }
+    }
+
 }

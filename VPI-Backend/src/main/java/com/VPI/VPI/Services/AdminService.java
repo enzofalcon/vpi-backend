@@ -26,6 +26,9 @@ public class AdminService implements IAdminService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    @Autowired
+    private  EmailService emialService;
+
 
     public List<AdminEntity> getAllAdmins() {
 
@@ -69,6 +72,8 @@ public class AdminService implements IAdminService {
         restaurante.setConfirmado(true);
 
         restauranteRepository.save(restaurante);
+
+        emialService.sendEmailAprobacion(id);
 
     }
     @Override
