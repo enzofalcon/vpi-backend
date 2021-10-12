@@ -2,8 +2,10 @@ package com.VPI.VPI.Services;
 
 
 import com.VPI.VPI.Entities.AdminEntity;
+import com.VPI.VPI.Entities.RestauranteEntity;
 import com.VPI.VPI.Entities.UsuarioEntity;
 import com.VPI.VPI.Repositories.IAdminRepository;
+import com.VPI.VPI.Repositories.IRestauranteRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -17,6 +19,9 @@ import java.util.Optional;
 public class AdminService implements IAdminService {
     @Autowired
     private IAdminRepository adminRepository;
+
+    @Autowired
+    private IRestauranteRepository restauranteRepository;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -55,7 +60,17 @@ public class AdminService implements IAdminService {
         return adminRepository.save(adminEntity);
     }
 
+    public void aprobarRestarurante(String id)
+    {
+        Optional<RestauranteEntity> res = restauranteRepository.findByEmail(id);
 
+        RestauranteEntity restaurante = res.get();
+
+        restaurante.setConfirmado(true);
+
+        restauranteRepository.save(restaurante);
+
+    }
     @Override
     public Optional<AdminEntity> findByEmail(String email) {
         return adminRepository.findByEmail(email);
