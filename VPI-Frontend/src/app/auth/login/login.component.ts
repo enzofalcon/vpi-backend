@@ -4,6 +4,8 @@ import { TokenService } from '../../service/token.service';
 import { Router } from '@angular/router';
 import { UsuarioLogin } from 'src/app/models/usuario/usuario-login';
 import { ToastrService } from 'ngx-toastr';
+import { Email } from 'src/app/models/usuario/email';
+import { EmailPasswordService } from 'src/app/service/email-password.service';
 
 
 
@@ -21,12 +23,14 @@ export class LoginComponent implements OnInit {
   roles : string[] =[];
   errMsj: string;
   resetearPass = false;
+  dto: Email;
 
   constructor(
     private tokenService : TokenService,
     private authService : AuthService,
     private router : Router,
-    private toastr : ToastrService
+    private toastr : ToastrService,
+    private emailPasswordService: EmailPasswordService
   ) { }
 
 
@@ -54,10 +58,8 @@ export class LoginComponent implements OnInit {
         console.log(data);
       },
       err=>{
-        this.isLogged = false;
-       
-       
-        this.toastr.error('Usuario o password incorrectos', 'Error:',{
+        this.isLogged = false;   
+        this.toastr.error(err.error, '',{
           timeOut: 3000, positionClass: 'toast-top-center',
         });
         console.log(err.error);
@@ -65,11 +67,30 @@ export class LoginComponent implements OnInit {
     );
   }
   ResetPass():void{
-    this.resetearPass = true;
+    if(this.resetearPass == false)
+      this.resetearPass = true;
+    else
+    this.resetearPass = false;
+  }
+
+  onSendEmail():void{
+    this.dto = new Email(this.email);
+    this.emailPasswordService.sendEmail(this.dto).subscribe(
+      data =>{
+        this.toastr.success('Correo enviado', '', {
+          timeOut : 3000 , positionClass: 'toast-top-center',
+        });
+        console.log(data);
+      },
+      err => {
+        this.toastr.error(err.error , '',{
+          timeOut: 3000, positionClass: 'toast-top-center',
+        });
+        console.log(err);
+      }
+    )
+
   }
 
 }
-
-
-
 

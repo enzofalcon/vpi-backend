@@ -12,5 +12,7 @@ public interface IUsuarioService {
     boolean existsByEmail(String email);
     Optional<UsuarioEntity> findByEmail(String email);
     Optional<UsuarioEntity> findByPassWordTemporal(String passWordTemporal);
+    Void setpasswordTemporal(String email, String pass, String rol);
+    Void changePassword(String email, String pass);
 
 }

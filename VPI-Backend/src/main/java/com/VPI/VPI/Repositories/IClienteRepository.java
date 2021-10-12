@@ -13,6 +13,7 @@ public interface IClienteRepository extends JpaRepository<ClienteEntity, String>
    Optional<ClienteEntity> findByPasswordTemporal(String passwordTemporal);
 
 
+
 }
 
 

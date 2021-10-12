@@ -27,6 +27,11 @@ public class ClienteService implements IClienteService {
         return clienteEntity;
     }
 
+    private NuevoClienteDto mapToDto(ClienteEntity clienteEntity)  {
+        NuevoClienteDto clienteDto = modelMapper.map(clienteEntity, NuevoClienteDto.class);
+        return clienteDto;
+    }
+
 
     public ClienteEntity createCliente(NuevoClienteDto clienteDto ) {
         ClienteEntity cliente= mapToEntity(clienteDto);
@@ -50,15 +55,12 @@ public class ClienteService implements IClienteService {
         return clienteRepository.save(clienteEntity);
     }
 
-
-
     @Override
-    public Optional<ClienteEntity> findByEmail(String email) {
-        return clienteRepository.findByEmail(email);
+    public boolean isBloqueado(String email) {
+        Optional<ClienteEntity> clienteOpt = clienteRepository.findByEmail(email);
+        ClienteEntity cliente = clienteOpt.get();
+        return cliente.getBloqueado();
     }
 
 
-
-
-    
 }

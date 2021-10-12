@@ -100,8 +100,31 @@ public class AuthController {
 
     @PostMapping("/Login")
     public ResponseEntity<JwtView> login(@Valid @RequestBody LoginView loginView, BindingResult bindingResult){
-        if(bindingResult.hasErrors())
+        if(bindingResult.hasErrors()) {
             return new ResponseEntity(("Campos erroneos"), HttpStatus.BAD_REQUEST);
+        }
+        Optional<UsuarioEntity> usuarioOpt = usuarioService.findByEmail(loginView.getEmail());
+
+        if(!usuarioOpt.isPresent()) {
+            return new ResponseEntity("No existe ningun usuario con el correo ingresado", HttpStatus.BAD_REQUEST);
+        }
+        UsuarioEntity usuario = usuarioOpt.get();
+        if(usuario.getRol()== UsuarioEntity.Rol.Cliente){
+            boolean bloqueado = clienteService.isBloqueado(loginView.getEmail());
+            if(bloqueado) {
+                return new ResponseEntity("Cliente bloqueado", HttpStatus.BAD_REQUEST);
+            }
+        }
+        if(usuario.getRol()== UsuarioEntity.Rol.Restaurante){
+            boolean bloqueado = restauranteService.isBloqueado(loginView.getEmail());
+            boolean confirmado = restauranteService.isConfirmado(loginView.getEmail());
+            if(bloqueado) {
+                return new ResponseEntity("Restaurante bloqueado", HttpStatus.BAD_REQUEST);
+            }
+            if(!confirmado) {
+                return new ResponseEntity("El restaurante no se encuentra confirmado", HttpStatus.BAD_REQUEST);
+            }
+        }
         Authentication authentication =
                 authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
                         loginView.getEmail(), loginView.getPassword()));
@@ -121,41 +144,36 @@ public class AuthController {
     }
 
     @PostMapping("/emailChangePassword")
-    public ResponseEntity<?> sendEmailTemplate(@RequestBody EmailView emailView){
-        Optional<UsuarioEntity> usuarioOpt = usuarioService.findByEmail(emailView.getMailTo());
+    public ResponseEntity<?> sendEmailTemplate(@RequestBody EmailDto emailDto){
+        Optional<UsuarioEntity> usuarioOpt = usuarioService.findByEmail(emailDto.getMailTo());
         if(!usuarioOpt.isPresent())
             return new ResponseEntity("No existe ningun usuario con el correo ingresado", HttpStatus.BAD_REQUEST);
 
         UsuarioEntity usuario = usuarioOpt.get();
-        emailView.setMailFrom(mailFrom);
-        emailView.setMailTo(usuario.getEmail());
-        emailView.setSubject("Cambio de contraseña");
-        //emailView.setUserName(usuario.getNombre());
+        emailDto.setMailFrom(mailFrom);
+        emailDto.setMailTo(usuario.getEmail());
+        emailDto.setSubject("Cambio de contraseña");
         UUID uuid = UUID.randomUUID();
         String passwordTemporal = uuid.toString();
-        emailView.setPasswordTemporal(passwordTemporal);
-        usuario.setPasswordTemporal(passwordTemporal);
-        usuarioService.createUsuario(usuario);
-        emailService.sendEmailTemplate(emailView);
+        emailDto.setPasswordTemporal(passwordTemporal);
+        usuarioService.setpasswordTemporal(usuario.getEmail(),passwordTemporal,usuario.getRol().toString());
+        emailService.sendEmailTemplate(emailDto);
         return new ResponseEntity(HttpStatus.OK);
     }
 
     @PostMapping("/changePassword")
     public ResponseEntity<?> changePassword(@Valid @RequestBody ChangePassView changePassView, BindingResult bindingResult){
-        if (bindingResult.hasErrors())
+        if (bindingResult.hasErrors()) {
             return new ResponseEntity("Campos mal ingresados", HttpStatus.BAD_REQUEST);
-        if(!changePassView.getPassword().equals(changePassView.getConfirmPass()))
+        }
+        if(!changePassView.getPassword().equals(changePassView.getConfirmPass())) {
             return new ResponseEntity("Las contraseñas no coinciden", HttpStatus.BAD_REQUEST);
+        }
         Optional<UsuarioEntity>  usuarioOpt = usuarioService.findByPassWordTemporal(changePassView.getPasswordTemporal());
-        if(!usuarioOpt.isPresent())
+        if(!usuarioOpt.isPresent()) {
             return new ResponseEntity("No existe ningun usuario con estas credenciales", HttpStatus.NOT_FOUND);
-
-        UsuarioEntity usuario = usuarioOpt.get();
-
-        usuario.setPassWord(changePassView.getPassword());
-        usuario.setPasswordTemporal(null);
-        usuarioService.createUsuario(usuario);
-
+        }
+        usuarioService.changePassword(changePassView.getPasswordTemporal(),changePassView.getPassword());
         return new ResponseEntity(HttpStatus.OK);
 
     }

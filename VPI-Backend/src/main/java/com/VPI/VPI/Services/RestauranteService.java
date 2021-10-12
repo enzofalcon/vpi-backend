@@ -3,7 +3,6 @@ package com.VPI.VPI.Services;
 
 import com.VPI.VPI.Dtos.NuevoMenuDto;
 import com.VPI.VPI.Dtos.NuevoRestauranteDto;
-import com.VPI.VPI.Dtos.RechazoRestauranteDTO;
 import com.VPI.VPI.Entities.ClienteEntity;
 import com.VPI.VPI.Entities.MenuEntity;
 import com.VPI.VPI.Entities.RestauranteEntity;
@@ -116,16 +115,18 @@ public class RestauranteService implements IRestauranteService {
         return restauranteRepository.existsByNroHabilitacion(nroHabilitacion);
     }
 
-    public void aprobarRestaurante(RechazoRestauranteDTO rechazoDto){
+    @Override
+    public boolean isBloqueado(String email) {
+        Optional<RestauranteEntity> restOpt = restauranteRepository.findByEmail(email);
+        RestauranteEntity restaurante = restOpt.get();
+        return restaurante.getBloqueado();
+    }
 
-        Optional<RestauranteEntity> restaurante = restauranteRepository.findByEmail(rechazoDto.getIdRestaurante());
-
-        RestauranteEntity res = restaurante.get();
-
-        res.setConfirmado(true);
-
-        restauranteRepository.save(res);
-
+    @Override
+    public boolean isConfirmado(String email) {
+        Optional<RestauranteEntity> restOpt = restauranteRepository.findByEmail(email);
+        RestauranteEntity restaurante = restOpt.get();
+        return restaurante.getConfirmado();
     }
 
 
