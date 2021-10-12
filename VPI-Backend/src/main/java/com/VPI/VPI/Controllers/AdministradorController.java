@@ -3,7 +3,6 @@ package com.VPI.VPI.Controllers;
 import com.VPI.VPI.Dtos.RechazoRestauranteDTO;
 import com.VPI.VPI.Services.RestauranteService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,7 +17,7 @@ public class AdministradorController {
 
     @PostMapping()
     public void aprobarRestaurante(@RequestBody RechazoRestauranteDTO rechazoDto){
-        this.restauranteService.aprobarRestaurante(rechazoDto);
+        //this.restauranteService.aprobarRestaurante(rechazoDto);
     }
 
 
