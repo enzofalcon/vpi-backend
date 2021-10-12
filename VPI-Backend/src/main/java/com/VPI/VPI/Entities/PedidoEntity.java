@@ -2,6 +2,7 @@ package com.VPI.VPI.Entities;
 
 import javax.persistence.*;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -26,7 +27,7 @@ public class PedidoEntity {
     public PedidoEntity() {
     }
 
-    public PedidoEntity(Integer idPedido, Boolean pagoOnline, EstadoPedido estado, Boolean pagoAcreditado, String comentario, String comentarioEstado, Double precioTotal, Date fecha, Integer tiempoE, Set<ReclamoEntity> reclamo, ClienteEntity cliente, Set<ItemEntity> item) {
+    public PedidoEntity(Integer idPedido, Boolean pagoOnline, EstadoPedido estado, Boolean pagoAcreditado, String comentario, String comentarioEstado, Double precioTotal, Date fecha, Integer tiempoE, Set<ReclamoEntity> reclamo, ClienteEntity cliente, Set<ItemEntity> items, RestauranteEntity restaurante) {
         this.idPedido = idPedido;
         this.pagoOnline = pagoOnline;
         this.estado = estado;
@@ -38,7 +39,8 @@ public class PedidoEntity {
         this.tiempoE = tiempoE;
         this.reclamo = reclamo;
         this.cliente = cliente;
-        this.item = item;
+        this.items = items;
+        this.restaurante = restaurante;
     }
 
     public Integer getIdPedido() {
@@ -51,6 +53,14 @@ public class PedidoEntity {
 
     public Boolean getPagoOnline() {
         return pagoOnline;
+    }
+
+    public RestauranteEntity getRestaurante() {
+        return restaurante;
+    }
+
+    public void setRestaurante(RestauranteEntity restaurante) {
+        this.restaurante = restaurante;
     }
 
     public void setPagoOnline(Boolean pagoOnline) {
@@ -130,23 +140,35 @@ public class PedidoEntity {
     }
 
     public Set<ItemEntity> getItem() {
-        return item;
+        return items;
     }
 
     public void setItem(Set<ItemEntity> item) {
-        this.item = item;
+        this.items = item;
     }
 
     /*Relaciones*/
     @OneToMany(mappedBy = "pedido")
-    private Set<ReclamoEntity> reclamo;
+    private Set<ReclamoEntity> reclamo = new HashSet<>();
 
     @ManyToOne
     @JoinColumn(name = "idCliente",referencedColumnName = "email")
     private ClienteEntity cliente;
 
-    @OneToMany(mappedBy = "pedido")
-    private Set<ItemEntity> item;
+    @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL)
+    private Set<ItemEntity> items = new HashSet<>();
+    public void addItem(ItemEntity item){
+        items.add(item);
+        item.setPedido(this);
+    }
+    public void removeItem(ItemEntity item){
+        items.remove(item);
+        item.setPedido(null);
+    }
+
+    @ManyToOne
+    @JoinColumn(name = "idRestaurante",referencedColumnName = "email")
+    private RestauranteEntity restaurante;
 
 
 }
