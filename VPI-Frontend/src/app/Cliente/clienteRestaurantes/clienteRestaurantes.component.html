@@ -100,7 +100,7 @@
 <div class="d-flex d-flex flex-column justify-content-center align-items-center text-center">-->
     <div class="container text-center mb-3">
         <div class="row row-cols-1 row-cols-md-4 g-3  text-center mb-4 ">
-            <div class="col">
+            <div class="col" *ngFor="let restaurante of restaurantes">
                 <div class="card border h-70 border-warning shadow-0 " style="max-width: 18rem;">
                     <div class="bg-image hover-overlay ripple" data-mdb-ripple-color="light">
                         <img src="./assets/burguerKing.png" height="200" alt="" loading="lazy" />
@@ -111,66 +111,9 @@
                     </div>
 
                     <div class="card-body">
-                        <h5 class="card-title" style="background-color: #FFA900;">Burguer King <a><i class="far fa-heart"></i></a> </h5>
+                        <h5 class="card-title" style="background-color: #FFA900;">{{ restaurante.nombreRestaurante }} <a><i class="far fa-heart"></i></a> </h5>
                         <p class="card-text">
-                            Some quick example text to build on the card title and make up the bulk of the card's content.
-                        </p>
-                        <a href="#!" class="btn btn-primary" style="background-color: #FFA900;">Hacer pedido</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col">
-                <div class="card border h-70 border-warning shadow-0 " style="max-width: 18rem;">
-                    <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
-                        <img src="./assets/sbarro.png" height="200" alt="" loading="lazy" />
-                        <a href="#!">
-                            <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div>
-                        </a>
-                    </div>
-                    <div class="card-body">
-                        <h5 class="card-title" style="background-color: #FFA900;">Sbarro <i class="fas fa-heart"></i></h5>
-                        <p class="card-text">
-                            Some quick example text to build on the card title and make up the bulk of the card's content.
-                        </p>
-                        <a href="#!" class="btn btn-primary" style="background-color: #FFA900;">Hacer pedido</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card border h-70 border-warning shadow-0" style="max-width: 18rem;">
-                    <div class="bg-image hover-overlay ripple" data-mdb-ripple-color="light">
-
-                        <img src="./assets/laCigale.png" height="200" alt="" loading="lazy" />
-                        <a href="#!">
-                            <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div>
-                        </a>
-                    </div>
-                    <div class="card-body">
-                        <h5 class="card-title" style="background-color: #FFA900;">La Cigale <i class="fas fa-heart"></i></h5>
-
-                        <p class="card-text">
-                            Some quick example text to build on the card title and make up the bulk of the card's content.
-                        </p>
-                        <a href="#!" class="btn btn-primary" style="background-color: #FFA900;">Hacer pedido</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col">
-                <div class="card border h-70 border-warning shadow-0" style="max-width: 18rem;">
-                    <div class="bg-image hover-overlay ripple" data-mdb-ripple-color="light">
-
-                        <img src="./assets/starbucks.png" height="200" alt="" loading="lazy" />
-                        <a href="#!">
-                            <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div>
-                        </a>
-                    </div>
-                    <div class="card-body">
-                        <h5 class="card-title" style="background-color: #FFA900;">Starbucks <i class="fas fa-heart"></i></h5>
-
-                        <p class="card-text">
-                            Some quick example text to build on the card title and make up the bulk of the card's content.
+                            {{ restaurante.descripcionMenues }} {{ restaurante.horario }} {{ restaurante.precioEnvio }}
                         </p>
                         <a href="#!" class="btn btn-primary" style="background-color: #FFA900;">Hacer pedido</a>
                     </div>
@@ -178,23 +121,6 @@
             </div>
 
 
-            <div class="col">
-                <div class="card border h-70 border-warning shadow-0 " style="max-width: 18rem;">
-                    <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
-                        <img src="./assets/laPasiva.png" height="200" alt="" loading="lazy" />
-                        <a href="#!">
-                            <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div>
-                        </a>
-                    </div>
-                    <div class="card-body">
-                        <h5 class="card-title" style="background-color: #FFA900;">La Pasiva <i class="fas fa-heart"></i></h5>
-                        <p class="card-text">
-                            Some quick example text to build on the card title and make up the bulk of the card's content.
-                        </p>
-                        <a href="#!" class="btn btn-primary" style="background-color: #FFA900;">Hacer pedido</a>
-                    </div>
-                </div>
-            </div>
 
         </div>
     </div>
