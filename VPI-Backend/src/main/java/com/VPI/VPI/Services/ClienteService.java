@@ -1,15 +1,9 @@
 package com.VPI.VPI.Services;
 
 
-import com.VPI.VPI.Dtos.AltaItemDto;
-import com.VPI.VPI.Dtos.AltaPedidoDto;
-import com.VPI.VPI.Dtos.NuevoClienteDto;
-import com.VPI.VPI.Dtos.RestauranteDto;
+import com.VPI.VPI.Dtos.*;
 import com.VPI.VPI.Entities.*;
-import com.VPI.VPI.Repositories.IClienteRepository;
-import com.VPI.VPI.Repositories.IItemRepository;
-import com.VPI.VPI.Repositories.IPedidoRepository;
-import com.VPI.VPI.Repositories.IRestauranteRepository;
+import com.VPI.VPI.Repositories.*;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -35,6 +29,8 @@ public class ClienteService implements IClienteService {
     private IItemRepository itemRepository;
     @Autowired
     private IRestauranteRepository restauranteRepository;
+    @Autowired
+    private IMenuRepository menuRepository;
 
     private ClienteEntity mapToEntity(NuevoClienteDto clienteDto)  {
         ClienteEntity clienteEntity = modelMapper.map(clienteDto, ClienteEntity.class);
@@ -63,6 +59,11 @@ public class ClienteService implements IClienteService {
     private List<RestauranteDto> mapToDto(List<RestauranteEntity> restauranteEntities) {
         List<RestauranteDto> restauranteDtos = Arrays.asList(modelMapper.map(restauranteEntities, RestauranteDto[].class));
         return restauranteDtos;
+    }
+
+    private List<MenuDto> mapToDtos(List<MenuEntity> menuEntity)  {
+        List<MenuDto> menusDto = Arrays.asList(modelMapper.map(menuEntity, MenuDto[].class));
+        return menusDto;
     }
 
 
@@ -136,6 +137,12 @@ public class ClienteService implements IClienteService {
     public List<RestauranteDto> getRestaurantes() {
         List<RestauranteDto> restauranteDtos = mapToDto(restauranteRepository.findByConfirmadoTrueAndAbiertoTrueAndBloqueadoFalse());
         return restauranteDtos;
+    }
+
+    @Override
+    public List<MenuDto> getMenusResturante(String idRestaurante) {
+        List<MenuDto> menusDto = mapToDtos(menuRepository.menusRestaurante(idRestaurante));
+        return menusDto;
     }
 
 

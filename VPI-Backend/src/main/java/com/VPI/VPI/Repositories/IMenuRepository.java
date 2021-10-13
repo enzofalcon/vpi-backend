@@ -6,11 +6,16 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
 public interface IMenuRepository extends JpaRepository<MenuEntity, Integer> {
 
    @Query("select count(*) FROM MenuEntity m JOIN RestauranteEntity r on m.restaurante=r.email where m.nombre = :nombre and r.email=:restaurante")
    Integer cantMenu(@Param("nombre")String nombre, @Param("restaurante")String restaurante);
+
+   @Query("select m FROM MenuEntity m JOIN RestauranteEntity r on m.restaurante=r.email where  r.email=:restaurante")
+   List<MenuEntity> menusRestaurante(@Param("restaurante")String restaurante);
 
 }
 

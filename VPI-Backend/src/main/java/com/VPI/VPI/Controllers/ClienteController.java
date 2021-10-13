@@ -1,6 +1,7 @@
 package com.VPI.VPI.Controllers;
 
 import com.VPI.VPI.Dtos.AltaPedidoDto;
+import com.VPI.VPI.Dtos.MenuDto;
 import com.VPI.VPI.Dtos.RestauranteDto;
 import com.VPI.VPI.Services.IClienteService;
 import io.swagger.annotations.Api;
@@ -37,6 +38,12 @@ public class ClienteController {
     public List<RestauranteDto> getAllRsestaurantes() {
 
         return clienteService.getRestaurantes();
+    }
+
+    @GetMapping("/getMenusRestaurante")
+    public List<MenuDto> getMenusRestaurante(String idResturante) {
+
+        return clienteService.getMenusResturante(idResturante);
     }
 
 }
