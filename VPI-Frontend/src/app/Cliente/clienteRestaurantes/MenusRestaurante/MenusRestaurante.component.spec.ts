@@ -3,21 +3,21 @@ import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { DebugElement } from '@angular/core';
 
-import { ResetPassPantallaComponent } from './resetPass-Pantalla.component';
+import { MenusRestauranteComponent } from './MenusRestaurante.component';
 
-describe('ResetPassPantallaComponent', () => {
-  let component: ResetPassPantallaComponent;
-  let fixture: ComponentFixture<ResetPassPantallaComponent>;
+describe('MenusRestauranteComponent', () => {
+  let component: MenusRestauranteComponent;
+  let fixture: ComponentFixture<MenusRestauranteComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ResetPassPantallaComponent ]
+      declarations: [ MenusRestauranteComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ResetPassPantallaComponent);
+    fixture = TestBed.createComponent(MenusRestauranteComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

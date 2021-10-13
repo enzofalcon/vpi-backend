@@ -41,9 +41,9 @@ public class ClienteController {
     }
 
     @GetMapping("/getMenusRestaurante")
-    public List<MenuDto> getMenusRestaurante(String idResturante) {
+    public List<MenuDto> getMenusRestaurante(String nombreRestaurante) {
 
-        return clienteService.getMenusResturante(idResturante);
+        return clienteService.getMenusResturante(nombreRestaurante);
     }
 
 }

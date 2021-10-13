@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router, ActivatedRouteSnapshot } from '@angular/router';
+import { Router, ActivatedRouteSnapshot, ActivatedRoute } from '@angular/router';
 import { Restaurante } from 'src/app/models/Restaurante/Restaurante';
 import { AuthService } from 'src/app/service/auth.service';
 import { ClienteService } from '../../service/Cliente/cliente.service';
@@ -13,7 +13,8 @@ export class ClienteRestaurantesComponent implements OnInit {
 
   restaurantes: Restaurante[] = [];
 
-  constructor(private clienteService: ClienteService, private router : Router) { }
+  constructor(
+    private clienteService: ClienteService, private router : Router,private activatedRoute : ActivatedRoute) { }
 
   ngOnInit() {
     this.cargarRestaurantes();
@@ -31,6 +32,10 @@ export class ClienteRestaurantesComponent implements OnInit {
         console.log(err);
       }
     );
+  }
+
+  menus(nombreRest: string):void{
+    this.router.navigate(['/clienteRestaurante/',nombreRest]);
   }
 
 }

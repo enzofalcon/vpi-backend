@@ -140,8 +140,8 @@ public class ClienteService implements IClienteService {
     }
 
     @Override
-    public List<MenuDto> getMenusResturante(String idRestaurante) {
-        List<MenuDto> menusDto = mapToDtos(menuRepository.menusRestaurante(idRestaurante));
+    public List<MenuDto> getMenusResturante(String nomRestaurante) {
+        List<MenuDto> menusDto = mapToDtos(menuRepository.menusRestaurante(nomRestaurante));
         return menusDto;
     }
 

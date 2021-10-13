@@ -54,7 +54,7 @@ export class LoginComponent implements OnInit {
         this.toastr.success('Va pa i '+ data.email, '',{
           timeOut: 3000, positionClass: 'toast-top-center',
         });
-        this.router.navigate(['/']);
+        this.router.navigate(['/clienteRestaurante']);
         console.log(data);
       },
       err=>{
@@ -66,6 +66,7 @@ export class LoginComponent implements OnInit {
       }
     );
   }
+
   ResetPass():void{
     if(this.resetearPass == false)
       this.resetearPass = true;

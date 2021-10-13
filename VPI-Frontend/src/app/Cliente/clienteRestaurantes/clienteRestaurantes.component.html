@@ -1,5 +1,5 @@
 <header>
-    <app-menu-pantalla></app-menu-pantalla>
+    <app-menu></app-menu>
 
     <div class="container text-center mb-2">
         <!--Buscador-->
@@ -115,7 +115,7 @@
                         <p class="card-text">
                             {{ restaurante.descripcionMenues }} {{ restaurante.horario }} {{ restaurante.precioEnvio }}
                         </p>
-                        <a href="#!" class="btn btn-primary" style="background-color: #FFA900;">Hacer pedido</a>
+                        <a class="btn btn-primary" style="background-color: #FFA900;" (click)="menus(restaurante.nombreRestaurante)">Hacer pedido</a>
                     </div>
                 </div>
             </div>

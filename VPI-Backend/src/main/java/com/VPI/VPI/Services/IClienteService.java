@@ -15,7 +15,7 @@ public interface IClienteService {
     boolean isBloqueado(String email);
     PedidoEntity altaPedido(AltaPedidoDto altaPedidoDto, String idRest, String idCliente);
     List<RestauranteDto> getRestaurantes();
-    List<MenuDto> getMenusResturante(String idRestaurante);
+    List<MenuDto> getMenusResturante(String nomRestaurante);
 
 
 
