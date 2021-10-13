@@ -5,7 +5,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 
 
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 
 
@@ -26,10 +26,12 @@ import { MenuPantallaComponent } from './Pantallas/menu-pantalla/menu-pantalla.c
 import { ResetPassPantallaComponent } from './Pantallas/resetPass-Pantalla/resetPass-Pantalla.component';
 import { RegistroPantallaComponent } from './Pantallas/registro-pantalla/registro-pantalla.component';
 import { RegistroAdminPantallaComponent } from './Pantallas/registroAdmin-Pantalla/registroAdmin-Pantalla.component';
-import { ClienteRestaurantesComponent } from './Pantallas/Cliente/clienteRestaurantes/clienteRestaurantes.component';
+import { ClienteRestaurantesComponent } from './Cliente/clienteRestaurantes/clienteRestaurantes.component';
 import { FooterComponent } from './Pantallas/footer/footer.component';
 import { RestauranteMenuComponent } from './Pantallas/Cliente/restaurante-menu/restaurante-menu.component';
 import { AltaMenuComponent } from './Restaurante/Menus/altaMenu/altaMenu.component';
+
+
 
 
 
@@ -55,6 +57,7 @@ import { AltaMenuComponent } from './Restaurante/Menus/altaMenu/altaMenu.compone
       
       
       
+      
    ],
   imports: [
     BrowserModule,
@@ -64,7 +67,7 @@ import { AltaMenuComponent } from './Restaurante/Menus/altaMenu/altaMenu.compone
     HttpClientModule,
     FormsModule
   ],
-  providers: [interceptorProvider],
+  providers: [ interceptorProvider],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

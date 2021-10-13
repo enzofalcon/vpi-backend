@@ -22,6 +22,9 @@ constructor(private tokenService: TokenService,
       if(rol === 'Admin'){
         this.realRol = 'Admin';
       }
+      if(rol === 'Cliente'){
+        this.realRol = 'Cliente';
+      }
      
 
     });

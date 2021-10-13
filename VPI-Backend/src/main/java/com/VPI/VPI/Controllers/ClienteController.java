@@ -14,6 +14,7 @@ import javax.validation.Valid;
 import java.util.List;
 
 //@PreAuthorize("hasAuthority('Cliente')")//seguridad basica del controlador
+@CrossOrigin
 @RestController
 @RequestMapping(value = "/cliente")
 @Api( tags = "Cliente")
@@ -32,7 +33,7 @@ public class ClienteController {
     }
 
 
-    @GetMapping("/GetAllRestaurantes")
+    @GetMapping("/getAllRestaurantes")
     public List<RestauranteDto> getAllRsestaurantes() {
 
         return clienteService.getRestaurantes();

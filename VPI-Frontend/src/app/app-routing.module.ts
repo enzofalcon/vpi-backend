@@ -11,7 +11,7 @@ import { LoginPantallaComponent } from './Pantallas/login-pantalla/login-pantall
 import { ResetPassPantallaComponent } from './Pantallas/resetPass-Pantalla/resetPass-Pantalla.component';
 import { RegistroPantallaComponent } from './Pantallas/registro-pantalla/registro-pantalla.component';
 import { RegistroAdminPantallaComponent } from './Pantallas/registroAdmin-Pantalla/registroAdmin-Pantalla.component';
-import { ClienteRestaurantesComponent } from './Pantallas/Cliente/clienteRestaurantes/clienteRestaurantes.component';
+import { ClienteRestaurantesComponent } from './Cliente/clienteRestaurantes/clienteRestaurantes.component';
 import { RestauranteMenuComponent } from './Pantallas/Cliente/restaurante-menu/restaurante-menu.component';
 import { AltaMenuComponent } from './Restaurante/Menus/altaMenu/altaMenu.component';
 
@@ -31,10 +31,10 @@ const routes: Routes = [
   {path: '', component: IndexComponent},
   {path: 'login', component: LoginComponent},
   {path: 'registro', component: RegistroComponent},
-  {path: 'sendemail', component: SendEmailComponent},
   {path: 'changePassword/:tokenPassword', component: ChangePasswordComponent},
   {path: 'altaMenu', component: AltaMenuComponent},
   {path: 'admin', component: AdminComponent, canActivate: [guard], data:{expectedRol: ['Admin']}},
+  {path: 'clienteRestaurante', component: ClienteRestaurantesComponent, canActivate: [guard], data:{expectedRol: ['Cliente']}},
   {path: '**', redirectTo: '', pathMatch: 'full'}
 ];
 
