@@ -1,6 +1,7 @@
-import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest, HTTP_INTERCEPTORS, HttpResponse } from '@angular/common/http';
+import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest, HTTP_INTERCEPTORS, HttpResponse, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment';
 import { TokenService } from '../token.service';
 
 @Injectable
@@ -17,22 +18,17 @@ private AUTH_HEADER = "Authorization";
     let intReq = req;
     const token = this.tokenService.getToken();
     
-    if(token==null){
-      intReq = req.clone({ setHeaders: {
-        'Authorization': `Bearer ${token}`
-    },
-    withCredentials: true
-}); } 
-    return next.handle(intReq);
-
-  }
- /* httpOptions = {
-    headers: new HttpHeaders({
-      'Content-Type':  'application/json',
-      Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwZXRlci0xMjZAaG90bWFpbC5jb20iLCJleHAiOjE2MzQxMjczMzh9._sr_QlKyIWmB_uimwg5wCSN7whIpZMQ486YKi1C7YQQ'
-    })
-  };*/
-
+if (token!=null) {
+const modifiedReq = req.clone({ 
+  setHeaders: {
+    'Content-Type': 'application/json; charset=utf-8',
+    Accept: 'application/json',
+    Authorization: `Bearer ${token}`
 }
-
+});
+return next.handle(modifiedReq);
+}
+return next.handle(req);
+}
+}
 export const interceptorProvider = [{ provide: HTTP_INTERCEPTORS, useClass: InterceptorService, multi: true}];

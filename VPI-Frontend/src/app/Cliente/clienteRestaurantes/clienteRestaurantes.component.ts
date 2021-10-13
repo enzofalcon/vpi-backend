@@ -25,6 +25,7 @@ export class ClienteRestaurantesComponent implements OnInit {
     this.clienteService.getAllRestaurantes().subscribe(
       data => {
         this.restaurantes = data;
+        console.log(data)
       },
       err => {
         console.log(err);
