@@ -1,7 +1,9 @@
 package com.VPI.VPI.Services;
 
+import com.VPI.VPI.Dtos.AltaAgregadoDto;
 import com.VPI.VPI.Dtos.NuevoMenuDto;
 import com.VPI.VPI.Dtos.NuevoRestauranteDto;
+import com.VPI.VPI.Entities.AgregadoEntity;
 import com.VPI.VPI.Entities.MenuEntity;
 import com.VPI.VPI.Entities.RestauranteEntity;
 
@@ -16,6 +18,7 @@ public interface IRestauranteService {
     Boolean existsByNroHabilitacion(String  nroHabilitacion);
     boolean isBloqueado(String email);
     boolean isConfirmado(String email);
+    AgregadoEntity altaAgregado(AltaAgregadoDto agregadoDto, String idRestaurante);
 
 
 

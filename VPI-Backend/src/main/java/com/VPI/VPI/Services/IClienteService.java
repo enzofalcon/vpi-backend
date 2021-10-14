@@ -1,9 +1,6 @@
 package com.VPI.VPI.Services;
 
-import com.VPI.VPI.Dtos.AltaPedidoDto;
-import com.VPI.VPI.Dtos.MenuDto;
-import com.VPI.VPI.Dtos.NuevoClienteDto;
-import com.VPI.VPI.Dtos.RestauranteDto;
+import com.VPI.VPI.Dtos.*;
 import com.VPI.VPI.Entities.ClienteEntity;
 import com.VPI.VPI.Entities.PedidoEntity;
 
@@ -16,6 +13,7 @@ public interface IClienteService {
     PedidoEntity altaPedido(AltaPedidoDto altaPedidoDto, String idRest, String idCliente);
     List<RestauranteDto> getRestaurantes();
     List<MenuDto> getMenusResturante(String nomRestaurante);
+    List<AltaAgregadoDto> agragadosByMenu(Integer idMenu);
 
 
 

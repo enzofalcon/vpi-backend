@@ -1,11 +1,14 @@
 package com.VPI.VPI.Services;
 
 
+import com.VPI.VPI.Dtos.AltaAgregadoDto;
 import com.VPI.VPI.Dtos.NuevoMenuDto;
 import com.VPI.VPI.Dtos.NuevoRestauranteDto;
+import com.VPI.VPI.Entities.AgregadoEntity;
 import com.VPI.VPI.Entities.ClienteEntity;
 import com.VPI.VPI.Entities.MenuEntity;
 import com.VPI.VPI.Entities.RestauranteEntity;
+import com.VPI.VPI.Repositories.IAgregadoRepository;
 import com.VPI.VPI.Repositories.IMenuRepository;
 import com.VPI.VPI.Repositories.IRestauranteRepository;
 import org.modelmapper.ModelMapper;
@@ -28,6 +31,8 @@ public class RestauranteService implements IRestauranteService {
     private ModelMapper modelMapper;
     @Autowired
     private PasswordEncoder passwordEncoder;
+    @Autowired
+    private IAgregadoRepository agregadoRepository;
 
     private MenuEntity mapToEntity(NuevoMenuDto menuDto)  {
         MenuEntity menuEntity = modelMapper.map(menuDto, MenuEntity.class);
@@ -37,6 +42,10 @@ public class RestauranteService implements IRestauranteService {
     private RestauranteEntity mapToEntity(NuevoRestauranteDto restauranteDto)  {
         RestauranteEntity restauranteEntity = modelMapper.map(restauranteDto, RestauranteEntity.class);
         return restauranteEntity;
+    }
+    private AgregadoEntity mapToEntity(AltaAgregadoDto agregadoDto)  {
+        AgregadoEntity agregadoEntity = modelMapper.map(agregadoDto, AgregadoEntity.class);
+        return agregadoEntity;
     }
 
 
@@ -127,6 +136,20 @@ public class RestauranteService implements IRestauranteService {
         Optional<RestauranteEntity> restOpt = restauranteRepository.findByEmail(email);
         RestauranteEntity restaurante = restOpt.get();
         return restaurante.getConfirmado();
+    }
+
+    @Override
+    public AgregadoEntity altaAgregado(AltaAgregadoDto agregadoDto, String idRestaurante) {
+        AgregadoEntity agregado= mapToEntity(agregadoDto);
+
+        Optional<RestauranteEntity>  restauranteEntity = restauranteRepository.findByEmail(idRestaurante);
+        RestauranteEntity restaurante = restauranteEntity.get();
+        AgregadoEntity agregadoEntity = new AgregadoEntity();
+        agregadoEntity.setRestaurante(restaurante);
+        agregadoEntity.setCosto(agregadoDto.getCosto());
+        agregadoEntity.setNombre(agregadoDto.getNombre());
+
+        return agregadoRepository.save(agregadoEntity);
     }
 
 

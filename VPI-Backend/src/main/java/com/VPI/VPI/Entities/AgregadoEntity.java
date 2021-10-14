@@ -16,10 +16,12 @@ public class AgregadoEntity {
     public AgregadoEntity() {
     }
 
-    public AgregadoEntity(Integer id, String nombre, Double costo) {
+    public AgregadoEntity(Integer id, String nombre, Double costo, Set<MenuEntity> menu, RestauranteEntity restaurante) {
         this.id = id;
         this.nombre = nombre;
         this.costo = costo;
+        this.menu = menu;
+        this.restaurante = restaurante;
     }
 
     public Integer getId() {
@@ -52,6 +54,14 @@ public class AgregadoEntity {
 
     public void setMenu(Set<MenuEntity> menu) {
         this.menu = menu;
+    }
+
+    public RestauranteEntity getRestaurante() {
+        return restaurante;
+    }
+
+    public void setRestaurante(RestauranteEntity restaurante) {
+        this.restaurante = restaurante;
     }
 
     /*Relaciones*/

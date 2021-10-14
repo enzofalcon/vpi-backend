@@ -31,6 +31,8 @@ public class ClienteService implements IClienteService {
     private IRestauranteRepository restauranteRepository;
     @Autowired
     private IMenuRepository menuRepository;
+    @Autowired
+    private IAgregadoRepository agregadoRepository;
 
     private ClienteEntity mapToEntity(NuevoClienteDto clienteDto)  {
         ClienteEntity clienteEntity = modelMapper.map(clienteDto, ClienteEntity.class);
@@ -64,6 +66,11 @@ public class ClienteService implements IClienteService {
     private List<MenuDto> mapToDtos(List<MenuEntity> menuEntity)  {
         List<MenuDto> menusDto = Arrays.asList(modelMapper.map(menuEntity, MenuDto[].class));
         return menusDto;
+    }
+
+    private List<AltaAgregadoDto> mapAgregadoToDtos(List<AgregadoEntity> agregadoEntities)  {
+        List<AltaAgregadoDto> agregadoDtos = Arrays.asList(modelMapper.map(agregadoEntities, AltaAgregadoDto[].class));
+        return agregadoDtos;
     }
 
 
@@ -143,6 +150,14 @@ public class ClienteService implements IClienteService {
     public List<MenuDto> getMenusResturante(String nomRestaurante) {
         List<MenuDto> menusDto = mapToDtos(menuRepository.menusRestaurante(nomRestaurante));
         return menusDto;
+    }
+
+    @Override
+    public List<AltaAgregadoDto> agragadosByMenu(Integer idMenu) {
+        Optional<MenuEntity> menuOpt = menuRepository.findByIdMenu(idMenu);
+        MenuEntity menu = menuOpt.get();
+        List<AltaAgregadoDto> agregadoDtos = mapAgregadoToDtos(agregadoRepository.findByMenu(menu));
+        return agregadoDtos;
     }
 
 

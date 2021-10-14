@@ -1,5 +1,6 @@
 package com.VPI.VPI.Controllers;
 
+import com.VPI.VPI.Dtos.AltaAgregadoDto;
 import com.VPI.VPI.Dtos.AltaPedidoDto;
 import com.VPI.VPI.Dtos.MenuDto;
 import com.VPI.VPI.Dtos.RestauranteDto;
@@ -45,5 +46,13 @@ public class ClienteController {
 
         return clienteService.getMenusResturante(nombreRestaurante);
     }
+
+    @GetMapping("/getAgregados")
+    public List<AltaAgregadoDto> getAgregados(Integer idMenu) {
+
+        return clienteService.agragadosByMenu(idMenu);
+    }
+
+
 
 }
