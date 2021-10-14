@@ -14,7 +14,7 @@ public class NuevoClienteDto {
     private String apellido;
     @NotBlank
     private String celular;
-    private String foto;
+    private String urlFoto;
 
 
     public String getEmail() {
@@ -57,11 +57,11 @@ public class NuevoClienteDto {
         this.celular = celular;
     }
 
-    public String getFoto() {
-        return foto;
+    public String getUrlFoto() {
+        return urlFoto;
     }
 
-    public void setFoto(String foto) {
-        this.foto = foto;
+    public void setUrlFoto(String urlFoto) {
+        this.urlFoto = urlFoto;
     }
 }
