@@ -12,7 +12,14 @@ export class MenusRestauranteComponent implements OnInit {
 
   nombreRestaurante: string;
   menus: Menu[];
+  idMenu: number;
+  nombre: string;
+  costo: number;
+  cantidad: number;
+  cantModal: number;
+  costoSinCantidad: number;
 
+  
   constructor(
     private router: Router,
     private activatedRoute : ActivatedRoute,
@@ -38,6 +45,17 @@ cargarMenus(): void {
   );
 }
 
+seleccionado(idMenu: number,nombre: string, costo:number, descuento:number):void{
+  this.idMenu = idMenu;
+  this.nombre = nombre;
+  this.costoSinCantidad = costo-(costo*descuento)/100;
+  this.costo = this.costoSinCantidad;
+}
+
+Oncantidad(){
+  this.cantidad = this.cantModal;
+  this.costo = this.costoSinCantidad*this.cantidad;
+}
 
 
 }
