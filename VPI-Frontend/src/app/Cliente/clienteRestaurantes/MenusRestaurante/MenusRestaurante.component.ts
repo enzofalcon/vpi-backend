@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Menu } from '../../../models/Restaurante/Menu';
 import { ClienteService } from '../../../service/Cliente/cliente.service';
 import { Agregado } from '../../../models/Restaurante/Agregado';
+import { FormBuilder, FormGroup, FormArray, FormControl, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-MenusRestaurante',
@@ -23,18 +24,30 @@ export class MenusRestauranteComponent implements OnInit {
   agregadoSeleccinado: number;
   costoAgregdo: number;
   totalAgregdo: number = 0;
-
+  indexAgregado: number;
+  isAgregado: boolean;
+  form: FormGroup;
+  checkArray: FormArray;
   
   constructor(
     private router: Router,
     private activatedRoute : ActivatedRoute,
-    private clienteService: ClienteService
-  ) { }
-
+    private clienteService: ClienteService,
+    private fb: FormBuilder
+  ) { 
+    
+}
   ngOnInit(){
     this.cargarMenus();
     this.costoAgregdo=0;
     this.cantModal=1;
+    this.isAgregado=false;
+    this.form = this.fb.group({
+      checkArray: this.fb.array([])
+    })
+
+    this.form.reset;
+    
 
 }
 
@@ -77,20 +90,68 @@ cargarAgregados(): void {
   );
 }
 
-OnSumAgregado(costoAgregadoModal: number ){
+OnSumAgregado(costoAgregadoModal: number, index: number ){
   this.costoAgregdo += costoAgregadoModal;
- // this.totalAgregdo = 
+  this.indexAgregado = index;
 
+ 
 }
-OnRestgregado(costoAgregadoModal: number ){
+OnRestgregado(costoAgregadoModal: number, index: number ){
   if(this.costoAgregdo>0){
   this.costoAgregdo -= costoAgregadoModal;
+  this.indexAgregado = index;
+  
   }
+  
 
 }
 OnClose(){
   this.costoAgregdo=0;
   this.cantModal=1;
+  
+ this.limpiarForm();
+  
+  
 }
 
+
+
+onCheckboxChange(e) {
+    this.checkArray = this.form.get('checkArray') as FormArray;
+
+  if (e.target.checked) {
+    this.checkArray.push(new FormControl(e.target.value));
+  } else {
+    let i: number = 0;
+    this.checkArray.controls.forEach((item: FormControl) => {
+      if (item.value == e.target.value) {
+        this.checkArray.removeAt(i);
+        return;
+      }
+      i++;
+    });
+  }
+  
 }
+
+
+submitForm() {
+  console.log(this.form.value);
+  this.limpiarForm();
+}
+
+
+limpiarForm(){
+  let i: number = 0;
+  this.checkArray.controls.forEach((item: FormControl) => {
+   
+     this.checkArray.removeAt(i);
+  
+    });
+  }
+
+}
+
+
+
+

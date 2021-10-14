@@ -172,47 +172,60 @@
                             <div class="container-fluid ">
 
 
-                                <div class="col-12 col-m-6 col-lg-7 justify-content-center align-items-center text-center">
-                                    <div class="input-group mb-3">
-                                        <span class="input-group-text border-0">Unidades</span>
-                                        <span class="input-group-text"></span>
-                                        <input type="number" class="form-control" min="1" max="10" [(ngModel)]="cantModal" (change)="Oncantidad()" />
-                                        <span class="input-group-text"></span>
-                                    </div>
-                                    <div class="col-1 col-md-4 col-lg-12 justify-content-center align-items-center text-center">
-                                        <h5 class="card-title">Costo $ {{costo}}</h5>
-                                    </div>
-                                    <hr/>
-                                    <div class="col-12 col-m-6 col-lg-7">
 
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text border-0">Unidades</span>
+                                    <span class="input-group-text"></span>
+                                    <input type="number" class="form-control" min="1" max="10" [(ngModel)]="cantModal" (change)="Oncantidad()" />
+                                    <span class="input-group-text"></span>
+                                </div>
+                                <div class="col-1 col-md-4 col-lg-12 justify-content-center align-items-center text-center">
+                                    <h5 class="card-title">Costo $ {{costo}}</h5>
+                                </div>
+                                <hr/>
+                                <div class="col-12 col-m-6 col-lg-7">
+                                    <form [formGroup]="form" (ngSubmit)="submitForm()">
                                         <h5 class="card-title">Extras</h5>
                                         <table class="table">
                                             <thead>
 
                                             </thead>
+
                                             <tbody>
-                                                <tr *ngFor="let agregado of agregados">
+                                                <tr *ngFor="let agregado of agregados; let i = index" [attr.data-index]="i">
                                                     <th scope="row">
 
                                                     </th>
-                                                    <div class="form-check">
-                                                        <a class="btn btn-primary" style="background-color: #3b5998;" role="button" (click)="OnSumAgregado(agregado.costo)"><i class="fas fa-plus"></i></a>
-                                                        <a class="btn btn-primary" style="background-color: #f00303;" role="button" (click)="OnRestgregado(agregado.costo)"><i class="fas fa-minus"></i></a>
-                                                    </div>
-                                                    <td>{{agregado.nombre}}</td>
-                                                    <td>${{agregado.costo}} </td>
+
+                                                    <td>
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" [value]="agregado.nombre" (change)="onCheckboxChange($event)" />
+                                                            <!--checked-->
+
+
+                                                            {{agregado.nombre}}
+                                                        </div>
+                                                    </td>
+                                                    <td>${{agregado.costo}}</td>
+
                                                 </tr>
 
                                             </tbody>
                                         </table>
-                                    </div>
-                                    <hr />
 
-                                    <div class="col-12 col-m-10 col-lg-7">
-                                        <h5 class="card-title">Costo agregados $ {{costoAgregdo}}</h5>
-                                        <h5 class="card-title">Total $ 140</h5>
-                                    </div>
+
+
+                                        <button type="submit" class="btn btn-outline-warning" value="Submit" data-mdb-ripple-color="dark">Agregar extras</button>
+                                    </form>
                                 </div>
+                                <hr />
+
+
+                                <div class="col-12 col-m-10 col-lg-7">
+                                    <h5 class="card-title">Costo agregados $ {{costoAgregdo}} index{{indexAgregado}}</h5>
+                                    <h5 class="card-title">Total $ 140</h5>
+                                </div>
+
 
                             </div>
                         </div>
@@ -225,7 +238,10 @@
                 </div>
             </div>
         </div>
+
+
     </div>
+
 
 
 
