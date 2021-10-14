@@ -20,7 +20,7 @@ export class RegistroComponent implements OnInit {
   apellido: string;
   password: string; 
   celular: string;
-  foto: string;
+  foto: File;
   /*Restaurante*/
   NuevoRestaurante : NuevoRestaurante;
   nombreRestaurante: string;
@@ -35,9 +35,10 @@ export class RegistroComponent implements OnInit {
   isLogged = false;
   lista: string[]=[];
   seleccionado: string = "Cliente";
+  urlFoto: string = "";
   capturado: string;
   cliente: boolean = true;
-
+  form: FormData;
   constructor(
     private tokenService : TokenService,
     private authService : AuthService,
@@ -77,8 +78,12 @@ export class RegistroComponent implements OnInit {
   onRegisterRestaurante():void{
     this.NuevoRestaurante = new NuevoRestaurante(this.email, this.password, this.nombreRestaurante,
       this.nroHabilitacion, this.razonSocial, this.rut, this.direccion, this.descripcionMenues, this.celular,
-      this.foto, this.precioEnvio, this.horario);
-    this.authService.registroRestaurante(this.NuevoRestaurante).subscribe(
+      this.precioEnvio, this.horario, this.urlFoto);
+      const formData = new FormData();
+      formData.append('restauranteDto', JSON.stringify(this.NuevoRestaurante));
+      formData.append('file',this.foto);
+
+    this.authService.registroRestaurante(formData).subscribe(
       data=> {
       this.toastr.success('Cuenta creada con exito', '',{
         timeOut: 3000, positionClass: 'toast-top-center'
@@ -103,5 +108,11 @@ export class RegistroComponent implements OnInit {
       this.cliente = false;
       else
       this.cliente = true;
+  }
+
+  subirIcono(files) {
+
+    let icono = <File>files[0];
+    this.foto = icono;
   }
 }

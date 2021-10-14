@@ -68,7 +68,7 @@ public class RestauranteService implements IRestauranteService {
         restauranteEntity.setConfirmado(false);
         restauranteEntity.setBloqueado(false);
         restauranteEntity.setCelular(restaurante.getCelular());
-        restauranteEntity.setFoto(restaurante.getFoto());
+        restauranteEntity.setFoto(restauranteDto.getUrlFoto());
         restauranteEntity.setPrecioEnvio(restaurante.getPrecioEnvio());
         restauranteEntity.setHorario(restaurante.getHorario());
 

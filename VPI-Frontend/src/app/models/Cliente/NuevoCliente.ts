@@ -6,11 +6,11 @@ export class NuevoCliente {
     nombre: string;
     apellido: string;
     celular: string;
-    foto: string;
+    foto: File;
     
     
 
-    constructor(nombre: string, apellido: string, email: string, password: string, celular :string, foto :string){
+    constructor(nombre: string, apellido: string, email: string, password: string, celular :string, foto :File){
         this.nombre = nombre;
         this.apellido = apellido;
         this.email = email;

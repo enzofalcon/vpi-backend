@@ -163,7 +163,8 @@
         </div>
         <div class="mb-1">
           <label for="formFileLg" class="form-label">Foto de perfil</label>
-          <input class="form-control form-control-lg" id="formFileLg" type="file" name="foto" id="foto" class="form-control" [(ngModel)]="foto" />
+          <input type="file" #file placeholder="Subir foto" (change)="subirIcono(file.files)"/>
+          
         </div>
         <button type="submit" class="btn btn-primary btn-block mb-3" style="background-color: #FFA900;" >Registrarse</button>
     </form>
