@@ -3,26 +3,34 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Restaurante } from 'src/app/models/Restaurante/Restaurante';
 import { Menu } from '../../models/Restaurante/Menu';
+import { Agregado } from '../../models/Restaurante/Agregado';
+import { environment } from 'src/environments/environment';
+
 
 @Injectable({
   providedIn: 'root'
 })
 export class ClienteService {
 
- 
-
+//base: 'http://localhost:8282/' 
+Base = environment.base;
 URL = 'http://localhost:8282/cliente/'
+
 
 constructor( private httpClient:HttpClient) { }
 
 
 
 public getAllRestaurantes(): Observable<Restaurante[]> {
-  return this.httpClient.get<Restaurante[]>( this.URL+'getAllRestaurantes');
+  return this.httpClient.get<Restaurante[]>( this.Base+'cliente/getAllRestaurantes');
 }
 
 public getMenusRestaurante(idRestaurante: string): Observable<Menu[]> {
-  return this.httpClient.get<Menu[]>( `${this.URL+'getMenusRestaurante?nombreRestaurante='}${idRestaurante}`);
+  return this.httpClient.get<Menu[]>( `${this.Base+'cliente/getMenusRestaurante?nombreRestaurante='}${idRestaurante}`);
+}
+
+public getAgrados(idMenu: number): Observable<Agregado[]> {
+  return this.httpClient.get<Agregado[]>( `${this.Base+'cliente/getAgregados?idMenu='}${idMenu}`);
 }
 
 

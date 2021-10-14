@@ -153,7 +153,7 @@
 
 
     <!-- Modal -->
-    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div id="exampleModal" class="modal hide fade in" data-keyboard="false" data-backdrop="static">
         <div class="modal-dialog  ">
             <div class="modal-content justify-content-center align-items-center ">
                 <div class="modal-header">
@@ -176,7 +176,7 @@
                                     <div class="input-group mb-3">
                                         <span class="input-group-text border-0">Unidades</span>
                                         <span class="input-group-text"></span>
-                                        <input type="number" class="form-control" placeholder="1" [(ngModel)]="cantModal" (change)="Oncantidad()" />
+                                        <input type="number" class="form-control" min="1" max="10" [(ngModel)]="cantModal" (change)="Oncantidad()" />
                                         <span class="input-group-text"></span>
                                     </div>
                                     <div class="col-1 col-md-4 col-lg-12 justify-content-center align-items-center text-center">
@@ -191,42 +191,25 @@
 
                                             </thead>
                                             <tbody>
-                                                <tr>
+                                                <tr *ngFor="let agregado of agregados">
                                                     <th scope="row">
-                                                        <div class="form-check">
-                                                            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" />
-                                                        </div>
-                                                    </th>
-                                                    <td>Aceitunas</td>
-                                                    <td>$20 </td>
 
-                                                </tr>
-                                                <tr>
-                                                    <th scope="row">
-                                                        <div class="form-check">
-                                                            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" />
-                                                        </div>
                                                     </th>
-                                                    <td>Huevo</td>
-                                                    <td>$30</td>
-
+                                                    <div class="form-check">
+                                                        <a class="btn btn-primary" style="background-color: #3b5998;" role="button" (click)="OnSumAgregado(agregado.costo)"><i class="fas fa-plus"></i></a>
+                                                        <a class="btn btn-primary" style="background-color: #f00303;" role="button" (click)="OnRestgregado(agregado.costo)"><i class="fas fa-minus"></i></a>
+                                                    </div>
+                                                    <td>{{agregado.nombre}}</td>
+                                                    <td>${{agregado.costo}} </td>
                                                 </tr>
-                                                <tr>
-                                                    <th scope="row">
-                                                        <div class="form-check">
-                                                            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" />
-                                                        </div>
-                                                    </th>
-                                                    <td>Morron</td>
-                                                    <td>$15</td>
 
-                                                </tr>
                                             </tbody>
                                         </table>
                                     </div>
                                     <hr />
 
-                                    <div class="col-12 col-m-6 col-lg-7">
+                                    <div class="col-12 col-m-10 col-lg-7">
+                                        <h5 class="card-title">Costo agregados $ {{costoAgregdo}}</h5>
                                         <h5 class="card-title">Total $ 140</h5>
                                     </div>
                                 </div>
@@ -237,7 +220,7 @@
 
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-danger btn-rounded btn-lg" data-mdb-dismiss="modal" aria-label="Close">Cerrar</button>
+                    <button type="button" class="btn btn-danger btn-rounded btn-lg" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Cerrar</button>
                     <button type="button" class="btn btn-warning btn-rounded btn-lg">Agregar al pedido</button>
                 </div>
             </div>

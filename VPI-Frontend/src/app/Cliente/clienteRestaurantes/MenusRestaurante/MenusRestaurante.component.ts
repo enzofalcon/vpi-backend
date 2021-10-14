@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Menu } from '../../../models/Restaurante/Menu';
 import { ClienteService } from '../../../service/Cliente/cliente.service';
+import { Agregado } from '../../../models/Restaurante/Agregado';
 
 @Component({
   selector: 'app-MenusRestaurante',
@@ -18,6 +19,10 @@ export class MenusRestauranteComponent implements OnInit {
   cantidad: number;
   cantModal: number;
   costoSinCantidad: number;
+  agregados: Agregado[];
+  agregadoSeleccinado: number;
+  costoAgregdo: number;
+  totalAgregdo: number = 0;
 
   
   constructor(
@@ -28,6 +33,8 @@ export class MenusRestauranteComponent implements OnInit {
 
   ngOnInit(){
     this.cargarMenus();
+    this.costoAgregdo=0;
+    this.cantModal=1;
 
 }
 
@@ -50,6 +57,7 @@ seleccionado(idMenu: number,nombre: string, costo:number, descuento:number):void
   this.nombre = nombre;
   this.costoSinCantidad = costo-(costo*descuento)/100;
   this.costo = this.costoSinCantidad;
+  this.cargarAgregados();
 }
 
 Oncantidad(){
@@ -57,5 +65,32 @@ Oncantidad(){
   this.costo = this.costoSinCantidad*this.cantidad;
 }
 
+cargarAgregados(): void {
+  this.clienteService.getAgrados(this.idMenu).subscribe(
+    data => {
+      this.agregados = data;
+      console.log(data)
+    },
+    err => {
+      console.log(err);
+    }
+  );
+}
+
+OnSumAgregado(costoAgregadoModal: number ){
+  this.costoAgregdo += costoAgregadoModal;
+ // this.totalAgregdo = 
+
+}
+OnRestgregado(costoAgregadoModal: number ){
+  if(this.costoAgregdo>0){
+  this.costoAgregdo -= costoAgregadoModal;
+  }
+
+}
+OnClose(){
+  this.costoAgregdo=0;
+  this.cantModal=1;
+}
 
 }
