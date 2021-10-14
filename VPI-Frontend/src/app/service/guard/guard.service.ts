@@ -19,8 +19,8 @@ constructor(private tokenService: TokenService,
     const roles = this.tokenService.getAuthorities();
    
     roles.forEach(rol=>{
-      if(rol === 'Admin'){
-        this.realRol = 'Admin';
+      if(rol === 'Restaurante'){
+        this.realRol = 'Restaurante';
       }
       if(rol === 'Cliente'){
         this.realRol = 'Cliente';

@@ -18,14 +18,13 @@ import { RegistroComponent } from './registro/registro.component';
 import { TokenService } from './service/token.service';
 import { AuthService } from './service/auth.service';
 import { InterceptorService, interceptorProvider } from './service/interceptor/interceptor.service';
-import { AdminComponent } from './admin/admin.component';
 import { ChangePasswordComponent } from './changePassword/change-password/change-password.component';
 import { SendEmailComponent } from './changePassword/send-email/send-email.component';
 import { ClienteRestaurantesComponent } from './Cliente/clienteRestaurantes/clienteRestaurantes.component';
-import { FooterComponent } from './Pantallas/footer/footer.component';
-import { RestauranteMenuComponent } from './Pantallas/Cliente/restaurante-menu/restaurante-menu.component';
 import { AltaMenuComponent } from './Restaurante/Menus/altaMenu/altaMenu.component';
 import { MenusRestauranteComponent } from './Cliente/clienteRestaurantes/MenusRestaurante/MenusRestaurante.component';
+import { FooterComponent } from './footer/footer.component';
+
 
 
 
@@ -39,15 +38,13 @@ import { MenusRestauranteComponent } from './Cliente/clienteRestaurantes/MenusRe
     RegistroComponent,
       MenuComponent,
       IndexComponent,
-      AdminComponent,
       ChangePasswordComponent,
       SendEmailComponent,
       ClienteRestaurantesComponent,
-      FooterComponent,
-      RestauranteMenuComponent,
       AltaMenuComponent,
       MenuComponent,
-      MenusRestauranteComponent
+      MenusRestauranteComponent,
+      FooterComponent
       
       
       

@@ -5,7 +5,8 @@
 export const environment = {
   production: false,
   emailChangePassUrl: 'http://localhost:8282/auth/emailChangePassword',
-  changePassUrl: 'http://localhost:8282/auth/changePassword'
+  changePassUrl: 'http://localhost:8282/auth/changePassword',
+  base: 'http://localhost:8282/'
 };
 
 /*
