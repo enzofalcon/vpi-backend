@@ -55,8 +55,13 @@ export class RegistroComponent implements OnInit {
   }
 
   onRegisterCliente():void{
-    this.nuevoCliente = new NuevoCliente(this.nombre, this.apellido ,this.email, this.password, this.celular, this.foto);
-    this.authService.registroCliente(this.nuevoCliente).subscribe(
+    this.nuevoCliente = new NuevoCliente(this.nombre, this.apellido ,this.email, this.password, this.celular,this.urlFoto);
+    
+    const formData = new FormData();
+    formData.append('clienteDto', JSON.stringify(this.nuevoCliente));
+    formData.append('file',this.foto);
+
+    this.authService.registroCliente(formData).subscribe(
       data=> {
       this.toastr.success('Cuenta creada con exito', '',{
         timeOut: 3000, positionClass: 'toast-top-center'

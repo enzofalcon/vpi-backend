@@ -76,9 +76,10 @@
           <input type="password"  name="password" id="password" class="form-control" [(ngModel)]="password" required />
             
         </div>
-        <div class="mb-3">
+        <div class="mb-1">
           <label for="formFileLg" class="form-label">Foto de perfil</label>
-          <input class="form-control form-control-lg" id="formFileLg" type="file" />
+          <input type="file" #file placeholder="Subir foto" (change)="subirIcono(file.files)"/>
+          
         </div>
         <button type="submit" class="btn btn-primary btn-block mb-3" style="background-color: #FFA900;" >Registrarse</button>
     </form>
