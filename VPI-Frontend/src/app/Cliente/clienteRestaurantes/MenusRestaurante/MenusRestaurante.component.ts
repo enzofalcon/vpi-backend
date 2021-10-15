@@ -4,6 +4,7 @@ import { Menu } from '../../../models/Restaurante/Menu';
 import { ClienteService } from '../../../service/Cliente/cliente.service';
 import { Agregado } from '../../../models/Restaurante/Agregado';
 import { FormBuilder, FormGroup, FormArray, FormControl, Validators } from '@angular/forms';
+import { Item } from 'src/app/models/Cliente/Item';
 
 @Component({
   selector: 'app-MenusRestaurante',
@@ -27,7 +28,12 @@ export class MenusRestauranteComponent implements OnInit {
   indexAgregado: number;
   isAgregado: boolean;
   form: FormGroup;
-  checkArray: FormArray;
+  checkArray: FormArray = new FormArray([]);
+  item: Item ;
+  nombreItem: string = '';
+  nombre1: string = '';
+  
+  
   
   constructor(
     private router: Router,
@@ -43,10 +49,11 @@ export class MenusRestauranteComponent implements OnInit {
     this.cantModal=1;
     this.isAgregado=false;
     this.form = this.fb.group({
-      checkArray: this.fb.array([])
+    checkArray: this.fb.array([])
     })
+    
 
-    this.form.reset;
+    
     
 
 }
@@ -136,8 +143,17 @@ onCheckboxChange(e) {
 
 
 submitForm() {
-  console.log(this.form.value);
+  console.log(this.form.value)
+  
+  this.checkArray.controls.forEach((item: FormControl) => { 
+   
+    this.nombreItem = this.nombreItem.concat(' ',String(item.value));
+ 
+    });
+    console.log("nombreItem: "+this.nombreItem);
+
   this.limpiarForm();
+  
 }
 
 
@@ -148,7 +164,12 @@ limpiarForm(){
      this.checkArray.removeAt(i);
   
     });
+    this.nombreItem = '';
   }
+
+  getStringValue(value: any): string {
+    return String(value);
+}
 
 }
 
