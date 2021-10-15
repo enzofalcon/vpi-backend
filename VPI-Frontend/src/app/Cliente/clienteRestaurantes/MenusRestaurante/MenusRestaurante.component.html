@@ -179,12 +179,12 @@
                                     <input type="number" class="form-control" min="1" max="10" [(ngModel)]="cantModal" (change)="Oncantidad()" />
                                     <span class="input-group-text"></span>
                                 </div>
-                                <div class="col-1 col-md-4 col-lg-12 justify-content-center align-items-center text-center">
-                                    <h5 class="card-title">Costo $ {{costo}}</h5>
-                                </div>
+
+                                <h5 class="card-title">Subtotal Menu: $ {{costoMenu}}</h5>
+
                                 <hr/>
                                 <div class="col-12 col-m-6 col-lg-7">
-                                    <form [formGroup]="form" (ngSubmit)="submitForm()" c>
+                                    <form [formGroup]="checkArray" (ngSubmit)="submitForm()" c>
                                         <h5 class="card-title">Extras</h5>
                                         <table class="table">
                                             <thead>
@@ -196,25 +196,19 @@
                                                     <th scope="row">
 
                                                     </th>
-
-                                                    <td>
-                                                        <div class="form-check">
+                                                    <div class="form-check">
+                                                        <td>
                                                             <input class="form-check-input" type="checkbox" [value]="agregado.nombre" (change)="onCheckboxChange($event)" />
                                                             <!--checked-->
-
-
                                                             {{agregado.nombre}}
-                                                        </div>
-                                                    </td>
-                                                    <td>${{agregado.costo}}</td>
-
+                                                        </td>
+                                                        <td>$ {{agregado.costo}}</td>
+                                                    </div>
                                                 </tr>
-
                                             </tbody>
                                         </table>
-
-
-
+                                        <h5>SubTotal Extras: $ {{CostoAgregadosCantidad}}</h5>
+                                        <h5>costoAgrgado: $ {{costoAgregados}}</h5>
                                         <button type="submit" class="btn btn-outline-warning" value="Submit" data-mdb-ripple-color="dark">Agregar extras</button>
                                     </form>
                                 </div>
@@ -222,8 +216,7 @@
 
 
                                 <div class="col-12 col-m-10 col-lg-7">
-                                    <h5 class="card-title">Costo agregados $ {{costoAgregdo}} index{{indexAgregado}}</h5>
-                                    <h5 class="card-title">Total $ 140</h5>
+                                    <h5 class="card-title">Total $ {{costoTotal}}</h5>
                                 </div>
 
 

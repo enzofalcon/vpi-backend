@@ -17,11 +17,12 @@ export class MenusRestauranteComponent implements OnInit {
   menus: Menu[];
   idMenu: number;
   nombre: string;
-  costo: number;
+  costoMenu: number;
   cantidad: number;
   cantModal: number;
   costoSinCantidad: number;
   agregados: Agregado[];
+  agregado: Agregado; 
   agregadoSeleccinado: number;
   costoAgregdo: number;
   totalAgregdo: number = 0;
@@ -32,6 +33,10 @@ export class MenusRestauranteComponent implements OnInit {
   item: Item ;
   nombreItem: string = '';
   nombre1: string = '';
+  nombreAgregado: string;
+  costoAgregados: number;
+  costoTotal: number;
+  CostoAgregadosCantidad: number;
   
   
   
@@ -51,6 +56,10 @@ export class MenusRestauranteComponent implements OnInit {
     this.form = this.fb.group({
     checkArray: this.fb.array([])
     })
+
+    this.costoAgregados = 0;
+    this.CostoAgregadosCantidad = 0;
+    this.cantidad = 1;
     
 
     
@@ -64,7 +73,7 @@ cargarMenus(): void {
   this.clienteService.getMenusRestaurante(this.nombreRestaurante).subscribe(
     data => {
       this.menus = data;
-      console.log(data)
+     // console.log(data)
     },
     err => {
       console.log(err);
@@ -76,13 +85,16 @@ seleccionado(idMenu: number,nombre: string, costo:number, descuento:number):void
   this.idMenu = idMenu;
   this.nombre = nombre;
   this.costoSinCantidad = costo-(costo*descuento)/100;
-  this.costo = this.costoSinCantidad;
+  this.costoMenu = this.costoSinCantidad;
+  this.costoTotal = this.costoMenu;
   this.cargarAgregados();
 }
 
 Oncantidad(){
   this.cantidad = this.cantModal;
-  this.costo = this.costoSinCantidad*this.cantidad;
+  this.costoMenu = this.costoSinCantidad*this.cantidad;
+  this.CostoAgregadosCantidad = this.costoAgregados*this.cantidad;
+  this.costoTotal = this.costoMenu+this.CostoAgregadosCantidad;
 }
 
 cargarAgregados(): void {
@@ -116,7 +128,7 @@ OnClose(){
   this.costoAgregdo=0;
   this.cantModal=1;
   
- this.limpiarForm();
+// this.limpiarForm();
   
   
 }
@@ -143,16 +155,35 @@ onCheckboxChange(e) {
 
 
 submitForm() {
-  console.log(this.form.value)
-  
+ 
+ this.costoAgregados = 0;
+ this.nombreItem = '';
+ this.costoTotal = this.costoMenu;
   this.checkArray.controls.forEach((item: FormControl) => { 
+     var ca=0;
    
     this.nombreItem = this.nombreItem.concat(' ',String(item.value));
- 
+    this.nombreAgregado = String(item.value);
+  //  console.log("Agregados" + this.agregado); 
+   //buscar en Agregado por nombre
+    for(let i in this.agregados){
+      if(this.nombreAgregado==this.agregados[i].nombre)
+      ca = this.agregados[i].costo;
+     // console.log(this.agregados[i].costo);
+      
+  }
+    this.costoAgregados += ca;
+    this.CostoAgregadosCantidad = this.costoAgregados*this.cantidad;
+    
+  
     });
+    console.log("Costo total agregados: "+this.costoAgregados)
     console.log("nombreItem: "+this.nombreItem);
+    //console.log("form: " + this.form.value);
+    console.log("formArray: " + this.checkArray.value);
 
-  this.limpiarForm();
+  //this.costoAgregados; 
+  this.costoTotal += this.CostoAgregadosCantidad;
   
 }
 
@@ -164,12 +195,12 @@ limpiarForm(){
      this.checkArray.removeAt(i);
   
     });
-    this.nombreItem = '';
+   
+    this.costoAgregados = 0;
+    this.costoTotal = 0;
   }
 
-  getStringValue(value: any): string {
-    return String(value);
-}
+  
 
 }
 
