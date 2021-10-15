@@ -36,6 +36,9 @@ public class RestauranteService implements IRestauranteService {
     @Autowired
     private IAgregadoRepository agregadoRepository;
 
+    @Autowired
+    private  EmailService emialService;
+
     private MenuEntity mapToEntity(NuevoMenuDto menuDto)  {
         MenuEntity menuEntity = modelMapper.map(menuDto, MenuEntity.class);
         return menuEntity;
@@ -171,6 +174,13 @@ public class RestauranteService implements IRestauranteService {
         }
 
         return restaurantesDto;
+    }
+
+    public void deleteByEmail (String email, String motivo){
+
+
+        restauranteRepository.deleteById(email);
+        emialService.sendEmailRechazo(email,motivo);
     }
 
 

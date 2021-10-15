@@ -1,9 +1,6 @@
 package com.VPI.VPI.Controllers;
 
-import com.VPI.VPI.Dtos.NuevoAdminDto;
-import com.VPI.VPI.Dtos.NuevoClienteDto;
-import com.VPI.VPI.Dtos.RechazoRestauranteDTO;
-import com.VPI.VPI.Dtos.RestauranteDto;
+import com.VPI.VPI.Dtos.*;
 import com.VPI.VPI.Services.*;
 import com.fasterxml.jackson.core.JsonGenerationException;
 import com.fasterxml.jackson.databind.JsonMappingException;
@@ -11,9 +8,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.validation.Valid;
 import java.io.IOException;
 import java.util.List;
 
@@ -35,6 +34,14 @@ public class AdministradorController {
         this.adminService.aprobarRestarurante(id);
     }
 
+    @PostMapping("/rechazarRestaurante")
+    public ResponseEntity<?> rechazarRestaurante (@Valid @RequestBody RechazoRestauranteDTO rechazoDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        restauranteService.deleteByEmail(rechazoDto.getIdRestaurante(),rechazoDto.getMotivoRechazo());
+        return new ResponseEntity(HttpStatus.OK);
+    }
     @GetMapping("restaurantesPendientes")
     public List<RestauranteDto> listarRestaurantesPendientes() {return this.restauranteService.findByConfirmado(false); }
 

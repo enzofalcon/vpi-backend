@@ -21,6 +21,7 @@ public interface IRestauranteService {
     boolean isConfirmado(String email);
     AgregadoEntity altaAgregado(AltaAgregadoDto agregadoDto, String idRestaurante);
     List<RestauranteDto> findByConfirmado(Boolean confirmado);
+    void deleteByEmail(String email,String motivo);
 
 
 
