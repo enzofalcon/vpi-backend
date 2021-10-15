@@ -1,7 +1,11 @@
 package com.VPI.VPI.Services;
 
 
+import com.VPI.VPI.Dtos.AltaAgregadoDto;
+import com.VPI.VPI.Dtos.NuevoAdminDto;
+import com.VPI.VPI.Dtos.RestauranteDto;
 import com.VPI.VPI.Entities.AdminEntity;
+import com.VPI.VPI.Entities.AgregadoEntity;
 import com.VPI.VPI.Entities.RestauranteEntity;
 import com.VPI.VPI.Entities.UsuarioEntity;
 import com.VPI.VPI.Repositories.IAdminRepository;
@@ -29,21 +33,23 @@ public class AdminService implements IAdminService {
     @Autowired
     private  EmailService emialService;
 
-
     public List<AdminEntity> getAllAdmins() {
 
         return adminRepository.findAll();
     }
 
 
-    public AdminEntity createAdmin(AdminEntity admin) {
-        String pass = admin.getPassWord();
+    public AdminEntity createAdmin(NuevoAdminDto admin) {
+        String pass = admin.getPassword();
         String passEncript = passwordEncoder.encode(pass);
 
         AdminEntity usuarioEntity = new AdminEntity();
         usuarioEntity.setEmail(admin.getEmail());
         usuarioEntity.setPassWord(passEncript);
-        usuarioEntity.setRol(admin.getRol());
+        usuarioEntity.setRol(UsuarioEntity.Rol.Admin);
+        Date currentSqlDate = new Date(System.currentTimeMillis());
+
+        usuarioEntity.setFecha(currentSqlDate);
 
         return adminRepository.save(usuarioEntity);
     }
@@ -80,6 +86,8 @@ public class AdminService implements IAdminService {
     public Optional<AdminEntity> findByEmail(String email) {
         return adminRepository.findByEmail(email);
     }
+
+
 
 
 
