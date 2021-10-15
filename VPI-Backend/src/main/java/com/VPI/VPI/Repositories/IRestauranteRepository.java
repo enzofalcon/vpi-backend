@@ -14,6 +14,7 @@ public interface IRestauranteRepository extends JpaRepository<RestauranteEntity,
    Boolean existsByNombreRestaurante(String  nombreRestaurante);
    Boolean existsByNroHabilitacion(String  nroHabilitacion);
    List<RestauranteEntity> findByConfirmadoTrueAndAbiertoTrueAndBloqueadoFalse();
+   List<RestauranteEntity> findByConfirmado(Boolean confirmado);
 
 
 

@@ -4,6 +4,7 @@ package com.VPI.VPI.Services;
 import com.VPI.VPI.Dtos.AltaAgregadoDto;
 import com.VPI.VPI.Dtos.NuevoMenuDto;
 import com.VPI.VPI.Dtos.NuevoRestauranteDto;
+import com.VPI.VPI.Dtos.RestauranteDto;
 import com.VPI.VPI.Entities.AgregadoEntity;
 import com.VPI.VPI.Entities.ClienteEntity;
 import com.VPI.VPI.Entities.MenuEntity;
@@ -17,6 +18,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.sql.Date;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -46,6 +48,11 @@ public class RestauranteService implements IRestauranteService {
     private AgregadoEntity mapToEntity(AltaAgregadoDto agregadoDto)  {
         AgregadoEntity agregadoEntity = modelMapper.map(agregadoDto, AgregadoEntity.class);
         return agregadoEntity;
+    }
+
+    private RestauranteDto mapToDto(RestauranteEntity restaurante)  {
+        RestauranteDto res = modelMapper.map(restaurante, RestauranteDto.class);
+        return res;
     }
 
 
@@ -150,6 +157,20 @@ public class RestauranteService implements IRestauranteService {
         agregadoEntity.setNombre(agregadoDto.getNombre());
 
         return agregadoRepository.save(agregadoEntity);
+    }
+
+    public List<RestauranteDto> findByConfirmado(Boolean confirmado){
+
+        List<RestauranteEntity> restaurantes = restauranteRepository.findByConfirmado(false);
+
+        List<RestauranteDto> restaurantesDto = new ArrayList<>();
+        for (RestauranteEntity r: restaurantes) {
+            RestauranteDto resta = mapToDto(r);
+
+            restaurantesDto.add(resta);
+        }
+
+        return restaurantesDto;
     }
 
 
