@@ -10,10 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-<<<<<<< HEAD
 import java.util.List;
-=======
-import java.nio.file.Path;
 
 @CrossOrigin
 @RestController
@@ -33,7 +30,7 @@ public class RestauranteController{
         return new ResponseEntity(HttpStatus.OK);
     }
     @PostMapping("abrirCerrar/{id}/{abierto}")
-    public ResponseEntity<?> aprobarRestaurante(@PathVariable("id") String id, @PathVariable("abierto") Boolean abierto){
+    public ResponseEntity<?> abrirCerrarRestaurante(@PathVariable("id") String id, @PathVariable("abierto") Boolean abierto){
 
         return new ResponseEntity(this.restauranteService.abrirCerrar(id,abierto),HttpStatus.OK);
     }
@@ -42,5 +39,9 @@ public class RestauranteController{
     public List<AltaPedidoDto> getPedidos(String idRestaurante) {
         return restauranteService.pedidoByRestaurante(idRestaurante);
     }
+
+
+
+
 
 }
