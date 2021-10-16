@@ -21,6 +21,7 @@ public interface IRestauranteService {
     void deleteByEmail(String email,String motivo);
     List<AltaPedidoDto> pedidoByRestaurante(String idRestaurante);
     Boolean abrirCerrar (String idRestaurante, Boolean abierto);
+    void pagoEnEfectivo(Integer idPedido);
 
 
 

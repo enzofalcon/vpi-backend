@@ -11,8 +11,9 @@ import java.util.Optional;
 @Repository
 public interface IPedidoRepository extends JpaRepository<PedidoEntity, Integer> {
 
-   Optional<PedidoEntity> findByIdPedido(String email);
+   Optional<PedidoEntity> findByIdPedido(Integer id);
    List<PedidoEntity> findByRestaurante(RestauranteEntity restaurante);
+
 
 
 

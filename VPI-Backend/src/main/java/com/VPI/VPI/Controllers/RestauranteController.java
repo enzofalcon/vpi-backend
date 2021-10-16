@@ -40,6 +40,11 @@ public class RestauranteController{
         return restauranteService.pedidoByRestaurante(idRestaurante);
     }
 
+    @PostMapping("/pagoEnEfectivo/{idPedido}")
+    public ResponseEntity<?> pagoEnEfectivo(@PathVariable("id")Integer idPedido) {
+        restauranteService.pagoEnEfectivo(idPedido);
+        return new ResponseEntity(HttpStatus.OK);
+    }
 
 
 

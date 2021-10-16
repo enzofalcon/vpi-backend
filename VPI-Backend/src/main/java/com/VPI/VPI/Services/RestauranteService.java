@@ -232,5 +232,13 @@ public class RestauranteService implements IRestauranteService {
 
     }
 
+    @Override
+    public void pagoEnEfectivo(Integer idPedido) {
+        Optional<PedidoEntity> pedidoOpt = pedidoRepository.findByIdPedido(idPedido);
+        PedidoEntity pedidoEntity = pedidoOpt.get();
+        pedidoEntity.setPagoAcreditado(true);
+        pedidoRepository.save(pedidoEntity);
+    }
+
 
 }
