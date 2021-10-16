@@ -1,16 +1,11 @@
 package com.VPI.VPI.Services;
 
 
-import com.VPI.VPI.Dtos.AltaAgregadoDto;
-import com.VPI.VPI.Dtos.NuevoMenuDto;
-import com.VPI.VPI.Dtos.NuevoRestauranteDto;
-import com.VPI.VPI.Dtos.RestauranteDto;
-import com.VPI.VPI.Entities.AgregadoEntity;
-import com.VPI.VPI.Entities.ClienteEntity;
-import com.VPI.VPI.Entities.MenuEntity;
-import com.VPI.VPI.Entities.RestauranteEntity;
+import com.VPI.VPI.Dtos.*;
+import com.VPI.VPI.Entities.*;
 import com.VPI.VPI.Repositories.IAgregadoRepository;
 import com.VPI.VPI.Repositories.IMenuRepository;
+import com.VPI.VPI.Repositories.IPedidoRepository;
 import com.VPI.VPI.Repositories.IRestauranteRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import java.sql.Date;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -35,9 +31,10 @@ public class RestauranteService implements IRestauranteService {
     private PasswordEncoder passwordEncoder;
     @Autowired
     private IAgregadoRepository agregadoRepository;
-
     @Autowired
     private  EmailService emialService;
+    @Autowired
+    private IPedidoRepository pedidoRepository;
 
     private MenuEntity mapToEntity(NuevoMenuDto menuDto)  {
         MenuEntity menuEntity = modelMapper.map(menuDto, MenuEntity.class);
@@ -56,6 +53,22 @@ public class RestauranteService implements IRestauranteService {
     private RestauranteDto mapToDto(RestauranteEntity restaurante)  {
         RestauranteDto res = modelMapper.map(restaurante, RestauranteDto.class);
         return res;
+    }
+
+    private List<AltaPedidoDto> mapPedidoToDtos(List<PedidoEntity> pedidoEntities)  {
+        List<AltaPedidoDto> pedidoDtos = Arrays.asList(modelMapper.map(pedidoEntities, AltaPedidoDto[].class));
+        return pedidoDtos;
+    }
+    private List<AltaPedidoDto> mapPedidoToDtosManual(List<PedidoEntity> pedidoEntities)  {
+        List<AltaPedidoDto> altaPedidoDtos = new ArrayList<>();
+        for (PedidoEntity p: pedidoEntities) {
+            AltaPedidoDto altaPedidoDto = new AltaPedidoDto();
+            altaPedidoDto.setCliente(p.getCliente().getEmail());
+
+
+            altaPedidoDtos.add(altaPedidoDto);
+        }
+        return altaPedidoDtos;
     }
 
 
@@ -181,6 +194,15 @@ public class RestauranteService implements IRestauranteService {
 
         restauranteRepository.deleteById(email);
         emialService.sendEmailRechazo(email,motivo);
+    }
+
+    @Override
+    public List<AltaPedidoDto> pedidoByRestaurante(String idRestaurante) {
+        Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(idRestaurante);
+        RestauranteEntity restaurante = restauranteOpt.get();
+        List<PedidoEntity> pedidoEntities = pedidoRepository.findByRestaurante((restaurante));
+        List<AltaPedidoDto> pedidos = mapPedidoToDtosManual(pedidoRepository.findByRestaurante(restaurante));
+        return  pedidos;
     }
 
 

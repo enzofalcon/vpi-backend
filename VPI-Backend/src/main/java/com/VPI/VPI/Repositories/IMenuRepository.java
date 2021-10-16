@@ -20,8 +20,6 @@ public interface IMenuRepository extends JpaRepository<MenuEntity, Integer> {
 
    Optional<MenuEntity> findByIdMenu(Integer idMenu);
 
-   //@Query("select a FROM AgregadoEntity a JOIN menu_agregados m on m.idMenu=a.menu where  m.idMenu=:idMenu")
-   //List<AgregadoEntity> menuAgregados(@Param("idMenu")String idMenu);
 
 }
 

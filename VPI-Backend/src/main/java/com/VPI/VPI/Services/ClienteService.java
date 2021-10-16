@@ -74,6 +74,11 @@ public class ClienteService implements IClienteService {
         return agregadoDtos;
     }
 
+    private List<AltaPedidoDto> mapPedidoToDtos(List<PedidoEntity> pedidoEntities)  {
+        List<AltaPedidoDto> pedidoDtos = Arrays.asList(modelMapper.map(pedidoEntities, AltaPedidoDto[].class));
+        return pedidoDtos;
+    }
+
 
 
 
@@ -174,6 +179,8 @@ public class ClienteService implements IClienteService {
 
         clienteRepository.save(cliente.get());
     }
+
+
 
 
 }
