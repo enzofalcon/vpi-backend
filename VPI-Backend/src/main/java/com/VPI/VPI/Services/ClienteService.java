@@ -1,6 +1,7 @@
 package com.VPI.VPI.Services;
 
 
+import ch.qos.logback.core.net.server.Client;
 import com.VPI.VPI.Dtos.*;
 import com.VPI.VPI.Entities.*;
 import com.VPI.VPI.Repositories.*;
@@ -34,6 +35,9 @@ public class ClienteService implements IClienteService {
     private IMenuRepository menuRepository;
     @Autowired
     private IAgregadoRepository agregadoRepository;
+
+    @Autowired
+    private IDireccionRepository direccionRepository;
 
     private ClienteEntity mapToEntity(NuevoClienteDto clienteDto)  {
         ClienteEntity clienteEntity = modelMapper.map(clienteDto, ClienteEntity.class);
@@ -170,14 +174,33 @@ public class ClienteService implements IClienteService {
 
         Optional<ClienteEntity> cliente= clienteRepository.findByEmail(idCliente);
 
+        Optional<RestauranteEntity> resta = restauranteRepository.findByEmail(idRestaurante);
+
         Set<RestauranteEntity> restaurantes = cliente.get().getRestaurantes();
-        RestauranteEntity restauranteEntity = new RestauranteEntity();
-        restauranteEntity.setEmail(idRestaurante);
-        restaurantes.add(restauranteEntity);
+
+        restaurantes.add(resta.get());
 
         cliente.get().setRestaurantes(restaurantes);
 
         clienteRepository.save(cliente.get());
+    }
+
+    public void agregarDireccion (DireccionDto direccion){
+
+        Optional<ClienteEntity> cliente = clienteRepository.findByEmail(direccion.getIdCliente());
+
+        DireccionEntity dire = new DireccionEntity();
+        dire.setApto(direccion.getApto());
+        dire.setNombre(direccion.getNombre());
+        dire.setBarrio(direccion.getBarrio());
+        dire.setCalle(direccion.getCalle());
+        dire.setEsquina(direccion.getEsquina());
+        dire.setNumero(direccion.getNumero());
+        dire.setPrincipal(direccion.getPrincipal());
+        dire.setCliente(cliente.get());
+
+        direccionRepository.save(dire);
+
     }
 
 
