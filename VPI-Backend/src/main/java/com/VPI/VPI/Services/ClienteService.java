@@ -13,6 +13,7 @@ import java.sql.Date;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @Service
 
@@ -158,6 +159,20 @@ public class ClienteService implements IClienteService {
         MenuEntity menu = menuOpt.get();
         List<AltaAgregadoDto> agregadoDtos = mapAgregadoToDtos(agregadoRepository.findByMenu(menu));
         return agregadoDtos;
+    }
+
+    public void agregarFavorito(String idCliente, String idRestaurante){
+
+        Optional<ClienteEntity> cliente= clienteRepository.findByEmail(idCliente);
+
+        Set<RestauranteEntity> restaurantes = cliente.get().getRestaurantes();
+        RestauranteEntity restauranteEntity = new RestauranteEntity();
+        restauranteEntity.setEmail(idRestaurante);
+        restaurantes.add(restauranteEntity);
+
+        cliente.get().setRestaurantes(restaurantes);
+
+        clienteRepository.save(cliente.get());
     }
 
 

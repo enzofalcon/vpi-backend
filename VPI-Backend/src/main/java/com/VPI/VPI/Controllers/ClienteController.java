@@ -1,9 +1,6 @@
 package com.VPI.VPI.Controllers;
 
-import com.VPI.VPI.Dtos.AltaAgregadoDto;
-import com.VPI.VPI.Dtos.AltaPedidoDto;
-import com.VPI.VPI.Dtos.MenuDto;
-import com.VPI.VPI.Dtos.RestauranteDto;
+import com.VPI.VPI.Dtos.*;
 import com.VPI.VPI.Services.IClienteService;
 import io.swagger.annotations.Api;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,6 +28,15 @@ public class ClienteController {
         String idCliente = altaPedidoDto.getCliente();
         String idRest = altaPedidoDto.getRestaurante();
         clienteService.altaPedido(altaPedidoDto,idRest,idCliente);
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
+    @PostMapping("/agregarFavorito")
+    public ResponseEntity<?> agregarFavorito (@Valid @RequestBody FavoritoDto favoritoDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        clienteService.agregarFavorito(favoritoDto.getIdCliente(),favoritoDto.getIdRestaurante());
         return new ResponseEntity(HttpStatus.OK);
     }
 

@@ -14,6 +14,7 @@ public interface IClienteService {
     List<RestauranteDto> getRestaurantes();
     List<MenuDto> getMenusResturante(String nomRestaurante);
     List<AltaAgregadoDto> agragadosByMenu(Integer idMenu);
+    void agregarFavorito(String idCliente, String idRestaurante);
 
 
 
