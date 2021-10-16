@@ -40,6 +40,15 @@ public class ClienteController {
         return new ResponseEntity(HttpStatus.OK);
     }
 
+    @PostMapping("/agregarDireccion")
+    public ResponseEntity<?> agregarDireccion (@Valid @RequestBody DireccionDto direccionDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        clienteService.agregarDireccion(direccionDto);
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
 
     @GetMapping("/getAllRestaurantes")
     public List<RestauranteDto> getAllRsestaurantes() {
