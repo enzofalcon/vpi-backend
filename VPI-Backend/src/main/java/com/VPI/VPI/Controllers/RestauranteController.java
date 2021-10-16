@@ -29,7 +29,7 @@ public class RestauranteController{
         restauranteService.altaAgregado(agregadoDto,idRest);
         return new ResponseEntity(HttpStatus.OK);
     }
-    @PostMapping("abrirCerrar/{id}/{abierto}")
+    @PostMapping("/abrirCerrar/{id}/{abierto}")
     public ResponseEntity<?> abrirCerrarRestaurante(@PathVariable("id") String id, @PathVariable("abierto") Boolean abierto){
 
         return new ResponseEntity(this.restauranteService.abrirCerrar(id,abierto),HttpStatus.OK);
@@ -43,6 +43,12 @@ public class RestauranteController{
     @PostMapping("/pagoEnEfectivo/{idPedido}")
     public ResponseEntity<?> pagoEnEfectivo(@PathVariable("id")Integer idPedido) {
         restauranteService.pagoEnEfectivo(idPedido);
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
+    @PostMapping("/aceptarReclamo")
+    public ResponseEntity<?> aceptarReclamo(Integer idReclamo, String estado) {
+        restauranteService.aceptarReclamo(idReclamo, estado);
         return new ResponseEntity(HttpStatus.OK);
     }
 

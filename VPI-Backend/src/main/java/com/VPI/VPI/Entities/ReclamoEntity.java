@@ -9,7 +9,9 @@ public class ReclamoEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer idReclamo;
+    @Enumerated(EnumType.STRING)
     private EstadoReclamo estado;
+    @Enumerated(EnumType.STRING)
     private TipoReclamo tipo;
     private String comentario;
     private Date fecha;
@@ -18,7 +20,7 @@ public class ReclamoEntity {
         Compensacion}
     public enum EstadoReclamo {Pendiente,
         Reembolsado, Rechazado,
-        Coompensado}
+        Compensado}
 
 
     /*Relaciones*/
