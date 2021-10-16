@@ -31,6 +31,7 @@ export class MenusRestauranteComponent implements OnInit {
   form: FormGroup;
   checkArray: FormArray = new FormArray([]);
   item: Item ;
+  itemArray: Item[]=[];
   nombreItem: string = '';
   nombre1: string = '';
   nombreAgregado: string;
@@ -60,6 +61,7 @@ export class MenusRestauranteComponent implements OnInit {
     this.costoAgregados = 0;
     this.CostoAgregadosCantidad = 0;
     this.cantidad = 1;
+    //this.itemArray = new Item[('')]; 
     
 
     
@@ -82,6 +84,7 @@ cargarMenus(): void {
 }
 
 seleccionado(idMenu: number,nombre: string, costo:number, descuento:number):void{
+  this.limpiarForm(); 
   this.idMenu = idMenu;
   this.nombre = nombre;
   this.costoSinCantidad = costo-(costo*descuento)/100;
@@ -101,7 +104,7 @@ cargarAgregados(): void {
   this.clienteService.getAgrados(this.idMenu).subscribe(
     data => {
       this.agregados = data;
-      console.log(data)
+     // console.log(data)
     },
     err => {
       console.log(err);
@@ -109,28 +112,14 @@ cargarAgregados(): void {
   );
 }
 
-OnSumAgregado(costoAgregadoModal: number, index: number ){
-  this.costoAgregdo += costoAgregadoModal;
-  this.indexAgregado = index;
 
- 
-}
-OnRestgregado(costoAgregadoModal: number, index: number ){
-  if(this.costoAgregdo>0){
-  this.costoAgregdo -= costoAgregadoModal;
-  this.indexAgregado = index;
-  
-  }
   
 
-}
+
 OnClose(){
   this.costoAgregdo=0;
   this.cantModal=1;
-  
-// this.limpiarForm();
-  
-  
+  this.limpiarForm(); 
 }
 
 
@@ -162,9 +151,8 @@ submitForm() {
   this.checkArray.controls.forEach((item: FormControl) => { 
      var ca=0;
    
-    this.nombreItem = this.nombreItem.concat(' ',String(item.value));
-    this.nombreAgregado = String(item.value);
-  //  console.log("Agregados" + this.agregado); 
+    this.nombreItem = this.nombreItem.concat(String(item.value),', ');
+    this.nombreAgregado = String(item.value); 
    //buscar en Agregado por nombre
     for(let i in this.agregados){
       if(this.nombreAgregado==this.agregados[i].nombre)
@@ -177,13 +165,11 @@ submitForm() {
     
   
     });
-    console.log("Costo total agregados: "+this.costoAgregados)
-    console.log("nombreItem: "+this.nombreItem);
+   // console.log("Costo total agregados: "+this.costoAgregados)
+    //console.log("nombreItem: "+this.nombreItem);
     //console.log("form: " + this.form.value);
-    console.log("formArray: " + this.checkArray.value);
-
-  //this.costoAgregados; 
-  this.costoTotal += this.CostoAgregadosCantidad;
+  //  console.log("formArray: " + this.checkArray.value);
+    this.costoTotal += this.CostoAgregadosCantidad;
   
 }
 
@@ -195,9 +181,25 @@ limpiarForm(){
      this.checkArray.removeAt(i);
   
     });
-   
+    this.CostoAgregadosCantidad = 0; 
     this.costoAgregados = 0;
     this.costoTotal = 0;
+    this.nombreItem ='';
+    this.cantidad = 1;
+  }
+
+  agregarItemAPedido(){
+    var nombrePedido;
+    if(this.nombreItem==''){
+      nombrePedido = this.nombre;
+    }else{
+      nombrePedido = this.nombre.concat('/Extras: ',this.nombreItem);
+    }
+    this.item = new Item(this.cantidad, nombrePedido, this.costoTotal);
+    this.itemArray.push(this.item);
+    console.log(this.item);
+    console.log(this.itemArray);
+    this.limpiarForm();
   }
 
   
