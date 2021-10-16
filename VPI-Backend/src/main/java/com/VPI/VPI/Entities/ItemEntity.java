@@ -68,12 +68,12 @@ public class ItemEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idPedido",referencedColumnName = "idPedido")
     private PedidoEntity pedido;
-    @Override
+   /* @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof ItemEntity)) return false;
         return idItem != null && idItem.equals(((ItemEntity) o).getIdItem());
-    }
+    }*/
     @Override
     public int hashCode() {
         return getClass().hashCode();

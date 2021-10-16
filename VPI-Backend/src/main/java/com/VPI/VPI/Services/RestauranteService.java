@@ -3,10 +3,7 @@ package com.VPI.VPI.Services;
 
 import com.VPI.VPI.Dtos.*;
 import com.VPI.VPI.Entities.*;
-import com.VPI.VPI.Repositories.IAgregadoRepository;
-import com.VPI.VPI.Repositories.IMenuRepository;
-import com.VPI.VPI.Repositories.IPedidoRepository;
-import com.VPI.VPI.Repositories.IRestauranteRepository;
+import com.VPI.VPI.Repositories.*;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -35,6 +32,8 @@ public class RestauranteService implements IRestauranteService {
     private  EmailService emialService;
     @Autowired
     private IPedidoRepository pedidoRepository;
+    @Autowired
+    private IItemRepository itemRepository;
 
     private MenuEntity mapToEntity(NuevoMenuDto menuDto)  {
         MenuEntity menuEntity = modelMapper.map(menuDto, MenuEntity.class);
@@ -63,8 +62,26 @@ public class RestauranteService implements IRestauranteService {
         List<AltaPedidoDto> altaPedidoDtos = new ArrayList<>();
         for (PedidoEntity p: pedidoEntities) {
             AltaPedidoDto altaPedidoDto = new AltaPedidoDto();
+            altaPedidoDto.setIdPedido(p.getIdPedido());
             altaPedidoDto.setCliente(p.getCliente().getEmail());
+            altaPedidoDto.setRestaurante(p.getRestaurante().getNombreRestaurante());
+            altaPedidoDto.setComentario(p.getComentario());
+            altaPedidoDto.setPagoAcreditado(p.getPagoAcreditado());
+            altaPedidoDto.setPagoOnline(p.getPagoOnline());
+            altaPedidoDto.setPrecioTotal(p.getPrecioTotal());
 
+           List<ItemEntity> items = itemRepository.findByPedido(p);
+            List<AltaItemDto> itemDtos = new ArrayList<>();
+            for (int i=0;i<items.size();i++) {
+               AltaItemDto itemDto = new AltaItemDto();
+
+               itemDto.setNombre(items.get(i).getNombre());
+               itemDto.setCantidad(items.get(i).getCantidad());
+               itemDto.setPrecio(items.get(i).getPrecio());
+               itemDtos.add(itemDto);
+
+            }
+            altaPedidoDto.setItems(itemDtos);
 
             altaPedidoDtos.add(altaPedidoDto);
         }

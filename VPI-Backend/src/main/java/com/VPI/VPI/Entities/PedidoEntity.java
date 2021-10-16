@@ -147,6 +147,14 @@ public class PedidoEntity {
         this.items = item;
     }
 
+    public Set<ItemEntity> getItems() {
+        return items;
+    }
+
+    public void setItems(Set<ItemEntity> items) {
+        this.items = items;
+    }
+
     /*Relaciones*/
     @OneToMany(mappedBy = "pedido")
     private Set<ReclamoEntity> reclamo = new HashSet<>();

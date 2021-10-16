@@ -6,6 +6,15 @@ import java.util.List;
 public class AltaPedidoDto {
 
 
+    public Integer getIdPedido() {
+        return idPedido;
+    }
+
+    public void setIdPedido(Integer idPedido) {
+        this.idPedido = idPedido;
+    }
+
+    private Integer idPedido;
     private String cliente;
     private String restaurante;
     private Boolean pagoOnline;
