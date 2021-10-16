@@ -183,5 +183,13 @@ public class RestauranteService implements IRestauranteService {
         emialService.sendEmailRechazo(email,motivo);
     }
 
+    public  Boolean abrirCerrar(String id, Boolean abierto){
+
+        Optional<RestauranteEntity> restaurante = restauranteRepository.findByEmail(id);
+        restaurante.get().setAbierto(abierto);
+        restauranteRepository.save(restaurante.get());
+        return abierto;
+    }
+
 
 }

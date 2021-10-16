@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.nio.file.Path;
+
 @CrossOrigin
 @RestController
 @RequestMapping(value = "/restaurante")
@@ -22,6 +24,11 @@ public class RestauranteController{
         String idRest = agregadoDto.getRestaurante();
         restauranteService.altaAgregado(agregadoDto,idRest);
         return new ResponseEntity(HttpStatus.OK);
+    }
+    @PostMapping("abrirCerrar/{id}/{abierto}")
+    public ResponseEntity<?> aprobarRestaurante(@PathVariable("id") String id, @PathVariable("abierto") Boolean abierto){
+
+        return new ResponseEntity(this.restauranteService.abrirCerrar(id,abierto),HttpStatus.OK);
     }
 
 }

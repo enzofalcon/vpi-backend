@@ -169,10 +169,11 @@ public class ClienteService implements IClienteService {
 
         Optional<ClienteEntity> cliente= clienteRepository.findByEmail(idCliente);
 
+        Optional<RestauranteEntity> resta = restauranteRepository.findByEmail(idRestaurante);
+
         Set<RestauranteEntity> restaurantes = cliente.get().getRestaurantes();
-        RestauranteEntity restauranteEntity = new RestauranteEntity();
-        restauranteEntity.setEmail(idRestaurante);
-        restaurantes.add(restauranteEntity);
+
+        restaurantes.add(resta.get());
 
         cliente.get().setRestaurantes(restaurantes);
 
