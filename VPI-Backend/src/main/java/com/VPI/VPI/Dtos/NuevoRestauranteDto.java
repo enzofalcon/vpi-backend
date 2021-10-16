@@ -1,5 +1,7 @@
 package com.VPI.VPI.Dtos;
 
+import org.springframework.web.multipart.MultipartFile;
+
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
 
@@ -22,9 +24,10 @@ public class NuevoRestauranteDto {
     private String descripcionMenues;
     @NotBlank
     private String celular;
-    private String foto;
+
     private Integer precioEnvio;
     private String horario;
+    private String urlFoto;
 
     public String getEmail() {
         return email;
@@ -98,14 +101,6 @@ public class NuevoRestauranteDto {
         this.celular = celular;
     }
 
-    public String getFoto() {
-        return foto;
-    }
-
-    public void setFoto(String foto) {
-        this.foto = foto;
-    }
-
     public Integer getPrecioEnvio() {
         return precioEnvio;
     }
@@ -120,5 +115,13 @@ public class NuevoRestauranteDto {
 
     public void setHorario(String horario) {
         this.horario = horario;
+    }
+
+    public String getUrlFoto() {
+        return urlFoto;
+    }
+
+    public void setUrlFoto(String urlFoto) {
+        this.urlFoto = urlFoto;
     }
 }

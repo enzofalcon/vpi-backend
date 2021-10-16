@@ -1,0 +1,27 @@
+package com.VPI.VPI.Controllers;
+
+import com.VPI.VPI.Dtos.AltaAgregadoDto;
+import com.VPI.VPI.Services.IRestauranteService;
+import io.swagger.annotations.Api;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@CrossOrigin
+@RestController
+@RequestMapping(value = "/restaurante")
+@Api( tags = "Restaurante")
+public class RestauranteController{
+
+    @Autowired
+    IRestauranteService restauranteService;
+
+    @PostMapping("/altaAgregado")
+    public ResponseEntity<?> altaAgregado (@RequestBody AltaAgregadoDto agregadoDto){
+        String idRest = agregadoDto.getRestaurante();
+        restauranteService.altaAgregado(agregadoDto,idRest);
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
+}

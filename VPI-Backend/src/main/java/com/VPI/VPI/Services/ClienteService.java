@@ -1,15 +1,17 @@
 package com.VPI.VPI.Services;
 
 
-import com.VPI.VPI.Dtos.NuevoClienteDto;
-import com.VPI.VPI.Entities.ClienteEntity;
-import com.VPI.VPI.Repositories.IClienteRepository;
+import com.VPI.VPI.Dtos.*;
+import com.VPI.VPI.Entities.*;
+import com.VPI.VPI.Repositories.*;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.sql.Date;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -21,6 +23,16 @@ public class ClienteService implements IClienteService {
     private ModelMapper modelMapper;
     @Autowired
     private PasswordEncoder passwordEncoder;
+    @Autowired
+    private IPedidoRepository pedidoRepository;
+    @Autowired
+    private IItemRepository itemRepository;
+    @Autowired
+    private IRestauranteRepository restauranteRepository;
+    @Autowired
+    private IMenuRepository menuRepository;
+    @Autowired
+    private IAgregadoRepository agregadoRepository;
 
     private ClienteEntity mapToEntity(NuevoClienteDto clienteDto)  {
         ClienteEntity clienteEntity = modelMapper.map(clienteDto, ClienteEntity.class);
@@ -31,6 +43,37 @@ public class ClienteService implements IClienteService {
         NuevoClienteDto clienteDto = modelMapper.map(clienteEntity, NuevoClienteDto.class);
         return clienteDto;
     }
+    private PedidoEntity mapToEntity(AltaPedidoDto altaPedidoDto)  {
+        PedidoEntity pedidoEntity = modelMapper.map(altaPedidoDto, PedidoEntity.class);
+        return pedidoEntity;
+    }
+
+    private ItemEntity mapToEntity(AltaItemDto altaItemDto)  {
+        ItemEntity itemEntity = modelMapper.map(altaItemDto, ItemEntity.class);
+        return itemEntity;
+    }
+
+    private List<ItemEntity> mapToEntitys(List<AltaItemDto> altaItemDto) {
+        List<ItemEntity> itemEntities = Arrays.asList(modelMapper.map(altaItemDto, ItemEntity[].class));
+        return itemEntities;
+    }
+
+    private List<RestauranteDto> mapToDto(List<RestauranteEntity> restauranteEntities) {
+        List<RestauranteDto> restauranteDtos = Arrays.asList(modelMapper.map(restauranteEntities, RestauranteDto[].class));
+        return restauranteDtos;
+    }
+
+    private List<MenuDto> mapToDtos(List<MenuEntity> menuEntity)  {
+        List<MenuDto> menusDto = Arrays.asList(modelMapper.map(menuEntity, MenuDto[].class));
+        return menusDto;
+    }
+
+    private List<AltaAgregadoDto> mapAgregadoToDtos(List<AgregadoEntity> agregadoEntities)  {
+        List<AltaAgregadoDto> agregadoDtos = Arrays.asList(modelMapper.map(agregadoEntities, AltaAgregadoDto[].class));
+        return agregadoDtos;
+    }
+
+
 
 
     public ClienteEntity createCliente(NuevoClienteDto clienteDto ) {
@@ -60,6 +103,61 @@ public class ClienteService implements IClienteService {
         Optional<ClienteEntity> clienteOpt = clienteRepository.findByEmail(email);
         ClienteEntity cliente = clienteOpt.get();
         return cliente.getBloqueado();
+    }
+
+    public PedidoEntity altaPedido(AltaPedidoDto altaPedidoDto,String idRest, String idCliente ) {
+        Optional<ClienteEntity> clienteOpt = clienteRepository.findByEmail(idCliente);
+        ClienteEntity clienteEntity = clienteOpt.get();
+        Optional<RestauranteEntity> restOpt = restauranteRepository.findByEmail(idRest);
+        RestauranteEntity restauranteEntity = restOpt.get();
+
+        PedidoEntity pedido= mapToEntity(altaPedidoDto);
+        List<ItemEntity> items= mapToEntitys(altaPedidoDto.getItems());
+
+
+
+        PedidoEntity pedidoEntity = new PedidoEntity();
+        for (int i=0;i<items.size();i++) {
+            ItemEntity itemEntity = new ItemEntity();
+            itemEntity.setNombre(items.get(i).getNombre());
+            itemEntity.setCantidad(items.get(i).getCantidad());
+            itemEntity.setPrecio(items.get(i).getPrecio());
+            pedidoEntity.addItem(itemEntity);
+
+        }
+
+        pedidoEntity.setPagoOnline(pedido.getPagoOnline());
+        pedidoEntity.setEstado(PedidoEntity.EstadoPedido.Pendiente);
+        pedidoEntity.setPagoAcreditado(pedido.getPagoAcreditado());
+        pedidoEntity.setComentario(pedido.getComentario());
+        pedidoEntity.setPrecioTotal(pedido.getPrecioTotal());
+        Date currentSqlDate = new Date(System.currentTimeMillis());
+        pedidoEntity.setFecha(currentSqlDate);
+        pedidoEntity.setRestaurante(restauranteEntity);
+        pedidoEntity.setCliente(clienteEntity);
+
+
+        return pedidoRepository.save(pedidoEntity);
+    }
+
+    @Override
+    public List<RestauranteDto> getRestaurantes() {
+        List<RestauranteDto> restauranteDtos = mapToDto(restauranteRepository.findByConfirmadoTrueAndAbiertoTrueAndBloqueadoFalse());
+        return restauranteDtos;
+    }
+
+    @Override
+    public List<MenuDto> getMenusResturante(String nomRestaurante) {
+        List<MenuDto> menusDto = mapToDtos(menuRepository.menusRestaurante(nomRestaurante));
+        return menusDto;
+    }
+
+    @Override
+    public List<AltaAgregadoDto> agragadosByMenu(Integer idMenu) {
+        Optional<MenuEntity> menuOpt = menuRepository.findByIdMenu(idMenu);
+        MenuEntity menu = menuOpt.get();
+        List<AltaAgregadoDto> agregadoDtos = mapAgregadoToDtos(agregadoRepository.findByMenu(menu));
+        return agregadoDtos;
     }
 
 

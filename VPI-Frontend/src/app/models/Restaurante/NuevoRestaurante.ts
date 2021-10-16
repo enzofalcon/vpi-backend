@@ -9,16 +9,16 @@ export class NuevoRestaurante {
     direccion: string;
     descripcionMenues: string;
     celular: string;
-    foto: string;
     precioEnvio: Number;
     horario: string;
+    urlFoto: string;
    
     
     
 
     constructor(email: string, password: string, nombreRestaurante: string, nroHabilitacion: string,
-        razonSocial: string, rut: string, direccion: string, descripcionMenues: string, celular: string,
-        foto: string, precioEnvio: Number, horario: string)
+        razonSocial: string, rut: string, direccion: string, descripcionMenues: string, celular: string, 
+        precioEnvio: Number, horario: string, urlFoto: string)
         {
         this.email = email;
         this.password = password;
@@ -29,9 +29,9 @@ export class NuevoRestaurante {
         this.direccion = direccion;
         this.descripcionMenues = descripcionMenues;
         this.celular = celular;
-        this.foto = foto;
         this.precioEnvio = precioEnvio;
         this.horario = horario;
+        this.urlFoto = urlFoto;
     }
 
 }

@@ -5,10 +5,10 @@ import com.VPI.VPI.Entities.UsuarioEntity;
 import com.VPI.VPI.Security.Jwt.JwtUtil;
 import com.VPI.VPI.Security.MyUserDetails;
 import com.VPI.VPI.Security.UserDetailsServiceImpl;
-import com.VPI.VPI.Services.ClienteService;
-import com.VPI.VPI.Services.EmailService;
-import com.VPI.VPI.Services.RestauranteService;
-import com.VPI.VPI.Services.UsuarioService;
+import com.VPI.VPI.Services.*;
+import com.fasterxml.jackson.core.JsonGenerationException;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.annotations.Api;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,9 +23,13 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import javax.mail.Multipart;
 import javax.validation.Valid;
+import java.io.IOException;
 import java.security.Principal;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -57,6 +61,9 @@ public class AuthController {
     @Value("${spring.mail.username}")
     private String mailFrom;
 
+    @Autowired
+    private IAWSS3Service awss3Service;
+
 
 
     @PreAuthorize("authenticated")
@@ -66,34 +73,56 @@ public class AuthController {
     }
 
     @PostMapping("/RegistroRestaurante")
-    public ResponseEntity<?> registroRestaurante (@Valid @RequestBody NuevoRestauranteDto restauranteDto, BindingResult bindingResult){
-        if(bindingResult.hasErrors())
-            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+    public ResponseEntity<?> registroRestaurante (@RequestParam("file")MultipartFile file,@RequestParam("restauranteDto") String restauranteDto){
 
-        if(usuarioService.existsByEmail(restauranteDto.getEmail())){
+        NuevoRestauranteDto res = new NuevoRestauranteDto();
+        try {
+             res = new ObjectMapper().readValue(restauranteDto, NuevoRestauranteDto.class);
+        } catch (JsonMappingException e) {
+            e.printStackTrace();
+        } catch (JsonGenerationException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+
+        if(usuarioService.existsByEmail(res.getEmail())){
             return new ResponseEntity(("El email ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
         }
-        if(restauranteService.existsByNombreRestaurante(restauranteDto.getNombreRestaurante())){
+        if(restauranteService.existsByNombreRestaurante(res.getNombreRestaurante())){
             return new ResponseEntity(("El nombre ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
         }
-        if(restauranteService.existsByNroHabilitacion(restauranteDto.getNroHabilitacion())){
+        if(restauranteService.existsByNroHabilitacion(res.getNroHabilitacion())){
             return new ResponseEntity(("El numero de habilitación ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
         }
-
-        restauranteService.createRestaurante(restauranteDto);
+        String urlFoto = awss3Service.uploadFile(file);
+        res.setUrlFoto(urlFoto);
+        restauranteService.createRestaurante(res);
         return new ResponseEntity(HttpStatus.OK);
     }
 
     @PostMapping("/RegistroCliente")
-    public ResponseEntity<?> registroCliente (@Valid @RequestBody NuevoClienteDto clienteDto, BindingResult bindingResult){
-        if(bindingResult.hasErrors())
-            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+    public ResponseEntity<?> registroCliente (@RequestParam("file")MultipartFile file,@RequestParam("clienteDto") String clienteDto){
 
-        if(usuarioService.existsByEmail(clienteDto.getEmail())){
-            return new ResponseEntity(("El email ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
+        NuevoClienteDto cli = new NuevoClienteDto();
+        try {
+            cli = new ObjectMapper().readValue(clienteDto, NuevoClienteDto.class);
+        } catch (JsonMappingException e) {
+            e.printStackTrace();
+        } catch (JsonGenerationException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
 
-        clienteService.createCliente(clienteDto);
+        if(usuarioService.existsByEmail(cli.getEmail())){
+            return new ResponseEntity(("El email ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
+        }
+        String urlFoto = awss3Service.uploadFile(file);
+        cli.setUrlFoto(urlFoto);
+
+        clienteService.createCliente(cli);
         return new ResponseEntity(HttpStatus.OK);
     }
 

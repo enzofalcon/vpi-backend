@@ -1,0 +1,211 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Menu } from '../../../models/Restaurante/Menu';
+import { ClienteService } from '../../../service/Cliente/cliente.service';
+import { Agregado } from '../../../models/Restaurante/Agregado';
+import { FormBuilder, FormGroup, FormArray, FormControl, Validators } from '@angular/forms';
+import { Item } from 'src/app/models/Cliente/Item';
+
+@Component({
+  selector: 'app-MenusRestaurante',
+  templateUrl: './MenusRestaurante.component.html',
+  styleUrls: ['./MenusRestaurante.component.scss']
+})
+export class MenusRestauranteComponent implements OnInit {
+
+  nombreRestaurante: string;
+  menus: Menu[];
+  idMenu: number;
+  nombre: string;
+  costoMenu: number;
+  cantidad: number;
+  cantModal: number;
+  costoSinCantidad: number;
+  agregados: Agregado[];
+  agregado: Agregado; 
+  agregadoSeleccinado: number;
+  costoAgregdo: number;
+  totalAgregdo: number = 0;
+  indexAgregado: number;
+  isAgregado: boolean;
+  form: FormGroup;
+  checkArray: FormArray = new FormArray([]);
+  item: Item ;
+  itemArray: Item[]=[];
+  nombreItem: string = '';
+  nombre1: string = '';
+  nombreAgregado: string;
+  costoAgregados: number;
+  costoTotal: number;
+  CostoAgregadosCantidad: number;
+  
+  
+  
+  constructor(
+    private router: Router,
+    private activatedRoute : ActivatedRoute,
+    private clienteService: ClienteService,
+    private fb: FormBuilder
+  ) { 
+    
+}
+  ngOnInit(){
+    this.cargarMenus();
+    this.costoAgregdo=0;
+    this.cantModal=1;
+    this.isAgregado=false;
+    this.form = this.fb.group({
+    checkArray: this.fb.array([])
+    })
+
+    this.costoAgregados = 0;
+    this.CostoAgregadosCantidad = 0;
+    this.cantidad = 1;
+    //this.itemArray = new Item[('')]; 
+    
+
+    
+    
+
+}
+
+
+cargarMenus(): void {
+  this.nombreRestaurante = this.activatedRoute.snapshot.params.idRestaurante;
+  this.clienteService.getMenusRestaurante(this.nombreRestaurante).subscribe(
+    data => {
+      this.menus = data;
+     // console.log(data)
+    },
+    err => {
+      console.log(err);
+    }
+  );
+}
+
+seleccionado(idMenu: number,nombre: string, costo:number, descuento:number):void{
+  this.limpiarForm(); 
+  this.idMenu = idMenu;
+  this.nombre = nombre;
+  this.costoSinCantidad = costo-(costo*descuento)/100;
+  this.costoMenu = this.costoSinCantidad;
+  this.costoTotal = this.costoMenu;
+  this.cargarAgregados();
+}
+
+Oncantidad(){
+  this.cantidad = this.cantModal;
+  this.costoMenu = this.costoSinCantidad*this.cantidad;
+  this.CostoAgregadosCantidad = this.costoAgregados*this.cantidad;
+  this.costoTotal = this.costoMenu+this.CostoAgregadosCantidad;
+}
+
+cargarAgregados(): void {
+  this.clienteService.getAgrados(this.idMenu).subscribe(
+    data => {
+      this.agregados = data;
+     // console.log(data)
+    },
+    err => {
+      console.log(err);
+    }
+  );
+}
+
+
+  
+
+
+OnClose(){
+  this.costoAgregdo=0;
+  this.cantModal=1;
+  this.limpiarForm(); 
+}
+
+
+
+onCheckboxChange(e) {
+    this.checkArray = this.form.get('checkArray') as FormArray;
+
+  if (e.target.checked) {
+    this.checkArray.push(new FormControl(e.target.value));
+  } else {
+    let i: number = 0;
+    this.checkArray.controls.forEach((item: FormControl) => {
+      if (item.value == e.target.value) {
+        this.checkArray.removeAt(i);
+        return;
+      }
+      i++;
+    });
+  }
+  
+}
+
+
+submitForm() {
+ 
+ this.costoAgregados = 0;
+ this.nombreItem = '';
+ this.costoTotal = this.costoMenu;
+  this.checkArray.controls.forEach((item: FormControl) => { 
+     var ca=0;
+   
+    this.nombreItem = this.nombreItem.concat(String(item.value),', ');
+    this.nombreAgregado = String(item.value); 
+   //buscar en Agregado por nombre
+    for(let i in this.agregados){
+      if(this.nombreAgregado==this.agregados[i].nombre)
+      ca = this.agregados[i].costo;
+     // console.log(this.agregados[i].costo);
+      
+  }
+    this.costoAgregados += ca;
+    this.CostoAgregadosCantidad = this.costoAgregados*this.cantidad;
+    
+  
+    });
+   // console.log("Costo total agregados: "+this.costoAgregados)
+    //console.log("nombreItem: "+this.nombreItem);
+    //console.log("form: " + this.form.value);
+  //  console.log("formArray: " + this.checkArray.value);
+    this.costoTotal += this.CostoAgregadosCantidad;
+  
+}
+
+
+limpiarForm(){
+  let i: number = 0;
+  this.checkArray.controls.forEach((item: FormControl) => {
+   
+     this.checkArray.removeAt(i);
+  
+    });
+    this.CostoAgregadosCantidad = 0; 
+    this.costoAgregados = 0;
+    this.costoTotal = 0;
+    this.nombreItem ='';
+    this.cantidad = 1;
+  }
+
+  agregarItemAPedido(){
+    var nombrePedido;
+    if(this.nombreItem==''){
+      nombrePedido = this.nombre;
+    }else{
+      nombrePedido = this.nombre.concat('/Extras: ',this.nombreItem);
+    }
+    this.item = new Item(this.cantidad, nombrePedido, this.costoTotal);
+    this.itemArray.push(this.item);
+    console.log(this.item);
+    console.log(this.itemArray);
+    this.limpiarForm();
+  }
+
+  
+
+}
+
+
+
+

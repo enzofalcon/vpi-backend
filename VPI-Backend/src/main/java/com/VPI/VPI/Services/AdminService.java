@@ -1,9 +1,15 @@
 package com.VPI.VPI.Services;
 
 
+import com.VPI.VPI.Dtos.AltaAgregadoDto;
+import com.VPI.VPI.Dtos.NuevoAdminDto;
+import com.VPI.VPI.Dtos.RestauranteDto;
 import com.VPI.VPI.Entities.AdminEntity;
+import com.VPI.VPI.Entities.AgregadoEntity;
+import com.VPI.VPI.Entities.RestauranteEntity;
 import com.VPI.VPI.Entities.UsuarioEntity;
 import com.VPI.VPI.Repositories.IAdminRepository;
+import com.VPI.VPI.Repositories.IRestauranteRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -19,8 +25,13 @@ public class AdminService implements IAdminService {
     private IAdminRepository adminRepository;
 
     @Autowired
+    private IRestauranteRepository restauranteRepository;
+
+    @Autowired
     private PasswordEncoder passwordEncoder;
 
+    @Autowired
+    private  EmailService emialService;
 
     public List<AdminEntity> getAllAdmins() {
 
@@ -28,14 +39,17 @@ public class AdminService implements IAdminService {
     }
 
 
-    public AdminEntity createAdmin(AdminEntity admin) {
-        String pass = admin.getPassWord();
+    public AdminEntity createAdmin(NuevoAdminDto admin) {
+        String pass = admin.getPassword();
         String passEncript = passwordEncoder.encode(pass);
 
         AdminEntity usuarioEntity = new AdminEntity();
         usuarioEntity.setEmail(admin.getEmail());
         usuarioEntity.setPassWord(passEncript);
-        usuarioEntity.setRol(admin.getRol());
+        usuarioEntity.setRol(UsuarioEntity.Rol.Admin);
+        Date currentSqlDate = new Date(System.currentTimeMillis());
+
+        usuarioEntity.setFecha(currentSqlDate);
 
         return adminRepository.save(usuarioEntity);
     }
@@ -55,11 +69,25 @@ public class AdminService implements IAdminService {
         return adminRepository.save(adminEntity);
     }
 
+    public void aprobarRestarurante(String id)
+    {
+        Optional<RestauranteEntity> res = restauranteRepository.findByEmail(id);
 
+        RestauranteEntity restaurante = res.get();
+
+        restaurante.setConfirmado(true);
+
+        restauranteRepository.save(restaurante);
+
+        emialService.sendEmailAprobacion(id);
+
+    }
     @Override
     public Optional<AdminEntity> findByEmail(String email) {
         return adminRepository.findByEmail(email);
     }
+
+
 
 
 

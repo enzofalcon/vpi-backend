@@ -98,6 +98,46 @@ public class RestauranteEntity extends UsuarioEntity{
     public void setHorario(String horario) {this.horario = horario;
     }
 
+    public Set<ClienteEntity> getClientes() {
+        return clientes;
+    }
+
+    public void setClientes(Set<ClienteEntity> clientes) {
+        this.clientes = clientes;
+    }
+
+    public CalificacionEntity getCalificacion() {
+        return calificacion;
+    }
+
+    public void setCalificacion(CalificacionEntity calificacion) {
+        this.calificacion = calificacion;
+    }
+
+    public Set<MenuEntity> getMenus() {
+        return menus;
+    }
+
+    public void setMenus(Set<MenuEntity> menus) {
+        this.menus = menus;
+    }
+
+    public Set<AgregadoEntity> getAgregado() {
+        return agregado;
+    }
+
+    public void setAgregado(Set<AgregadoEntity> agregado) {
+        this.agregado = agregado;
+    }
+
+    public Set<PedidoEntity> getPedido() {
+        return pedido;
+    }
+
+    public void setPedido(Set<PedidoEntity> pedido) {
+        this.pedido = pedido;
+    }
+
     /*Relaciones*/
     @ManyToMany(mappedBy = "restaurantes")
     private Set<ClienteEntity> clientes = new HashSet<>();
@@ -110,4 +150,7 @@ public class RestauranteEntity extends UsuarioEntity{
 
     @OneToMany(mappedBy = "restaurante", cascade = CascadeType.ALL)
     private Set<AgregadoEntity> agregado = new HashSet<>();
+
+    @OneToMany(mappedBy = "restaurante")
+    private Set<PedidoEntity> pedido;
 }

@@ -1,11 +1,15 @@
 package com.VPI.VPI.Services;
 
 
+import com.VPI.VPI.Dtos.AltaAgregadoDto;
 import com.VPI.VPI.Dtos.NuevoMenuDto;
 import com.VPI.VPI.Dtos.NuevoRestauranteDto;
+import com.VPI.VPI.Dtos.RestauranteDto;
+import com.VPI.VPI.Entities.AgregadoEntity;
 import com.VPI.VPI.Entities.ClienteEntity;
 import com.VPI.VPI.Entities.MenuEntity;
 import com.VPI.VPI.Entities.RestauranteEntity;
+import com.VPI.VPI.Repositories.IAgregadoRepository;
 import com.VPI.VPI.Repositories.IMenuRepository;
 import com.VPI.VPI.Repositories.IRestauranteRepository;
 import org.modelmapper.ModelMapper;
@@ -14,6 +18,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.sql.Date;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -28,6 +33,11 @@ public class RestauranteService implements IRestauranteService {
     private ModelMapper modelMapper;
     @Autowired
     private PasswordEncoder passwordEncoder;
+    @Autowired
+    private IAgregadoRepository agregadoRepository;
+
+    @Autowired
+    private  EmailService emialService;
 
     private MenuEntity mapToEntity(NuevoMenuDto menuDto)  {
         MenuEntity menuEntity = modelMapper.map(menuDto, MenuEntity.class);
@@ -37,6 +47,15 @@ public class RestauranteService implements IRestauranteService {
     private RestauranteEntity mapToEntity(NuevoRestauranteDto restauranteDto)  {
         RestauranteEntity restauranteEntity = modelMapper.map(restauranteDto, RestauranteEntity.class);
         return restauranteEntity;
+    }
+    private AgregadoEntity mapToEntity(AltaAgregadoDto agregadoDto)  {
+        AgregadoEntity agregadoEntity = modelMapper.map(agregadoDto, AgregadoEntity.class);
+        return agregadoEntity;
+    }
+
+    private RestauranteDto mapToDto(RestauranteEntity restaurante)  {
+        RestauranteDto res = modelMapper.map(restaurante, RestauranteDto.class);
+        return res;
     }
 
 
@@ -68,7 +87,7 @@ public class RestauranteService implements IRestauranteService {
         restauranteEntity.setConfirmado(false);
         restauranteEntity.setBloqueado(false);
         restauranteEntity.setCelular(restaurante.getCelular());
-        restauranteEntity.setFoto(restaurante.getFoto());
+        restauranteEntity.setFoto(restauranteDto.getUrlFoto());
         restauranteEntity.setPrecioEnvio(restaurante.getPrecioEnvio());
         restauranteEntity.setHorario(restaurante.getHorario());
 
@@ -127,6 +146,41 @@ public class RestauranteService implements IRestauranteService {
         Optional<RestauranteEntity> restOpt = restauranteRepository.findByEmail(email);
         RestauranteEntity restaurante = restOpt.get();
         return restaurante.getConfirmado();
+    }
+
+    @Override
+    public AgregadoEntity altaAgregado(AltaAgregadoDto agregadoDto, String idRestaurante) {
+        AgregadoEntity agregado= mapToEntity(agregadoDto);
+
+        Optional<RestauranteEntity>  restauranteEntity = restauranteRepository.findByEmail(idRestaurante);
+        RestauranteEntity restaurante = restauranteEntity.get();
+        AgregadoEntity agregadoEntity = new AgregadoEntity();
+        agregadoEntity.setRestaurante(restaurante);
+        agregadoEntity.setCosto(agregadoDto.getCosto());
+        agregadoEntity.setNombre(agregadoDto.getNombre());
+
+        return agregadoRepository.save(agregadoEntity);
+    }
+
+    public List<RestauranteDto> findByConfirmado(Boolean confirmado){
+
+        List<RestauranteEntity> restaurantes = restauranteRepository.findByConfirmado(false);
+
+        List<RestauranteDto> restaurantesDto = new ArrayList<>();
+        for (RestauranteEntity r: restaurantes) {
+            RestauranteDto resta = mapToDto(r);
+
+            restaurantesDto.add(resta);
+        }
+
+        return restaurantesDto;
+    }
+
+    public void deleteByEmail (String email, String motivo){
+
+
+        restauranteRepository.deleteById(email);
+        emialService.sendEmailRechazo(email,motivo);
     }
 
 

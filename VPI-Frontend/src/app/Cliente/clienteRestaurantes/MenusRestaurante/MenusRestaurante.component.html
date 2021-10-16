@@ -1,0 +1,245 @@
+<header>
+    <app-menu></app-menu>
+
+    <div class="container text-center mb-2">
+        <!--Buscador-->
+        <div class="input-group justify-content-center align-items-center text-center mb-2">
+            <div class="form-outline">
+                <input type="search" id="form1" class="form-control" />
+                <label class="form-label" for="form1">Buscar</label>
+            </div>
+            <button type="button" class="btn btn-primary" style="background-color: #f30909;">
+<i class="fas fa-search"></i>
+</button>
+        </div>
+        <!--Filtros-->
+        <div class="btn-group justify-content-center align-items-center text-center " role="group mb-4">
+            <button type="button" class="btn btn-outline-warning">Promociones</button>
+            <button type="button" class="btn btn-outline-warning">Mas vendidos</button>
+            <button type="button" class="btn btn-outline-warning">Chivitos</button>
+            <button type="button" class="btn btn-outline-warning">Pizzas</button>
+            <button type="button" class="btn btn-outline-warning">Milanesas</button>
+        </div>
+    </div>
+
+    <!--Restaurante-->
+    <div class="container ">
+        <div class="card ">
+            <div class="justify-content-center align-items-center text-center">
+                <img src="./assets/laPasiva.png" class="card-img-top" height="250" style="max-width: 25rem;" />
+            </div>
+            <div class="card-body ">
+                <p class="card-text">
+                    <i class="fas fa-2x fa-star" style="color: #ff0808"> 3,8 &nbsp; </i>
+                    <i class="fas fa-lg fa-stopwatch"> 30-45 min &nbsp; Envio gratis</i>
+                </p>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+<body>
+
+    <div class="row   ">
+        <div class="col-md-10">
+            <!--Categoria 1-->
+            <div class="container justify-content-center align-items-center text-center">
+                <h3 class="mt-5  text-white" style="background-color: #e92012;">Promociones </h3>
+                <div class="row row-cols-1 row-cols-md-5 g-4  justify-content-center align-items-center text-center ">
+                    <div class="col ">
+                        <div class="card border h-70 border-danger shadow-0 " style="max-width: 15rem;">
+                            <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
+                                <img src="./assets/pizza2.png" height="160" alt="" loading="lazy" data-mdb-toggle="modal" data-mdb-target="#exampleModal" />
+
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">2x1 Pizza </h5>
+                                <p class="card-text">
+                                    Some quick example text to build on the card title and make up the bulk of the card's content.
+                                </p>
+                                <h5 class="card-title">$ 120</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!--Categoria 2-->
+            <div class="container text-center mb-3">
+
+                <h3 class="mt-5  text-white" style="background-color: #FFA900;">Pizzas </h3>
+
+                <div class="row row-cols-1 row-cols-md-5 g-4  justify-content-center align-items-center text-center">
+
+                    <div class="col" *ngFor="let menu of menus">
+                        <div class="card border h-70 border-warning shadow-0 " style="max-width: 15rem;">
+                            <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
+                                <img src="./assets/pizza2.png" height="160" alt="" loading="lazy" (click)="seleccionado(menu.idMenu,menu.nombre,menu.costo,menu.descuento)" data-mdb-toggle="modal" data-mdb-target="#exampleModal" />
+                                <a href="#!">
+
+                                </a>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">{{menu.nombre}} </h5>
+                                <p class="card-text">
+                                    {{menu.categoria}}
+                                </p>
+                                <p class="card-text">
+                                    {{menu.descripcion}}
+                                </p>
+                                <p class="card-text" *ngIf="menu.promocion">
+                                    Descuento {{menu.descuento}}%
+                                </p>
+                                <h5 class="card-title"> $ {{menu.costo-(menu.costo*menu.descuento)/100}}</h5>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Mis Pedidos-->
+        <div class="col-md-2">
+            <div class="container justify-content-center align-items-center text-center mb-3">
+                <h5 class="mt-5  text-white" style="background-color: #FFA900;">Mi pedido </h5>
+                <div class="card  h-70 shadow-0 " style="max-width: 20rem;">
+                    <div class="card-body">
+                        <table class="table " style="max-width: 20rem;">
+                            <thead>
+                                <tr>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>(2)Muzarella</td>
+
+                                    <td>
+                                        <button type="button" class="btn btn-danger btn-sm px-3">
+                              <i class="fas fa-times"></i>
+                            </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>(1)Faina</td>
+
+                                    <td>
+                                        <button type="button" class="btn btn-danger btn-sm px-3">
+                              <i class="fas fa-times"></i>
+                            </button>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                        <a href="#!" class="btn btn-primary" style="background-color: #FFA900;">Finalizar Pedido</a>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <!-- Modal -->
+    <div id="exampleModal" class="modal hide fade in" data-keyboard="false" data-backdrop="static">
+        <div class="modal-dialog  ">
+            <div class="modal-content justify-content-center align-items-center ">
+                <div class="modal-header">
+
+                    <img src="./assets/pizza2.png" height="220" alt="" loading="lazy" data-mdb-toggle="modal" data-mdb-target="#exampleModal" />
+                </div>
+                <h4 class="card-title">{{nombre}} </h4>
+                <div class="modal-body  ">
+                    <div class="card  shadow-0 " style="max-width: 30rem;">
+                        <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
+
+                        </div>
+
+                        <div class="card-body justify-content-center align-items-center text-center ">
+
+                            <div class="container-fluid ">
+
+
+
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text border-0">Unidades</span>
+                                    <span class="input-group-text"></span>
+                                    <input type="number" class="form-control" min="1" max="10" [(ngModel)]="cantModal" (change)="Oncantidad()" />
+                                    <span class="input-group-text"></span>
+                                </div>
+
+                                <h5 class="card-title">Subtotal Menu: $ {{costoMenu}}</h5>
+
+                                <hr/>
+                                <div class="col-12 col-m-6 col-lg-7">
+                                    <form [formGroup]="checkArray" (ngSubmit)="submitForm()" c>
+                                        <h5 class="card-title">Extras</h5>
+                                        <table class="table">
+                                            <thead>
+
+                                            </thead>
+
+                                            <tbody>
+                                                <tr *ngFor="let agregado of agregados; let i = index" [attr.data-index]="i">
+                                                    <th scope="row">
+
+                                                    </th>
+                                                    <div class="form-check">
+                                                        <td>
+                                                            <input class="form-check-input" type="checkbox" [value]="agregado.nombre" (change)="onCheckboxChange($event)" />
+                                                            <!--checked-->
+                                                            {{agregado.nombre}}
+                                                        </td>
+                                                        <td>$ {{agregado.costo}}</td>
+                                                    </div>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h5>SubTotal Extras: $ {{CostoAgregadosCantidad}}</h5>
+                                        <button type="submit" class="btn btn-outline-warning" value="Submit" data-mdb-ripple-color="dark">Agregar extras</button>
+                                    </form>
+                                </div>
+                                <hr />
+
+
+                                <div class="col-12 col-m-10 col-lg-7">
+                                    <h5 class="card-title">Total $ {{costoTotal}}</h5>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger btn-rounded btn-lg" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Cerrar</button>
+                    <button type="button" class="btn btn-warning btn-rounded btn-lg" (click)="agregarItemAPedido()">Agregar al pedido</button>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+
+    <app-footer></app-footer>
+
+</body>

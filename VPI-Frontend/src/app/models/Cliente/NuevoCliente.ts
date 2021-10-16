@@ -6,7 +6,7 @@ export class NuevoCliente {
     nombre: string;
     apellido: string;
     celular: string;
-    foto: string;
+    urlFoto: string;
     
     
 
@@ -16,7 +16,7 @@ export class NuevoCliente {
         this.email = email;
         this.password = password;
         this.celular = celular;
-        this.foto = foto;
+        this.urlFoto = foto;
     }
 
 }
