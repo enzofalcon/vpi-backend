@@ -1,8 +1,6 @@
 package com.VPI.VPI.Services;
 
 import com.VPI.VPI.Dtos.NuevoAdminDto;
-import com.VPI.VPI.Dtos.RechazoRestauranteDTO;
-import com.VPI.VPI.Dtos.RestauranteDto;
 import com.VPI.VPI.Entities.AdminEntity;
 
 import java.util.List;
@@ -15,6 +13,7 @@ public interface IAdminService {
     Optional<AdminEntity> findByEmail(String email);
     void aprobarRestarurante(String id);
     void bloquearRestaurante(String idRestaurante, String motivo);
+    void bloquearCliente(String idCliente,String motivo);
 
 
 }
