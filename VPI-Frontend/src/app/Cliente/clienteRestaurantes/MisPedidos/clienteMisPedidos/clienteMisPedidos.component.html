@@ -1,0 +1,75 @@
+ <app-menu></app-menu>
+
+<div class="container">
+    <div class="row">
+        <div class="title div-s">
+          <span>Mis Pedidos</span>
+        </div>
+        <div class="col-md-7">
+          <table class="table table-hover">
+              <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Estado</th>
+                    <th>Precio</th>
+                    <th>Fecha</th>
+                    <th> </th>
+                </tr>
+              </thead>
+              <tbody>
+              <!-- <ng-container *ngFor="let group of groups"> -->
+                <tr>
+                    <td>Cell</td>
+                    <td>Cell</td>
+                    <td>Cell</td>
+                    <td>Cell</td>
+                    <td>
+                      <a href=""><i class="fas fa-bookmark"></i></a>
+                      <i class="fas fa-plus-circle expanded"  
+                      data-mdb-toggle="collapse"
+                      data-mdb-target="#test"
+                      aria-expanded="false"
+                      aria-controls="test"></i>
+                    </td>
+                </tr>
+                <tr class="collapse" id="test">
+                    <ul class=" list-unstyled fw-normal pb-1 small mt-1 mb-0 ">
+                        <li class="item-list">Comentario: variable</li>
+                        <li class="item-list">Pago acreditado: variable</li>
+                        <li class="item-list">Tiempo de entrega: variable</li>
+                        <li class="list-unstyled_li item-list"> Agregados: </li>
+                        <!-- 
+                          Aca se listarían los agregados del pedido
+                        <table>
+                          <tr *ngFor="let item of listaAgregados">
+                            <td>
+                              {{nombreDelAgregado}}
+                            </td>
+                          </tr>
+                        </table>
+                      -->
+                    </ul>
+                </tr>
+              </tbody>
+              <!-- </ng-container> -->
+            </table>
+        </div>
+
+        <div class="col-md-4">
+          <div class="title_col_4 div-s">
+            <span>Mis Pedidos</span>
+          </div>
+          <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" > Entregado </button>
+          <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" > Pendiente </button>
+          <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" > Confirmado </button>
+          <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" > Rechazado </button>
+          
+        </div>
+    </div>
+     
+
+
+
+
+
+
