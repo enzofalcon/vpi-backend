@@ -7,7 +7,7 @@ import { ClienteService } from '../../service/Cliente/cliente.service';
 @Component({
   selector: 'app-clienteRestaurantes',
   templateUrl: './clienteRestaurantes.component.html',
-  styleUrls: ['./clienteRestaurantes.component.scss']
+  styleUrls: ['./clienteRestaurantes.component.css']
 })
 export class ClienteRestaurantesComponent implements OnInit {
 

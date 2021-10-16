@@ -1,6 +1,7 @@
-<nav class="navbar navbar-expand-lg navbar-dark  mb-4" style="background-color: #FFA900;">
+<nav class="navbar navbar-expand-lg navbar-dark  mb-4">
     <div class="container-fluid">
-        <a class="navbar-brand" href="#"><img src="./assets/VPI-icon.png" height="60" loading="lazy" /> </a>
+        <a class="navbar-brand" href="#"><i class="fas fa-bars"></i> </a>
+        <a class="navbar-brand" href="#"><img src="./assets/VPI-icon.png" height="50" loading="lazy" />VPI</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
   </button>
@@ -20,7 +21,7 @@
 
                     <!-- Avatar -->
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdownMenuLink" role="button" data-mdb-toggle="dropdown" aria-expanded="false"><img src="https://mdbootstrap.com/img/new/avatars/2.jpg" class="rounded-circle" height="50" alt="" loading="lazy" />
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdownMenuLink" role="button" data-mdb-toggle="dropdown" aria-expanded="false"><img src="https://mdbootstrap.com/img/new/avatars/2.jpg" class="rounded-circle" height="40" alt="" loading="lazy" />
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuLink">
                             <li>
@@ -30,16 +31,70 @@
                                 <a class="dropdown-item" href="#">Mis direcciones</a>
                             </li>
                             <li>
-                                <a class="dropdown-item" href="#">Mis Pedidos</a>
+                                <a class="dropdown-item" href="/misPedidos">Mis Pedidos</a>
                             </li>
                             <li *ngIf="isLogged" (click)="onLogOut()">
-                                <a class="dropdown-item" href="#">Cerrar sesion</a>
+                                <a class="dropdown-item" href="#">Cerrar sesión</a>
                             </li>
                         </ul>
                 </div>
                 <!-- Right elements -->
 
                 <!--Items Restaurante-->
+                <div *ngIf="isLogged">
+                    <div class="d-flex align-items-center" *ngIf="!isCliente" >
+                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                            <!-- esto va a ir en el menú del costado pero por ahora lo dejamos aca-->
+                            <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" aria-current="page" href="#">Menús y promociones</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a
+                                class="nav-link dropdown-toggle"
+                                href="#"
+                                id="navbarDropdown"
+                                role="button"
+                                data-mdb-toggle="dropdown"
+                                aria-expanded="false"
+                                >
+                                    Pedidos
+                                </a>
+                                <!-- Dropdown menu -->
+                                <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <li>
+                                    <a class="dropdown-item" href="#">Histórico</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">Reclamos</a>
+                                </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" tabindex="-1" aria-disabled="true"
+                                >Balance de ventas</a
+                                >
+                            </li>
+                        </ul>
+                        <!-- Avatar -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdownMenuLink" role="button" data-mdb-toggle="dropdown" aria-expanded="false"><img src="https://mdbootstrap.com/img/new/avatars/2.jpg" class="rounded-circle" height="40" alt="" loading="lazy" />
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuLink">
+                                <li>
+                                    <a class="dropdown-item" href="#">Mis calificación VPI</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">Abrir Local</a>
+                                </li>
+                                <li *ngIf="isLogged" (click)="onLogOut()">
+                                    <a class="dropdown-item" href="#">Cerrar sesión</a>
+                                </li>
+                            </ul>
+                    </div>
+                </div>
 
             </ul>
         </div>
