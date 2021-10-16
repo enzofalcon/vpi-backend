@@ -1,7 +1,6 @@
 package com.VPI.VPI.Services;
 
 
-import ch.qos.logback.core.net.server.Client;
 import com.VPI.VPI.Dtos.*;
 import com.VPI.VPI.Entities.*;
 import com.VPI.VPI.Repositories.*;
@@ -38,6 +37,8 @@ public class ClienteService implements IClienteService {
 
     @Autowired
     private IDireccionRepository direccionRepository;
+    @Autowired
+    private IReclamoRepository reclamoRepository;
 
     private ClienteEntity mapToEntity(NuevoClienteDto clienteDto)  {
         ClienteEntity clienteEntity = modelMapper.map(clienteDto, ClienteEntity.class);
@@ -203,7 +204,22 @@ public class ClienteService implements IClienteService {
 
     }
 
+    @Override
+    public ReclamoEntity altaReclamo(ReclamoDto reclamoDto) {
+        ReclamoEntity reclamoEntity = new ReclamoEntity();
+        reclamoEntity.setComentario(reclamoDto.getComentario());
+        Date currentSqlDate = new Date(System.currentTimeMillis());
+        reclamoEntity.setFecha(currentSqlDate);
+        reclamoEntity.setEstado(ReclamoEntity.EstadoReclamo.Pendiente);
 
+        Optional<PedidoEntity> pedidoOPt = pedidoRepository.findByIdPedido(reclamoDto.getPedido());
+        PedidoEntity pedidoEntity = pedidoOPt.get();
+        reclamoEntity.setPedido(pedidoEntity);
+        reclamoEntity.setTipo(reclamoDto.getTipo());
+
+
+        return reclamoRepository.save(reclamoEntity);
+    }
 
 
 }
