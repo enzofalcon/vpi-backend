@@ -209,7 +209,15 @@ limpiarForm(){
     console.log(this.itemArray);
     //this.limpiarForm();
   }
+finalizarPedido(){
+  localStorage.setItem('Items', JSON.stringify(this.itemArray)) 
+  
+  /* para obtener los datos
+  var array = localStorage.getItem('myArray');
+// Se parsea para poder ser usado en js con JSON.parse :)
+array = JSON.parse(array);*/
 
+}
   
   
 
