@@ -196,6 +196,7 @@ public class RestauranteService implements IRestauranteService {
         emialService.sendEmailRechazo(email,motivo);
     }
 
+<<<<<<< HEAD
     @Override
     public List<AltaPedidoDto> pedidoByRestaurante(String idRestaurante) {
         Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(idRestaurante);
@@ -203,6 +204,14 @@ public class RestauranteService implements IRestauranteService {
         List<PedidoEntity> pedidoEntities = pedidoRepository.findByRestaurante((restaurante));
         List<AltaPedidoDto> pedidos = mapPedidoToDtosManual(pedidoRepository.findByRestaurante(restaurante));
         return  pedidos;
+=======
+    public  Boolean abrirCerrar(String id, Boolean abierto){
+
+        Optional<RestauranteEntity> restaurante = restauranteRepository.findByEmail(id);
+        restaurante.get().setAbierto(abierto);
+        restauranteRepository.save(restaurante.get());
+        return abierto;
+>>>>>>> f6b62d09a665744917a4c50ed990bdf0f5a28346
     }
 
 
