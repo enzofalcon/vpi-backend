@@ -13,6 +13,7 @@ import java.sql.Date;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @Service
 
@@ -33,6 +34,11 @@ public class ClienteService implements IClienteService {
     private IMenuRepository menuRepository;
     @Autowired
     private IAgregadoRepository agregadoRepository;
+
+    @Autowired
+    private IDireccionRepository direccionRepository;
+    @Autowired
+    private IReclamoRepository reclamoRepository;
 
     private ClienteEntity mapToEntity(NuevoClienteDto clienteDto)  {
         ClienteEntity clienteEntity = modelMapper.map(clienteDto, ClienteEntity.class);
@@ -71,6 +77,11 @@ public class ClienteService implements IClienteService {
     private List<AltaAgregadoDto> mapAgregadoToDtos(List<AgregadoEntity> agregadoEntities)  {
         List<AltaAgregadoDto> agregadoDtos = Arrays.asList(modelMapper.map(agregadoEntities, AltaAgregadoDto[].class));
         return agregadoDtos;
+    }
+
+    private List<AltaPedidoDto> mapPedidoToDtos(List<PedidoEntity> pedidoEntities)  {
+        List<AltaPedidoDto> pedidoDtos = Arrays.asList(modelMapper.map(pedidoEntities, AltaPedidoDto[].class));
+        return pedidoDtos;
     }
 
 
@@ -158,6 +169,56 @@ public class ClienteService implements IClienteService {
         MenuEntity menu = menuOpt.get();
         List<AltaAgregadoDto> agregadoDtos = mapAgregadoToDtos(agregadoRepository.findByMenu(menu));
         return agregadoDtos;
+    }
+
+    public void agregarFavorito(String idCliente, String idRestaurante){
+
+        Optional<ClienteEntity> cliente= clienteRepository.findByEmail(idCliente);
+
+        Optional<RestauranteEntity> resta = restauranteRepository.findByEmail(idRestaurante);
+
+        Set<RestauranteEntity> restaurantes = cliente.get().getRestaurantes();
+
+        restaurantes.add(resta.get());
+
+        cliente.get().setRestaurantes(restaurantes);
+
+        clienteRepository.save(cliente.get());
+    }
+
+    public void agregarDireccion (DireccionDto direccion){
+
+        Optional<ClienteEntity> cliente = clienteRepository.findByEmail(direccion.getIdCliente());
+
+        DireccionEntity dire = new DireccionEntity();
+        dire.setApto(direccion.getApto());
+        dire.setNombre(direccion.getNombre());
+        dire.setBarrio(direccion.getBarrio());
+        dire.setCalle(direccion.getCalle());
+        dire.setEsquina(direccion.getEsquina());
+        dire.setNumero(direccion.getNumero());
+        dire.setPrincipal(direccion.getPrincipal());
+        dire.setCliente(cliente.get());
+
+        direccionRepository.save(dire);
+
+    }
+
+    @Override
+    public ReclamoEntity altaReclamo(ReclamoDto reclamoDto) {
+        ReclamoEntity reclamoEntity = new ReclamoEntity();
+        reclamoEntity.setComentario(reclamoDto.getComentario());
+        Date currentSqlDate = new Date(System.currentTimeMillis());
+        reclamoEntity.setFecha(currentSqlDate);
+        reclamoEntity.setEstado(ReclamoEntity.EstadoReclamo.Pendiente);
+
+        Optional<PedidoEntity> pedidoOPt = pedidoRepository.findByIdPedido(reclamoDto.getPedido());
+        PedidoEntity pedidoEntity = pedidoOPt.get();
+        reclamoEntity.setPedido(pedidoEntity);
+        reclamoEntity.setTipo(reclamoDto.getTipo());
+
+
+        return reclamoRepository.save(reclamoEntity);
     }
 
 

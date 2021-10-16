@@ -153,7 +153,8 @@
 
 
     <!-- Modal -->
-    <div id="exampleModal" class="modal hide fade in" data-keyboard="false" data-backdrop="static">
+
+    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
         <div class="modal-dialog  ">
             <div class="modal-content justify-content-center align-items-center ">
                 <div class="modal-header">
@@ -226,7 +227,10 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-danger btn-rounded btn-lg" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Cerrar</button>
-                    <button type="button" class="btn btn-warning btn-rounded btn-lg" (click)="agregarItemAPedido()">Agregar al pedido</button>
+                    <button *ngIf="sinItems" type="button" class="btn btn-warning btn-rounded btn-lg" (click)="agregarItemAPedido()">Agregar al pedido</button>
+                    <button *ngIf="!sinItems" type="button" class="btn btn-warning btn-rounded btn-lg" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Seguier comprando</button>
+                    <button *ngIf="!sinItems" type="button" class="btn btn-dark btn-rounded btn-lg" (click)="finalizarPedido()">Finalizar pedido</button>
+
                 </div>
             </div>
         </div>

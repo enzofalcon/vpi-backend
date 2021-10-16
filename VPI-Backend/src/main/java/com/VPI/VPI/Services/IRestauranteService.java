@@ -1,9 +1,6 @@
 package com.VPI.VPI.Services;
 
-import com.VPI.VPI.Dtos.AltaAgregadoDto;
-import com.VPI.VPI.Dtos.NuevoMenuDto;
-import com.VPI.VPI.Dtos.NuevoRestauranteDto;
-import com.VPI.VPI.Dtos.RestauranteDto;
+import com.VPI.VPI.Dtos.*;
 import com.VPI.VPI.Entities.AgregadoEntity;
 import com.VPI.VPI.Entities.MenuEntity;
 import com.VPI.VPI.Entities.RestauranteEntity;
@@ -22,6 +19,10 @@ public interface IRestauranteService {
     AgregadoEntity altaAgregado(AltaAgregadoDto agregadoDto, String idRestaurante);
     List<RestauranteDto> findByConfirmado(Boolean confirmado);
     void deleteByEmail(String email,String motivo);
+    List<AltaPedidoDto> pedidoByRestaurante(String idRestaurante);
+    Boolean abrirCerrar (String idRestaurante, Boolean abierto);
+    void pagoEnEfectivo(Integer idPedido);
+
 
 
 

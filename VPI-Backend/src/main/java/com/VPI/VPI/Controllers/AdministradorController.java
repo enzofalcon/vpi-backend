@@ -10,7 +10,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
 import java.io.IOException;
@@ -35,11 +34,28 @@ public class AdministradorController {
     }
 
     @PostMapping("/rechazarRestaurante")
-    public ResponseEntity<?> rechazarRestaurante (@Valid @RequestBody RechazoRestauranteDTO rechazoDto, BindingResult bindingResult){
+    public ResponseEntity<?> rechazarRestaurante (@Valid @RequestBody RechazoBloqueoDTO rechazoDto, BindingResult bindingResult){
         if(bindingResult.hasErrors())
             return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
 
-        restauranteService.deleteByEmail(rechazoDto.getIdRestaurante(),rechazoDto.getMotivoRechazo());
+        restauranteService.deleteByEmail(rechazoDto.getEmail(),rechazoDto.getMotivoRechazo());
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
+    @PostMapping("/bloquearRestaurante")
+    public ResponseEntity<?> bloquearRestaurante (@Valid @RequestBody RechazoBloqueoDTO rechazoDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        adminService.bloquearRestaurante(rechazoDto.getEmail(),rechazoDto.getMotivoRechazo());
+        return new ResponseEntity(HttpStatus.OK);
+    }
+    @PostMapping("/bloquearCliente")
+    public ResponseEntity<?> bloquearCliente (@Valid @RequestBody RechazoBloqueoDTO rechazoDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        adminService.bloquearCliente(rechazoDto.getEmail(),rechazoDto.getMotivoRechazo());
         return new ResponseEntity(HttpStatus.OK);
     }
     @GetMapping("restaurantesPendientes")

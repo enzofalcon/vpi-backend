@@ -1,9 +1,6 @@
 package com.VPI.VPI.Controllers;
 
-import com.VPI.VPI.Dtos.AltaAgregadoDto;
-import com.VPI.VPI.Dtos.AltaPedidoDto;
-import com.VPI.VPI.Dtos.MenuDto;
-import com.VPI.VPI.Dtos.RestauranteDto;
+import com.VPI.VPI.Dtos.*;
 import com.VPI.VPI.Services.IClienteService;
 import io.swagger.annotations.Api;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +31,24 @@ public class ClienteController {
         return new ResponseEntity(HttpStatus.OK);
     }
 
+    @PostMapping("/agregarFavorito")
+    public ResponseEntity<?> agregarFavorito (@Valid @RequestBody FavoritoDto favoritoDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        clienteService.agregarFavorito(favoritoDto.getIdCliente(),favoritoDto.getIdRestaurante());
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
+    @PostMapping("/agregarDireccion")
+    public ResponseEntity<?> agregarDireccion (@Valid @RequestBody DireccionDto direccionDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        clienteService.agregarDireccion(direccionDto);
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
 
     @GetMapping("/getAllRestaurantes")
     public List<RestauranteDto> getAllRsestaurantes() {
@@ -52,6 +67,13 @@ public class ClienteController {
 
         return clienteService.agragadosByMenu(idMenu);
     }
+
+    @PostMapping("/altaReclamo")
+    public ResponseEntity<?> altaReclamo ( @RequestBody ReclamoDto reclamoDto){
+        clienteService.altaReclamo(reclamoDto);
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
 
 
 

@@ -38,6 +38,7 @@ export class MenusRestauranteComponent implements OnInit {
   costoAgregados: number;
   costoTotal: number;
   CostoAgregadosCantidad: number;
+  sinItems: boolean;
   
   
   
@@ -61,7 +62,7 @@ export class MenusRestauranteComponent implements OnInit {
     this.costoAgregados = 0;
     this.CostoAgregadosCantidad = 0;
     this.cantidad = 1;
-    //this.itemArray = new Item[('')]; 
+    this.sinItems = true;
     
 
     
@@ -91,6 +92,12 @@ seleccionado(idMenu: number,nombre: string, costo:number, descuento:number):void
   this.costoMenu = this.costoSinCantidad;
   this.costoTotal = this.costoMenu;
   this.cargarAgregados();
+  this.sinItems = true;
+ /* if(this.itemArray.length==0){
+    this.sinItems = true;
+  }else{
+    this.sinItems = false;
+  }*/
 }
 
 Oncantidad(){
@@ -197,11 +204,21 @@ limpiarForm(){
     }
     this.item = new Item(this.cantidad, nombrePedido, this.costoTotal);
     this.itemArray.push(this.item);
+    this.sinItems = false;
     console.log(this.item);
     console.log(this.itemArray);
-    this.limpiarForm();
+    //this.limpiarForm();
   }
+finalizarPedido(){
+  localStorage.setItem('Items', JSON.stringify(this.itemArray)) 
+  
+  /* para obtener los datos
+  var array = localStorage.getItem('myArray');
+// Se parsea para poder ser usado en js con JSON.parse :)
+array = JSON.parse(array);*/
 
+}
+  
   
 
 }

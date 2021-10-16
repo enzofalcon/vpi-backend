@@ -3,6 +3,7 @@ package com.VPI.VPI.Services;
 import com.VPI.VPI.Dtos.*;
 import com.VPI.VPI.Entities.ClienteEntity;
 import com.VPI.VPI.Entities.PedidoEntity;
+import com.VPI.VPI.Entities.ReclamoEntity;
 
 import java.util.List;
 
@@ -14,6 +15,10 @@ public interface IClienteService {
     List<RestauranteDto> getRestaurantes();
     List<MenuDto> getMenusResturante(String nomRestaurante);
     List<AltaAgregadoDto> agragadosByMenu(Integer idMenu);
+    void agregarFavorito(String idCliente, String idRestaurante);
+    void agregarDireccion(DireccionDto direccion);
+    ReclamoEntity altaReclamo(ReclamoDto reclamoDto);
+
 
 
 

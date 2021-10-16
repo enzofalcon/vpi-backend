@@ -1,17 +1,9 @@
 package com.VPI.VPI.Services;
 
 
-import com.VPI.VPI.Dtos.AltaAgregadoDto;
-import com.VPI.VPI.Dtos.NuevoMenuDto;
-import com.VPI.VPI.Dtos.NuevoRestauranteDto;
-import com.VPI.VPI.Dtos.RestauranteDto;
-import com.VPI.VPI.Entities.AgregadoEntity;
-import com.VPI.VPI.Entities.ClienteEntity;
-import com.VPI.VPI.Entities.MenuEntity;
-import com.VPI.VPI.Entities.RestauranteEntity;
-import com.VPI.VPI.Repositories.IAgregadoRepository;
-import com.VPI.VPI.Repositories.IMenuRepository;
-import com.VPI.VPI.Repositories.IRestauranteRepository;
+import com.VPI.VPI.Dtos.*;
+import com.VPI.VPI.Entities.*;
+import com.VPI.VPI.Repositories.*;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -19,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.sql.Date;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -35,9 +28,12 @@ public class RestauranteService implements IRestauranteService {
     private PasswordEncoder passwordEncoder;
     @Autowired
     private IAgregadoRepository agregadoRepository;
-
     @Autowired
     private  EmailService emialService;
+    @Autowired
+    private IPedidoRepository pedidoRepository;
+    @Autowired
+    private IItemRepository itemRepository;
 
     private MenuEntity mapToEntity(NuevoMenuDto menuDto)  {
         MenuEntity menuEntity = modelMapper.map(menuDto, MenuEntity.class);
@@ -56,6 +52,40 @@ public class RestauranteService implements IRestauranteService {
     private RestauranteDto mapToDto(RestauranteEntity restaurante)  {
         RestauranteDto res = modelMapper.map(restaurante, RestauranteDto.class);
         return res;
+    }
+
+    private List<AltaPedidoDto> mapPedidoToDtos(List<PedidoEntity> pedidoEntities)  {
+        List<AltaPedidoDto> pedidoDtos = Arrays.asList(modelMapper.map(pedidoEntities, AltaPedidoDto[].class));
+        return pedidoDtos;
+    }
+    private List<AltaPedidoDto> mapPedidoToDtosManual(List<PedidoEntity> pedidoEntities)  {
+        List<AltaPedidoDto> altaPedidoDtos = new ArrayList<>();
+        for (PedidoEntity p: pedidoEntities) {
+            AltaPedidoDto altaPedidoDto = new AltaPedidoDto();
+            altaPedidoDto.setIdPedido(p.getIdPedido());
+            altaPedidoDto.setCliente(p.getCliente().getEmail());
+            altaPedidoDto.setRestaurante(p.getRestaurante().getNombreRestaurante());
+            altaPedidoDto.setComentario(p.getComentario());
+            altaPedidoDto.setPagoAcreditado(p.getPagoAcreditado());
+            altaPedidoDto.setPagoOnline(p.getPagoOnline());
+            altaPedidoDto.setPrecioTotal(p.getPrecioTotal());
+
+           List<ItemEntity> items = itemRepository.findByPedido(p);
+            List<AltaItemDto> itemDtos = new ArrayList<>();
+            for (int i=0;i<items.size();i++) {
+               AltaItemDto itemDto = new AltaItemDto();
+
+               itemDto.setNombre(items.get(i).getNombre());
+               itemDto.setCantidad(items.get(i).getCantidad());
+               itemDto.setPrecio(items.get(i).getPrecio());
+               itemDtos.add(itemDto);
+
+            }
+            altaPedidoDto.setItems(itemDtos);
+
+            altaPedidoDtos.add(altaPedidoDto);
+        }
+        return altaPedidoDtos;
     }
 
 
@@ -181,6 +211,33 @@ public class RestauranteService implements IRestauranteService {
 
         restauranteRepository.deleteById(email);
         emialService.sendEmailRechazo(email,motivo);
+    }
+
+
+    @Override
+    public List<AltaPedidoDto> pedidoByRestaurante(String idRestaurante) {
+        Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(idRestaurante);
+        RestauranteEntity restaurante = restauranteOpt.get();
+        List<PedidoEntity> pedidoEntities = pedidoRepository.findByRestaurante((restaurante));
+        List<AltaPedidoDto> pedidos = mapPedidoToDtosManual(pedidoRepository.findByRestaurante(restaurante));
+        return pedidos;
+    }
+
+    @Override
+    public  Boolean abrirCerrar(String id, Boolean abierto){
+        Optional<RestauranteEntity> restaurante = restauranteRepository.findByEmail(id);
+        restaurante.get().setAbierto(abierto);
+        restauranteRepository.save(restaurante.get());
+        return abierto;
+
+    }
+
+    @Override
+    public void pagoEnEfectivo(Integer idPedido) {
+        Optional<PedidoEntity> pedidoOpt = pedidoRepository.findByIdPedido(idPedido);
+        PedidoEntity pedidoEntity = pedidoOpt.get();
+        pedidoEntity.setPagoAcreditado(true);
+        pedidoRepository.save(pedidoEntity);
     }
 
 

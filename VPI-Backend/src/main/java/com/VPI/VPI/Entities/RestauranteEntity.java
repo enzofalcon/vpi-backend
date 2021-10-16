@@ -25,10 +25,7 @@ public class RestauranteEntity extends UsuarioEntity{
     public RestauranteEntity() {
     }
 
-    public RestauranteEntity(String nombreRestaurante, String nroHabilitacion, String razonSocial,
-                             String rut, Boolean abierto, String direccion, String descripcionMenues,
-                             Boolean confirmado, Boolean bloqueado, String celular, String foto, Integer precioEnvio,
-                             String horario) {
+    public RestauranteEntity(String nombreRestaurante, String nroHabilitacion, String razonSocial, String rut, Boolean abierto, String direccion, String descripcionMenues, Boolean confirmado, Boolean bloqueado, String celular, String foto, Integer precioEnvio, String horario, Set<ClienteEntity> clientes, CalificacionEntity calificacion, Set<MenuEntity> menus, Set<AgregadoEntity> agregado, Set<PedidoEntity> pedido) {
         this.nombreRestaurante = nombreRestaurante;
         this.nroHabilitacion = nroHabilitacion;
         this.razonSocial = razonSocial;
@@ -42,6 +39,11 @@ public class RestauranteEntity extends UsuarioEntity{
         this.foto = foto;
         this.precioEnvio = precioEnvio;
         this.horario = horario;
+        this.clientes = clientes;
+        this.calificacion = calificacion;
+        this.menus = menus;
+        this.agregado = agregado;
+        this.pedido = pedido;
     }
 
     @Column(name = "nombre", nullable = false, unique=true)
