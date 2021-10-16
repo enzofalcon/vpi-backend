@@ -34,6 +34,8 @@ public class RestauranteService implements IRestauranteService {
     private IPedidoRepository pedidoRepository;
     @Autowired
     private IItemRepository itemRepository;
+    @Autowired
+    private IReclamoRepository reclamoRepository;
 
     private MenuEntity mapToEntity(NuevoMenuDto menuDto)  {
         MenuEntity menuEntity = modelMapper.map(menuDto, MenuEntity.class);
@@ -238,6 +240,24 @@ public class RestauranteService implements IRestauranteService {
         PedidoEntity pedidoEntity = pedidoOpt.get();
         pedidoEntity.setPagoAcreditado(true);
         pedidoRepository.save(pedidoEntity);
+    }
+
+    @Override
+    public void aceptarReclamo(Integer idReclamo, String estado) {
+        Optional<ReclamoEntity> reclamoOpt = reclamoRepository.findByIdReclamo(idReclamo);
+        ReclamoEntity reclamoEntity = reclamoOpt.get();
+        if(estado.equals("Reembolsado")) {
+            reclamoEntity.setEstado(ReclamoEntity.EstadoReclamo.Reembolsado);
+        }
+        if(estado.equals("Compensado")) {
+            reclamoEntity.setEstado(ReclamoEntity.EstadoReclamo.Compensado);
+        }
+        reclamoRepository.save(reclamoEntity);
+
+        emialService.sendEmailAceptaReclamo(reclamoEntity.getPedido().getCliente().getEmail(), estado);
+
+//restauranteEntity.setRol(ClienteEntity.Rol.Restaurante);
+
     }
 
 
