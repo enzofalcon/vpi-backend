@@ -4,11 +4,9 @@ package com.VPI.VPI.Services;
 import com.VPI.VPI.Dtos.AltaAgregadoDto;
 import com.VPI.VPI.Dtos.NuevoAdminDto;
 import com.VPI.VPI.Dtos.RestauranteDto;
-import com.VPI.VPI.Entities.AdminEntity;
-import com.VPI.VPI.Entities.AgregadoEntity;
-import com.VPI.VPI.Entities.RestauranteEntity;
-import com.VPI.VPI.Entities.UsuarioEntity;
+import com.VPI.VPI.Entities.*;
 import com.VPI.VPI.Repositories.IAdminRepository;
+import com.VPI.VPI.Repositories.IPedidoRepository;
 import com.VPI.VPI.Repositories.IRestauranteRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -29,6 +27,9 @@ public class AdminService implements IAdminService {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private IPedidoRepository pedidoRepository;
 
     @Autowired
     private  EmailService emialService;
@@ -87,6 +88,24 @@ public class AdminService implements IAdminService {
         return adminRepository.findByEmail(email);
     }
 
+    public void bloquearRestaurante(String idRestaurante, String motivo){
+
+        Optional<RestauranteEntity> restaurante = restauranteRepository.findByEmail(idRestaurante);
+        restaurante.get().setBloqueado(true);
+        List<PedidoEntity> pedidos = pedidoRepository.findByRestaurante(restaurante.get());
+
+        for(PedidoEntity p: pedidos){
+
+            if(p.getEstado().toString().equals("Pendiente")) {
+                p.setEstado(PedidoEntity.EstadoPedido.Rechazado);
+                pedidoRepository.save(p);
+            }
+        }
+
+        restauranteRepository.save(restaurante.get());
+        emialService.sendEmailBloqueoRestaurante(idRestaurante,motivo);
+
+    }
 
 
 

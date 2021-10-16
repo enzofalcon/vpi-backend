@@ -42,6 +42,15 @@ public class AdministradorController {
         restauranteService.deleteByEmail(rechazoDto.getIdRestaurante(),rechazoDto.getMotivoRechazo());
         return new ResponseEntity(HttpStatus.OK);
     }
+
+    @PostMapping("/bloquearRestaurante")
+    public ResponseEntity<?> bloquearRestaurante (@Valid @RequestBody RechazoRestauranteDTO rechazoDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        adminService.bloquearRestaurante(rechazoDto.getIdRestaurante(),rechazoDto.getMotivoRechazo());
+        return new ResponseEntity(HttpStatus.OK);
+    }
     @GetMapping("restaurantesPendientes")
     public List<RestauranteDto> listarRestaurantesPendientes() {return this.restauranteService.findByConfirmado(false); }
 

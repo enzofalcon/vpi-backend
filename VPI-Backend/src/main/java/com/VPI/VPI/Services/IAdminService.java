@@ -14,7 +14,7 @@ public interface IAdminService {
     AdminEntity createAdminAFuego( );
     Optional<AdminEntity> findByEmail(String email);
     void aprobarRestarurante(String id);
-
+    void bloquearRestaurante(String idRestaurante, String motivo);
 
 
 }
