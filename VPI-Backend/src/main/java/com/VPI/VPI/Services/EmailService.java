@@ -123,11 +123,7 @@ public class EmailService {
         }
     }
 
-<<<<<<< HEAD
-    public void sendEmailAceptaReclamo(String email , String estado){
-=======
     public void sendEmailBloqueoCliente(String email , String motivo){
->>>>>>> 736ab1ea4afec3596c32a54eb9a06c158b8eeb73
         MimeMessage message =  javaMailSender.createMimeMessage();
         try{
             MimeMessageHelper helper = new MimeMessageHelper( message,true);
@@ -135,16 +131,6 @@ public class EmailService {
 
             Map<String, Object> model = new HashMap<>();
             //model.put("userName", emailDto.getUserName());
-<<<<<<< HEAD
-            model.put("text",estado);
-            context.setVariables(model);
-
-
-            String htmlText= templateEngine.process("email-template-AceptaReclamo",context);
-            helper.setFrom("notificacionesVPI@gmail.com");
-            helper.setTo(email);
-            helper.setSubject("Hemos procesado tu reclamo");
-=======
             model.put("motivo",motivo);
             context.setVariables(model);
 
@@ -153,17 +139,38 @@ public class EmailService {
             helper.setFrom("notificacionesVPI@gmail.com");
             helper.setTo(email);
             helper.setSubject("Cuenta bloqueada");
->>>>>>> 736ab1ea4afec3596c32a54eb9a06c158b8eeb73
             helper.setText(htmlText,true);
             javaMailSender.send(message);
         }catch (MessagingException e){
             e.printStackTrace();
         }
     }
-<<<<<<< HEAD
-// model.put("url",urlFront + emailDto.getPasswordTemporal());
-=======
+    public void sendEmailAceptaReclamo(String email , String estado){
+        MimeMessage message =  javaMailSender.createMimeMessage();
+        try{
+            MimeMessageHelper helper = new MimeMessageHelper( message,true);
+            Context context = new Context();
 
->>>>>>> 736ab1ea4afec3596c32a54eb9a06c158b8eeb73
+            Map<String, Object> model = new HashMap<>();
+            //model.put("userName", emailDto.getUserName());
+            model.put("text",estado);
+            context.setVariables(model);
+
+
+            String htmlText= templateEngine.process("email-template-AceptaReclamo",context);
+            helper.setFrom("notificacionesVPI@gmail.com");
+            helper.setTo(email);
+            helper.setSubject("Hemos procesado tu reclamo");
+            helper.setText(htmlText,true);
+            javaMailSender.send(message);
+        }catch (MessagingException e){
+            e.printStackTrace();
+        }
+    }
+
+
+
+
+
 
 }
