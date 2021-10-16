@@ -10,7 +10,6 @@ import { ClienteRestaurantesComponent } from './Cliente/clienteRestaurantes/clie
 
 import { AltaMenuComponent } from './Restaurante/Menus/altaMenu/altaMenu.component';
 import { MenusRestauranteComponent } from './Cliente/clienteRestaurantes/MenusRestaurante/MenusRestaurante.component';
-import { ClienteMisPedidosComponent } from './Cliente/clienteRestaurantes/MisPedidos/clienteMisPedidos/clienteMisPedidos.component';
 
 
 
@@ -21,7 +20,6 @@ const routes: Routes = [
   /****/
   {path: '', component: IndexComponent},
   {path: 'login', component: LoginComponent},
-  {path: 'MisPedidos', component: ClienteMisPedidosComponent},
   {path: 'registro', component: RegistroComponent},
   {path: 'changePassword/:tokenPassword', component: ChangePasswordComponent},
   {path: 'altaMenu', component: AltaMenuComponent},
