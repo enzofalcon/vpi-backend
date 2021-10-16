@@ -6,6 +6,7 @@ import com.VPI.VPI.Dtos.NuevoAdminDto;
 import com.VPI.VPI.Dtos.RestauranteDto;
 import com.VPI.VPI.Entities.*;
 import com.VPI.VPI.Repositories.IAdminRepository;
+import com.VPI.VPI.Repositories.IClienteRepository;
 import com.VPI.VPI.Repositories.IPedidoRepository;
 import com.VPI.VPI.Repositories.IRestauranteRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +26,8 @@ public class AdminService implements IAdminService {
     @Autowired
     private IRestauranteRepository restauranteRepository;
 
+    @Autowired
+    private IClienteRepository clienteRepository;
     @Autowired
     private PasswordEncoder passwordEncoder;
 
@@ -104,6 +107,15 @@ public class AdminService implements IAdminService {
 
         restauranteRepository.save(restaurante.get());
         emialService.sendEmailBloqueoRestaurante(idRestaurante,motivo);
+
+    }
+    public void bloquearCliente(String idCliente, String motivo){
+
+        Optional<ClienteEntity> cliente = clienteRepository.findByEmail(idCliente);
+        cliente.get().setBloqueado(true);
+
+        clienteRepository.save(cliente.get());
+        emialService.sendEmailBloqueoCliente(idCliente,motivo);
 
     }
 
