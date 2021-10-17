@@ -28,6 +28,7 @@ import { ClienteMisPedidosComponent } from './Cliente/clienteMisPedidos/clienteM
 import { RestauranteMenusYPromocionesComponent } from './Restaurante/restauranteMenusYPromociones/restauranteMenusYPromociones.component';
 import { RestauranteReclamosComponent } from './Restaurante/restauranteReclamos/restauranteReclamos.component';
 import { ClientePedidoResumenComponent } from './Cliente/clientePedidoResumen/clientePedidoResumen.component';
+import { RestauranteHistoricoPedidosComponent } from './Restaurante/restauranteHistoricoPedidos/restauranteHistoricoPedidos.component';
 
 
 
@@ -52,6 +53,7 @@ import { ClientePedidoResumenComponent } from './Cliente/clientePedidoResumen/cl
       ClienteMisPedidosComponent,
       MenuComponent,
       MenusRestauranteComponent,
+      RestauranteHistoricoPedidosComponent,
       FooterComponent
       
       
