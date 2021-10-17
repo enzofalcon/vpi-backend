@@ -240,5 +240,15 @@ public class RestauranteService implements IRestauranteService {
         pedidoRepository.save(pedidoEntity);
     }
 
-
+    @Override
+    public void confirmarPedido(Integer idPedido, Integer tiempoE) {
+        Optional<PedidoEntity> pedidoOpt = pedidoRepository.findByIdPedido(idPedido);
+        PedidoEntity pedidoEntity = pedidoOpt.get();
+        if(pedidoEntity.getEstado().equals(PedidoEntity.EstadoPedido.Pendiente)){
+            pedidoEntity.setTiempoE(tiempoE);
+            pedidoEntity.setEstado(PedidoEntity.EstadoPedido.Confirmado);
+        }
+        pedidoRepository.save(pedidoEntity);
+        emialService.sendEmailConfirmarPedido(pedidoEntity.getClienteEmail(), tiempoE);
+    }
 }

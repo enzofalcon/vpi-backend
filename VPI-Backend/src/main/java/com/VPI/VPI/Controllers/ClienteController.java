@@ -51,7 +51,7 @@ public class ClienteController {
 
 
     @GetMapping("/getAllRestaurantes")
-    public List<RestauranteDto> getAllRsestaurantes() {
+    public List<RestauranteDto> getAllRestaurantes() {
 
         return clienteService.getRestaurantes();
     }

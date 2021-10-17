@@ -155,6 +155,10 @@ public class PedidoEntity {
         this.items = items;
     }
 
+    public String getClienteEmail(){
+        return this.cliente.getEmail();
+    }
+
     /*Relaciones*/
     @OneToMany(mappedBy = "pedido")
     private Set<ReclamoEntity> reclamo = new HashSet<>();

@@ -147,4 +147,27 @@ public class EmailService {
     }
 
 
+    public void sendEmailConfirmarPedido(String emailCliente, Integer tiempoE){
+        MimeMessage message =  javaMailSender.createMimeMessage();
+        try{
+            MimeMessageHelper helper = new MimeMessageHelper( message,true);
+
+            Context context = new Context();
+            Map<String, Object> model = new HashMap<>();
+            //model.put("userName", emailDto.getUserName());
+            model.put("tiempoE",tiempoE);
+            context.setVariables(model);
+            String htmlText= templateEngine.process("email-template-confirmar-pedido",context);
+            helper.setFrom("notificacionesVPI@gmail.com");
+            helper.setTo(emailCliente);
+            helper.setSubject("Pedido confirmado");
+            helper.setText(htmlText,true);
+
+            javaMailSender.send(message);
+        }catch (MessagingException e){
+            e.printStackTrace();
+        }
+    }
+
+
 }

@@ -22,8 +22,9 @@ public interface IRestauranteService {
     List<AltaPedidoDto> pedidoByRestaurante(String idRestaurante);
     Boolean abrirCerrar (String idRestaurante, Boolean abierto);
     void pagoEnEfectivo(Integer idPedido);
+    void confirmarPedido(Integer idPedido, Integer tiempoE);
 
 
 
 
-}
+    }

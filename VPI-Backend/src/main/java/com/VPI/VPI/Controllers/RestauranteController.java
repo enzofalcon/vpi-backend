@@ -2,6 +2,7 @@ package com.VPI.VPI.Controllers;
 
 import com.VPI.VPI.Dtos.AltaAgregadoDto;
 import com.VPI.VPI.Dtos.AltaPedidoDto;
+import com.VPI.VPI.Dtos.ConfirmarPedidoDto;
 import com.VPI.VPI.Services.IClienteService;
 import com.VPI.VPI.Services.IRestauranteService;
 import io.swagger.annotations.Api;
@@ -46,7 +47,11 @@ public class RestauranteController{
         return new ResponseEntity(HttpStatus.OK);
     }
 
-
+    @PostMapping("confirmarPedido/{id}")
+    public ResponseEntity<?> confirmarPedido(@RequestBody ConfirmarPedidoDto confirmarPedidoDto){
+        restauranteService.confirmarPedido(confirmarPedidoDto.getIdPedido(),confirmarPedidoDto.getTiempoE());
+        return new ResponseEntity(HttpStatus.OK);
+    }
 
 
 }
