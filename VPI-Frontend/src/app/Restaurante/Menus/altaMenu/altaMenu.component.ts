@@ -9,7 +9,7 @@ import Stepper from 'bs-stepper';
 @Component({
   selector: 'app-altaMenu',
   templateUrl: './altaMenu.component.html',
-  styleUrls: ['./altaMenu.component.scss']
+  styleUrls: ['./altaMenu.component.css']
 })
 export class AltaMenuComponent implements OnInit {
 

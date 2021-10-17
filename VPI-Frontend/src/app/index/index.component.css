@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300&family=Roboto:wght@100&display=swap');
+
+.title{
+    background-color: #fdcc46;
+    height: 50px;
+    width: 250px;
+    position: absolute;
+    border-radius: 40px;
+    margin-top: -20px;
+    margin-left: -20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+}
+
+.title span{
+    color: #ffff;
+    font-size: 20px;
+}
+.div-s:hover{
+    background-color: #daa924;
+    cursor: pointer;
+}
+.list-unstyled_li{
+    color: #fdcc46;
+    font-weight: bold;
+}
+.item-list{
+    text-align: left;
+    font-family: 'Poppins',sans-serif ;
+    font-size: 13px;
+}
+
+table, .contitulo {
+    margin-top: 25px;
+}
+
+.redondo {
+    border-radius: 30px;
+}
+
+.row {
+    margin-bottom: 25px;
+}
+
+.col-md-4{
+    background-color: #FFF0CC; 
+    margin-left: 70px; 
+    border-radius: 30px;
+}
+
+h2, h3, h4 {
+    color: #FDCB46;
+}
+
+.carousel-indicators > button {
+    border-radius: 100%;
+    width: 15px;
+    height: 15px;
+    opacity: 1;
+}
+
+.carousel-indicators > .active {
+    background-color: #FDCB46;
+}
+
+.carousel-indicators{
+    bottom: -50px;
+}
+
+.fa-plus-circle{
+    color: #fdcc46;
+    font-size: 20px;
+    margin: 10px;
+}
+.fa-plus-circle:hover{
+    color: #B9E0A5;
+    cursor: pointer;
+}
+
+.fa-star{
+    color: #ecb725;
+    margin: 10px;
+    font-size: 20px;
+}
+.fa-star:hover{
+    color: #ecb725;
+    cursor: pointer;
+}
+
+.fa-clipboard-check{
+    color: #ecb725;
+    margin: 10px;
+    font-size: 20px;
+}
+
+.fa-clipboard-check:hover{
+    color: #ecb725;
+    cursor: pointer;
+}
+
+.fa-times{
+    color: #ec2525;
+    margin: 10px;
+    font-size: 25px;
+}
+.fa-times:hover{
+    color: #ec2525;
+    cursor: pointer;
+}

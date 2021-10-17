@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { TokenService } from '../service/token.service';
+import { FooterComponent } from '../footer/footer.component';
 
 @Component({
   selector: 'app-index',
@@ -8,8 +9,10 @@ import { TokenService } from '../service/token.service';
 })
 export class IndexComponent implements OnInit {
 
+  isCliente = false;
   isLogged = false;
   email = ''; 
+  roles : string[];
 
   constructor(private tokenService: TokenService) { }
 
@@ -21,6 +24,13 @@ export class IndexComponent implements OnInit {
       this.isLogged = false;
       this.email = '';
     }
+
+    this.roles = this.tokenService.getAuthorities();
+    this.roles.forEach( rol=>{
+      if(rol === 'Cliente'){
+        this.isCliente = true; 
+      }
+    })
   }
 
 }
