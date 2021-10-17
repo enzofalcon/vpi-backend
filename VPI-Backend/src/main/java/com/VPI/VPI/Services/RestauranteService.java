@@ -328,6 +328,22 @@ public class RestauranteService implements IRestauranteService {
         return  calificacionGlobal;
     }
 
+    public void rechazarReclamo(Integer idReclamo, String motivo){
+
+        Optional<ReclamoEntity> reclamo = reclamoRepository.findByIdReclamo(idReclamo);
+
+        Optional<PedidoEntity> pedido = pedidoRepository.findByIdPedido(reclamo.get().getPedido().getIdPedido());
+
+        String mailCliente = pedido.get().getClienteEmail();
+
+        reclamo.get().setEstado(ReclamoEntity.EstadoReclamo.Rechazado);
+
+        reclamoRepository.save(reclamo.get());
+
+        emialService.sendEmailRechazarReclamo(mailCliente,motivo);
+
+    }
+
 
 
 

@@ -1,16 +1,16 @@
 package com.VPI.VPI.Controllers;
 
-import com.VPI.VPI.Dtos.AltaAgregadoDto;
-import com.VPI.VPI.Dtos.AltaPedidoDto;
-import com.VPI.VPI.Dtos.ConfirmarPedidoDto;
+import com.VPI.VPI.Dtos.*;
 import com.VPI.VPI.Services.IClienteService;
 import com.VPI.VPI.Services.IRestauranteService;
 import io.swagger.annotations.Api;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @CrossOrigin
@@ -55,6 +55,15 @@ public class RestauranteController{
     @PostMapping("/aceptarReclamo")
     public ResponseEntity<?> aceptarReclamo(Integer idReclamo, String estado) {
         restauranteService.aceptarReclamo(idReclamo, estado);
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
+    @PostMapping("/rechazarReclamo")
+    public ResponseEntity<?> rechazarReclamo (@Valid @RequestBody RechazoReclamoDto rechazoReclamoDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        restauranteService.rechazarReclamo(rechazoReclamoDto.getIdReclamo(),rechazoReclamoDto.getMotivoRechazo());
         return new ResponseEntity(HttpStatus.OK);
     }
 }
