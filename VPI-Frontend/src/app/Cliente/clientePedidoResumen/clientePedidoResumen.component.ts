@@ -5,6 +5,9 @@ import { Restaurante } from '../../models/Restaurante/Restaurante';
 import { Item } from '../../models/Cliente/Item';
 import { TokenService } from '../../service/token.service';
 import { Direccion } from '../../models/Cliente/Direccion';
+import { Pedido } from '../../models/Pedido/Pedido';
+import { Email } from '../../models/usuario/email';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-clientePedidoResumen',
@@ -18,6 +21,7 @@ export class ClientePedidoResumenComponent implements OnInit {
     private activatedRoute : ActivatedRoute,
     private clienteService: ClienteService,
     private tokenService: TokenService,
+    private toastr : ToastrService
   ) { }
   nombreRestaurante: string;
   restaurante : Restaurante;
@@ -28,12 +32,22 @@ export class ClientePedidoResumenComponent implements OnInit {
   direcciones : Direccion[] = [];
   direccionPrincipal: Direccion;
   direccion: string;
+  seleccionado: string;
+  pagoOnline: boolean;
+  pedido: Pedido;
+  idPedido: number;
+  email: string;
+  pagoAcreditado: boolean;
+  comentario: string;
 
 
   ngOnInit() {
 
     this.cargarDatosRest();
     this.getDirecciones();
+    this.pagoOnline = false;
+    this.seleccionado = '1';
+    this.pagoAcreditado = false;
     
   }
   
@@ -80,9 +94,9 @@ export class ClientePedidoResumenComponent implements OnInit {
   }
   getDirecciones(){
 
-    let email = this.tokenService.getUsername();
+    this.email = this.tokenService.getUsername();
 
-    this.clienteService.getDirecciones(email).subscribe(
+    this.clienteService.getDirecciones(this.email).subscribe(
       data => {
         this.direcciones = data;
 
@@ -104,7 +118,41 @@ export class ClientePedidoResumenComponent implements OnInit {
         concat(' , Apto :',this.direccionPrincipal.apto).concat('(',this.direccionPrincipal.barrio,')' )
 
   }
+  cambiarDireccion(direccion: Direccion){
+    this.direccionPrincipal = direccion;
+    this.concatDireccion();
+  }
 
- 
+  seleccionar() {
+    if (this.seleccionado === '2')
+      this.pagoOnline = true;
+      else
+      this.pagoOnline = false;
+  }
 
-}
+  confirmarPedido(){
+    //comentario
+    this.pedido = new Pedido(this.idPedido, this.email, this.restaurante.email, this.pagoOnline, this.pagoAcreditado,
+      this.comentario, this.costoTotal, this.itemArray);
+      const formData = new FormData();
+      formData.append('altaPedidoDto', JSON.stringify(this.pedido));
+      
+      this.clienteService.altaPedido(this.pedido).subscribe(
+      data=> {
+        this.toastr.success('Pedido creado con exito', '',{
+          timeOut: 3000, positionClass: 'toast-top-center'
+        });
+        console.log(data);
+         // localStorage.setItem('idResturante', this.email)  
+          this.router.navigate(['/misPedidos']);
+        },
+        err=>{
+          //this.errMsj = err.error;
+         this.toastr.error( 'error', '',{
+            timeOut: 3000, positionClass: 'toast-top-center',
+          });
+         console.log(err);
+        }
+      );
+    }
+  }
