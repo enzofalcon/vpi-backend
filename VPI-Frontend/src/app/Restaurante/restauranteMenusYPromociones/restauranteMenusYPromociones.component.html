@@ -35,8 +35,41 @@
                 <td class="td-description">Descripcion. Lorem ipsum dolor sit amet consectetur adipisicing amet consectetur adipisicing</td>
                 <td>$360</td>
                 <td>
-                  <a href="#"><i class="fas fa-pen"></i></a>
-                  <a href="#"><i class="fas fa-backspace"></i></a>
+                  <a href="/menusYPromociones"><i class="fas fa-pen"></i></a>
+
+                  <a href="#" data-mdb-toggle="modal" data-mdb-target="#eliminarMenu"><i class="fas fa-backspace"></i></a>
+                  <!-- Modal -->
+                  <div
+                  class="modal fade"
+                  id="eliminarMenu"
+                  tabindex="-1"
+                  aria-labelledby="exampleModalLabel"
+                  aria-hidden="true"
+                  >
+                  <div class="modal-dialog">
+                    <div class="modal-content">
+                      <div class="modal-header delete">
+                        <h5 class="modal-title" id="exampleModalLabel">Confirmar eliminación</h5>
+                        <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+                      </div>
+                      <div class="modal-body">
+                        <h6 class="delete-h6">Se eliminará el menú variableNombre</h6>
+                      </div>
+                      <div class="modal-footer">
+                        <button
+                          type="button"
+                          class="btn btn-outline-danger btn-rounded"
+                          data-mdb-ripple-color="dark"
+                          data-mdb-dismiss="modal"
+                        >
+                          Cancelar
+                        </button>
+                        <button type="button" class="btn btn-warning btn-rounded delete">Confirmar</button>
+                      </div>
+                    </div>
+                  </div>
+                  </div>
+
                 </td>
               </tr>
             </tbody>
@@ -61,9 +94,40 @@
               <td class="td-description">Descripcion. Lorem ipsum dolor sit amet consectetur adipisicing amet consectetur adipisicing</td>
               <td>$360</td>
               <td>
-                <!-- aca debe dirigirse a realizar reclamo-->
-                <a href="#"><i class="fas fa-pen"></i></a>
-                <a href="#"><i class="fas fa-backspace"></i></a>
+                <a href="/menusYPromociones"><i class="fas fa-pen"></i></a>
+
+                <a href="#" data-mdb-toggle="modal" data-mdb-target="#eliminarPromocion"><i class="fas fa-backspace"></i></a>
+                <!-- Modal -->
+                <div
+                class="modal fade"
+                id="eliminarPromocion"
+                tabindex="-1"
+                aria-labelledby="exampleModalLabel"
+                aria-hidden="true"
+                >
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <div class="modal-header delete">
+                      <h5 class="modal-title" id="exampleModalLabel">Confirmar eliminación</h5>
+                      <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                      <h6 class="delete-h6">Se eliminará la promoción variableNombre</h6>
+                    </div>
+                    <div class="modal-footer">
+                      <button
+                        type="button"
+                        class="btn btn-outline-danger btn-rounded"
+                        data-mdb-ripple-color="dark"
+                        data-mdb-dismiss="modal"
+                      >
+                        Cancelar
+                      </button>
+                      <button type="button" class="btn btn-warning btn-rounded delete">Confirmar</button>
+                    </div>
+                  </div>
+                </div>
+                </div>
               </td>
             </tr>
           </tbody>
@@ -79,13 +143,67 @@
             </div>
             <h6>Potencia tu restaurante agregando nuevos menús y promociones a la lista.</h6>
             <div class="conteiner-btn">
-              <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" > Crear menú/promoción </button>
+              <button
+                type="button"
+                class="btn btn-outline-warning btn-rounded"
+              >
+                Crear menú / promoción
+              </button>  
             </div>
             <h6>También puedes añadir agregados.</h6>
             <div class="conteiner-btn">
-              <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" > Crear agregado </button>
+              <button
+                type="button"
+                class="btn btn-outline-warning btn-rounded"
+                data-mdb-toggle="modal"
+                data-mdb-target="#exampleModal"
+              >
+                Crear agregado
+              </button> 
             </div>
           </div>
+          <!-- Modal -->
+          <div
+          class="modal fade"
+          id="exampleModal"
+          tabindex="-1"
+          aria-labelledby="exampleModalLabel"
+          aria-hidden="true"
+          >
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Crear agregado</h5>
+                <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+              </div>
+              <div class="modal-body">
+                <form>
+                  <div class="form-outline mb-4">
+                    <input type="text" id="form5Example1" class="form-control" />
+                    <label class="form-label" for="form5Example1">Nombre</label>
+                  </div>
+                
+                  <div class="form-outline mb-4">
+                    <input type="number" id="form5Example2" class="form-control" />
+                    <label class="form-label" for="form5Example2">Precio</label>
+                  </div>
+                </form>
+              </div>
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn btn-outline-warning btn-rounded"
+                  data-mdb-ripple-color="dark"
+                  data-mdb-dismiss="modal"
+                >
+                  Cancelar
+                </button>
+                <button type="button" class="btn btn-warning btn-rounded">Confirmar</button>
+              </div>
+            </div>
+          </div>
+          </div>
+
           <div class="row div-row-2">
             <div class="title_col_4">
               <span>Agregados</span>
@@ -99,8 +217,87 @@
                   <td><b>Cheddar</b></td>
                   <td>$60</td>
                   <td>
-                    <a href="#"><i class="fas fa-pen"></i></a>
-                    <a href="#"><i class="fas fa-backspace agregados-icon"></i></a>
+                    <a href="#" data-mdb-toggle="modal" data-mdb-target="#modificarAgregado"><i class="fas fa-pen"></i></a>
+                    <!-- Modal -->
+                    <div
+                    class="modal fade"
+                    id="modificarAgregado"
+                    tabindex="-1"
+                    aria-labelledby="exampleModalLabel"
+                    aria-hidden="true"
+                    >
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title" id="exampleModalLabel">Modificar agregado</h5>
+                          <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+                        </div>
+                        <div class="modal-body">
+                          <form>
+                            <div class="form-outline mb-4">
+                              <input
+                              class="form-control"
+                              id="formControlDisabled"
+                              type="text"
+                              placeholder="Nombre"
+                              aria-label="disabled input example"
+                              disabled
+                            />
+                            </div>
+                          
+                            <div class="form-outline mb-4">
+                              <input type="number" id="form5Example2" class="form-control" />
+                              <label class="form-label" for="form5Example2">Precio</label>
+                            </div>
+                          </form>
+                        </div>
+                        <div class="modal-footer">
+                          <button
+                            type="button"
+                            class="btn btn-outline-warning btn-rounded"
+                            data-mdb-ripple-color="dark"
+                            data-mdb-dismiss="modal"
+                          >
+                            Cancelar
+                          </button>
+                          <button type="button" class="btn btn-warning btn-rounded">Confirmar</button>
+                        </div>
+                      </div>
+                    </div>
+                    </div>
+
+                    <a href="#" data-mdb-toggle="modal" data-mdb-target="#eliminarAgregado"><i class="fas fa-backspace agregados-icon"></i></a>
+                    <!-- Modal -->
+                    <div
+                    class="modal fade"
+                    id="eliminarAgregado"
+                    tabindex="-1"
+                    aria-labelledby="exampleModalLabel"
+                    aria-hidden="true"
+                    >
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <div class="modal-header delete">
+                          <h5 class="modal-title" id="exampleModalLabel">Confirmar eliminación</h5>
+                          <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+                        </div>
+                        <div class="modal-body">
+                          <h6 class="delete-h6">Se eliminará el agregado variableNombre</h6>
+                        </div>
+                        <div class="modal-footer">
+                          <button
+                            type="button"
+                            class="btn btn-outline-danger btn-rounded"
+                            data-mdb-ripple-color="dark"
+                            data-mdb-dismiss="modal"
+                          >
+                            Cancelar
+                          </button>
+                          <button type="button" class="btn btn-warning btn-rounded delete">Confirmar</button>
+                        </div>
+                      </div>
+                    </div>
+                    </div>
                   </td>
                 </tr>
               </tbody>
