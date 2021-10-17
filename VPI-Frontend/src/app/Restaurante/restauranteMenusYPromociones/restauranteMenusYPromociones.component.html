@@ -1,0 +1,122 @@
+<app-menu></app-menu>
+<div class="container">
+    <div class="row">
+        <div class="col-md-7">
+          <div class="title div-s">
+            <span>Menús y promociones</span>
+          </div>
+          <div>
+          <nav class="navbar">
+
+            <div class="container-fluid">
+              <button type="button" class="btn btn-warning btn-rounded">Costo</button>
+              <button type="button" class="btn btn-warning btn-rounded">Categoría</button>
+              <form class="search-container" action="//llamaswill.tumblr.com/search">
+                <input id="search-box" type="text" class="search-box" name="q" />
+                <label for="search-box"><span class="fas fa-search"></span></label>
+                <input type="submit" id="search-submit" />
+              </form>
+            </div>
+          </nav>
+          <!-- SECCIÓN DE MENUS-->
+          <button
+            type="button"
+            class="btn btn-outline-warning btn-rounded btn-title"
+            data-mdb-ripple-color="dark"
+          >
+            Menús
+          </button>
+          <table class="table">
+            <!-- <ng-container *ngFor="let group of groups"> -->
+            <tbody>
+              <tr >
+                <td><img class="img-table" src="https://thebrandsoup.com/wp-content/uploads/2021/01/Triple-cuarto-de-libra.png"></td>
+                <td><b>Cuarto de libra</b></td>
+                <td class="td-description">Descripcion. Lorem ipsum dolor sit amet consectetur adipisicing amet consectetur adipisicing</td>
+                <td>$360</td>
+                <td>
+                  <a href="#"><i class="fas fa-pen"></i></a>
+                  <a href="#"><i class="fas fa-backspace"></i></a>
+                </td>
+              </tr>
+            </tbody>
+            <!-- </ng-container> -->
+          </table>
+          <br>
+
+          <!-- SECCIÓN DE PROMOS-->
+          <button
+          type="button" 
+          class="btn btn-outline-warning btn-rounded btn-title"
+          data-mdb-ripple-color="dark"
+        >
+          Promociones
+        </button>
+        <table class="table">
+          <!-- <ng-container *ngFor="let group of groups"> -->
+          <tbody>
+            <tr >
+              <td><img class="img-table" src="https://thebrandsoup.com/wp-content/uploads/2021/01/Triple-cuarto-de-libra.png"></td>
+              <td><b>Cuarto de libra</b></td>
+              <td class="td-description">Descripcion. Lorem ipsum dolor sit amet consectetur adipisicing amet consectetur adipisicing</td>
+              <td>$360</td>
+              <td>
+                <!-- aca debe dirigirse a realizar reclamo-->
+                <a href="#"><i class="fas fa-pen"></i></a>
+                <a href="#"><i class="fas fa-backspace"></i></a>
+              </td>
+            </tr>
+          </tbody>
+          <!-- </ng-container> -->
+        </table>
+        </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="row">
+            <div class="title_col_4 div-s">
+              <span>Acciones</span>
+            </div>
+            <h6>Potencia tu restaurante agregando nuevos menús y promociones a la lista.</h6>
+            <div class="conteiner-btn">
+              <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" > Crear menú/promoción </button>
+            </div>
+            <h6>También puedes añadir agregados.</h6>
+            <div class="conteiner-btn">
+              <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" > Crear agregado </button>
+            </div>
+          </div>
+          <div class="row div-row-2">
+            <div class="title_col_4">
+              <span>Agregados</span>
+            </div>
+            <div>
+            <table class="table">
+              <!-- <ng-container *ngFor="let group of groups"> -->
+              <tbody>
+                <tr >
+                  <thead></thead>
+                  <td><b>Cheddar</b></td>
+                  <td>$60</td>
+                  <td>
+                    <a href="#"><i class="fas fa-pen"></i></a>
+                    <a href="#"><i class="fas fa-backspace agregados-icon"></i></a>
+                  </td>
+                </tr>
+              </tbody>
+              <!-- </ng-container> -->
+            </table>
+          </div>
+          </div>
+        </div>
+  </div>
+</div>
+
+<app-footer></app-footer>  
+
+
+
+
+
+
+
