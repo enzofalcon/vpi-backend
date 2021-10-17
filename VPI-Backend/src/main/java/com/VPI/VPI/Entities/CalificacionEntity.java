@@ -38,11 +38,11 @@ public class CalificacionEntity {
 
     @Column(name = "cliente_id", nullable = false)
     public String getCliente_id() {return cliente_id;}
-    public void setCliente_id(String cliente_id) {cliente_id = cliente_id;}
+    public void setCliente_id(String cliente_id) {this.cliente_id = cliente_id;}
 
     @Column(name = "restaurante_id", nullable = false)
     public String getRestaurante_id() {return restaurante_id;}
-    public void setRestaurante_id(String restaurante_id) {restaurante_id = restaurante_id;}
+    public void setRestaurante_id(String restaurante_id) {this.restaurante_id = restaurante_id;}
 
 }
 

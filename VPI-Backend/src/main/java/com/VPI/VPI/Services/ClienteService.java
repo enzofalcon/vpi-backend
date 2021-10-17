@@ -34,6 +34,9 @@ public class ClienteService implements IClienteService {
     private IAgregadoRepository agregadoRepository;
 
     @Autowired
+    private  ICalificacionRepository calificacionRepository;
+
+    @Autowired
     private IDireccionRepository direccionRepository;
     @Autowired
     private IReclamoRepository reclamoRepository;
@@ -314,6 +317,17 @@ public class ClienteService implements IClienteService {
         List<PedidoDto> pedidoDtos = mapPedidoDetalleToDtos(pedidoRepository.findByClienteOrderByIdPedidoDesc(cliente));
 
         return pedidoDtos;
+    public void calificarRestaurante(CalificacionDto calificacionDto){
+
+        CalificacionEntity calificacion = new CalificacionEntity();
+
+        calificacion.setCliente(calificacionDto.getCliente());
+        calificacion.setCliente_id(calificacionDto.getIdCliente());
+        calificacion.setRestaurante_id(calificacionDto.getIdRestaurante());
+        calificacion.setPuntuacion(calificacionDto.getPuntuacion());
+
+        calificacionRepository.save(calificacion);
+
     }
 
 

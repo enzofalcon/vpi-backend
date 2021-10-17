@@ -26,6 +26,9 @@ public class AdministradorController {
     IRestauranteService restauranteService;
 
     @Autowired
+    IClienteService clienteService;
+
+    @Autowired
     IUsuarioService usuarioService;
 
     @PostMapping("aprobarRestaurante/{id}")
@@ -87,7 +90,7 @@ public class AdministradorController {
     public List<UsuarioDto> restaurantesBusqueda(@RequestBody BusquedaUsuarioDto busquedaUsuarioDto) {
 
         if(busquedaUsuarioDto.getTipoCliente()) {
-            return null;
+            return this.clienteService.buscarClientes(busquedaUsuarioDto.getBloqueado(),busquedaUsuarioDto.getTextoBusqueda());
         }
         else{
             return this.restauranteService.buscarRestaurantes(busquedaUsuarioDto.getBloqueado(),busquedaUsuarioDto.getTextoBusqueda());

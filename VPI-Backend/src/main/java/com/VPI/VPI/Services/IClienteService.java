@@ -23,6 +23,7 @@ public interface IClienteService {
     List<UsuarioDto> buscarClientes(Boolean bloqueado, String busqueda);
     Double obtenerCalificacionGlobal(String idCliente);
     List<PedidoDto> getPedidos(String email);
+    void calificarRestaurante(CalificacionDto calificacionDto);
 
 
 

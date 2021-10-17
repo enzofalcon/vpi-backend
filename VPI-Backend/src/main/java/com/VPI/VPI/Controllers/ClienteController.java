@@ -91,6 +91,14 @@ public class ClienteController {
     }
 
 
+    @PostMapping("/calificarRestaurante")
+    public ResponseEntity<?> calificarRestaurante (@Valid @RequestBody CalificacionDto calificacionDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        clienteService.calificarRestaurante(calificacionDto);
+        return new ResponseEntity(HttpStatus.OK);
+    }
 
 
 
