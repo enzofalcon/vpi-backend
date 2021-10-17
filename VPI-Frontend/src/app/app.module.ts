@@ -25,8 +25,9 @@ import { AltaMenuComponent } from './Restaurante/Menus/altaMenu/altaMenu.compone
 import { MenusRestauranteComponent } from './Cliente/clienteRestaurantes/MenusRestaurante/MenusRestaurante.component';
 import { FooterComponent } from './footer/footer.component';
 import { ClienteMisPedidosComponent } from './Cliente/clienteMisPedidos/clienteMisPedidos.component';
-import { ClientePedidoResumenComponent } from './Cliente/clientePedidoResumen/clientePedidoResumen.component';
 import { RestauranteMenusYPromocionesComponent } from './Restaurante/restauranteMenusYPromociones/restauranteMenusYPromociones.component';
+import { RestauranteReclamosComponent } from './Restaurante/restauranteReclamos/restauranteReclamos.component';
+import { ClientePedidoResumenComponent } from './Cliente/clientePedidoResumen/clientePedidoResumen.component';
 
 
 
@@ -47,6 +48,7 @@ import { RestauranteMenusYPromocionesComponent } from './Restaurante/restaurante
       AltaMenuComponent,
       ClientePedidoResumenComponent,
       RestauranteMenusYPromocionesComponent,
+      RestauranteReclamosComponent,
       ClienteMisPedidosComponent,
       MenuComponent,
       MenusRestauranteComponent,

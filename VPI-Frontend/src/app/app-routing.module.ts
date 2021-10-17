@@ -11,8 +11,9 @@ import { ClienteRestaurantesComponent } from './Cliente/clienteRestaurantes/clie
 import { AltaMenuComponent } from './Restaurante/Menus/altaMenu/altaMenu.component';
 import { MenusRestauranteComponent } from './Cliente/clienteRestaurantes/MenusRestaurante/MenusRestaurante.component';
 import { ClienteMisPedidosComponent } from './Cliente/clienteMisPedidos/clienteMisPedidos.component';
-import { ClientePedidoResumenComponent } from './Cliente/clientePedidoResumen/clientePedidoResumen.component';
 import { RestauranteMenusYPromocionesComponent } from './Restaurante/restauranteMenusYPromociones/restauranteMenusYPromociones.component';
+import { ClientePedidoResumenComponent } from './Cliente/clientePedidoResumen/clientePedidoResumen.component';
+import { RestauranteReclamosComponent } from './Restaurante/restauranteReclamos/restauranteReclamos.component';
 
 
 
@@ -33,7 +34,8 @@ const routes: Routes = [
   {path: 'clienteRestaurante/:idRestaurante', component: MenusRestauranteComponent, canActivate: [guard], data:{expectedRol: ['Cliente']}},
   {path: 'pedido/:nombreRestaurante', component: ClientePedidoResumenComponent, canActivate: [guard], data:{expectedRol: ['Cliente']}},
   {path: 'misPedidos', component: ClienteMisPedidosComponent, canActivate: [guard], data:{expectedRol: ['Cliente']}},
-  {path: '**', redirectTo: '', pathMatch: 'full'}
+  {path: 'reclamos', component: RestauranteReclamosComponent},
+  {path: '**', redirectTo: '', pathMatch: 'full'},
   
 ];
 
