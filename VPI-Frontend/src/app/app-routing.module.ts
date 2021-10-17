@@ -11,6 +11,7 @@ import { ClienteRestaurantesComponent } from './Cliente/clienteRestaurantes/clie
 import { AltaMenuComponent } from './Restaurante/Menus/altaMenu/altaMenu.component';
 import { MenusRestauranteComponent } from './Cliente/clienteRestaurantes/MenusRestaurante/MenusRestaurante.component';
 import { ClienteMisPedidosComponent } from './Cliente/clienteMisPedidos/clienteMisPedidos.component';
+import { ClientePedidoResumenComponent } from './Cliente/clientePedidoResumen/clientePedidoResumen.component';
 
 
 
@@ -23,6 +24,7 @@ const routes: Routes = [
   {path: 'login', component: LoginComponent},
   {path: 'registro', component: RegistroComponent},
   {path: 'misPedidos', component: ClienteMisPedidosComponent},
+  {path: 'miPedidoActual', component: ClientePedidoResumenComponent},
   {path: 'changePassword/:tokenPassword', component: ChangePasswordComponent},
   {path: 'altaMenu', component: AltaMenuComponent},
   {path: 'clienteRestaurante', component: ClienteRestaurantesComponent, canActivate: [guard], data:{expectedRol: ['Cliente']}},

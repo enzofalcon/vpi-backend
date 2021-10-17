@@ -1,0 +1,95 @@
+<app-menu></app-menu>
+
+<div class="container-fluid">
+  <div class="col-md-12 container_div">
+    <h3 style="font-weight: bold; margin-left: 40px;">Tu pedido</h3>
+    <div class="row">
+      <div class="col-md-7 div-resumen">
+        <h4 style="font-weight: bold;">Resumen</h4>
+        <hr>
+        <div class="card mb-3" style="max-width: 540px; max-height: 90px; ">
+          <div class="row g-0">
+            <div class="col-md-4">
+              <img
+                src="https://d25dk4h1q4vl9b.cloudfront.net/bundles/front/media/images/favicons/favicon-512.png"
+                alt="..."
+                class="img-fluid restaurante-img"
+              />
+            </div>
+            <div class="col-md-8">
+              <div class="card-body">
+                <h5 class="card-title restaurante-title"><b>McDonald's</b></h5>
+                <p class="card-text" style="font-size: 12px;">
+                  <i class="fas fa-tags"></i> 45 - 60 min
+                </p>
+                <p class="card-text">
+                  <small class="text-muted" style="font-size: 12px; line-height: 0;"><i class="fas fa-money-bill-wave"></i>$60</small>
+                </p>
+                </div>
+            </div>
+          </div>
+        </div>
+        <!-- <ng-container *ngFor="let group of groups"> -->
+          <div class="card mb-3" style="max-width: 540px; max-height: 130px; ">
+            <div class="row g-0">
+              <div class="col-md-4">
+                <img
+                  src="https://thebrandsoup.com/wp-content/uploads/2021/01/Triple-cuarto-de-libra.png"
+                  alt="..."
+                  class="img-fluid"
+                />
+              </div>
+              <div class="col-md-8">
+                <div class="card-body card-menu">
+                  <h5 class="card-title" style="font-size: 18px;">Cuarto de libra triple</h5>
+                  <p class="card-text">
+                    <i class="fas fa-tags"></i>2 
+                  </p>
+                  <p class="card-text">
+                    <small class="text-muted"><i class="fas fa-money-bill-wave"></i>$700</small>
+                  </p>
+                  </div>
+              </div>
+            </div>
+          </div>
+         <!-- </ng-container> -->
+         <hr>
+         <h6>Agregados</h6>
+         <table class="table table-hover">
+           <!-- <ng-container *ngFor="let group of groups"> -->
+            <thead>
+              <tr>
+                <th scope="col"><b>Nombre</b></th>
+                <th scope="col"><b>Precio</b></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cheddar</td>
+                <td>$50</td>
+              </tr>
+            </tbody>
+            <!-- </ng-container> -->
+        </table>
+        
+          <hr>
+          <h6 style="font-size: 11px;">Subtotal: $700</h6>
+          <h6 style="display: inline-block;">Total</h6> <button type="button" class="btn btn-danger btn-rounded">$810</button>
+        </div>
+        <div class="col-md-4 div-detalles">
+          <h4 style="font-weight: bold;">Detalles de entrega</h4>
+          <hr>
+          <h6>Dirección</h6>
+          <i class="fas fa-map-marker-alt"></i><b>Av Italia</b>
+          <br> <br>
+          <h6>Forma de pago</h6>
+          <i class="fas fa-map-marker-alt"></i><b>Crédito Visa</b>
+          <br> <br>
+          <div class="container-btn">
+            <button type="button" class="btn btn-warning btn-rounded"> Hacer pedido</button>
+          </div>
+        </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

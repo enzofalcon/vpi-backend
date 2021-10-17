@@ -25,6 +25,7 @@ import { AltaMenuComponent } from './Restaurante/Menus/altaMenu/altaMenu.compone
 import { MenusRestauranteComponent } from './Cliente/clienteRestaurantes/MenusRestaurante/MenusRestaurante.component';
 import { FooterComponent } from './footer/footer.component';
 import { ClienteMisPedidosComponent } from './Cliente/clienteMisPedidos/clienteMisPedidos.component';
+import { ClientePedidoResumenComponent } from './Cliente/clientePedidoResumen/clientePedidoResumen.component';
 
 
 
@@ -43,6 +44,7 @@ import { ClienteMisPedidosComponent } from './Cliente/clienteMisPedidos/clienteM
       SendEmailComponent,
       ClienteRestaurantesComponent,
       AltaMenuComponent,
+      ClientePedidoResumenComponent,
       ClienteMisPedidosComponent,
       MenuComponent,
       MenusRestauranteComponent,
