@@ -317,6 +317,7 @@ public class ClienteService implements IClienteService {
         List<PedidoDto> pedidoDtos = mapPedidoDetalleToDtos(pedidoRepository.findByClienteOrderByIdPedidoDesc(cliente));
 
         return pedidoDtos;
+    }
     public void calificarRestaurante(CalificacionDto calificacionDto){
 
         CalificacionEntity calificacion = new CalificacionEntity();
