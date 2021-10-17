@@ -23,8 +23,5 @@ public interface IRestauranteService {
     Boolean abrirCerrar (String idRestaurante, Boolean abierto);
     void pagoEnEfectivo(Integer idPedido);
     void confirmarPedido(Integer idPedido, Integer tiempoE);
-
-
-
-
+    void aceptarReclamo(Integer idReclamo, String estado);
     }

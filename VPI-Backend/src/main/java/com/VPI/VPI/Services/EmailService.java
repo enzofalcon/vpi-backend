@@ -145,6 +145,32 @@ public class EmailService {
             e.printStackTrace();
         }
     }
+    public void sendEmailAceptaReclamo(String email , String estado){
+        MimeMessage message =  javaMailSender.createMimeMessage();
+        try{
+            MimeMessageHelper helper = new MimeMessageHelper( message,true);
+            Context context = new Context();
+
+            Map<String, Object> model = new HashMap<>();
+            //model.put("userName", emailDto.getUserName());
+            model.put("text",estado);
+            context.setVariables(model);
+
+
+            String htmlText= templateEngine.process("email-template-AceptaReclamo",context);
+            helper.setFrom("notificacionesVPI@gmail.com");
+            helper.setTo(email);
+            helper.setSubject("Hemos procesado tu reclamo");
+            helper.setText(htmlText,true);
+            javaMailSender.send(message);
+        }catch (MessagingException e){
+            e.printStackTrace();
+        }
+    }
+
+
+
+
 
 
     public void sendEmailConfirmarPedido(String emailCliente, Integer tiempoE){

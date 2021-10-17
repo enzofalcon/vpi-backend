@@ -1,0 +1,21 @@
+.navbar{
+    height: 60px;
+    box-shadow: none;
+}
+.navbar-brand{
+    color: rgb(221, 49, 58);
+    font-weight: bold;
+}
+.navbar-brand:hover{
+    color: rgb(207, 41, 50);
+}
+.fa-bars{
+    color: #1d1d1d70;
+    margin-left: 20px;
+}
+.dropdown-menu{
+    color: black;
+}
+.navbar-dark .navbar-nav .nav-link{
+    color: #1d1d1d70;
+}

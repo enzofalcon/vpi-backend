@@ -52,6 +52,9 @@ public class RestauranteController{
         restauranteService.confirmarPedido(confirmarPedidoDto.getIdPedido(),confirmarPedidoDto.getTiempoE());
         return new ResponseEntity(HttpStatus.OK);
     }
-
-
+    @PostMapping("/aceptarReclamo")
+    public ResponseEntity<?> aceptarReclamo(Integer idReclamo, String estado) {
+        restauranteService.aceptarReclamo(idReclamo, estado);
+        return new ResponseEntity(HttpStatus.OK);
+    }
 }
