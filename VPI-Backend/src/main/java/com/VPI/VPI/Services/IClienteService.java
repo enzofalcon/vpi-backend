@@ -19,6 +19,7 @@ public interface IClienteService {
     void agregarDireccion(DireccionDto direccion);
     ReclamoEntity altaReclamo(ReclamoDto reclamoDto);
     RestauranteDto getDatosRestaurante(String nomRestaurante);
+    List<DireccionDto> getDirecciones(String email);
 
 
 

@@ -89,6 +89,11 @@ public class ClienteService implements IClienteService {
         return restauranteDto;
     }
 
+    private List<DireccionDto> mapDireccionToDtos(List<DireccionEntity> direccionEntities)  {
+        List<DireccionDto> direccionDtos = Arrays.asList(modelMapper.map(direccionEntities, DireccionDto[].class));
+        return direccionDtos;
+    }
+
 
 
 
@@ -232,6 +237,14 @@ public class ClienteService implements IClienteService {
         RestauranteEntity restaurante = restauranteOPt.get();
         RestauranteDto restauranteDto = mapToDto(restaurante);
         return restauranteDto;
+    }
+
+    @Override
+    public List<DireccionDto> getDirecciones(String email) {
+        Optional<ClienteEntity> clienteOpt = clienteRepository.findByEmail(email);
+        ClienteEntity clienteEntity = clienteOpt.get();
+        List<DireccionDto> direccioDtos = mapDireccionToDtos(direccionRepository.findByCliente(clienteEntity));
+        return direccioDtos;
     }
 
 

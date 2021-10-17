@@ -91,6 +91,18 @@ public class DireccionEntity {
         this.cliente = cliente;
     }
 
+    public DireccionEntity(Integer id, String nombre, Boolean principal, String calle, String esquina, String numero, String apto, String barrio, ClienteEntity cliente) {
+        this.id = id;
+        this.nombre = nombre;
+        this.principal = principal;
+        this.calle = calle;
+        this.esquina = esquina;
+        this.numero = numero;
+        this.apto = apto;
+        Barrio = barrio;
+        this.cliente = cliente;
+    }
+
     /*Relaciones*/
     @ManyToOne
     @JoinColumn(name = "idCliente",referencedColumnName = "email")

@@ -79,6 +79,12 @@ public class ClienteController {
         return clienteService.getDatosRestaurante(nombreRestaurante);
     }
 
+    @GetMapping("/getDirecciones")
+    public List<DireccionDto> getDirecciones(String email) {
+
+        return clienteService.getDirecciones(email);
+    }
+
 
 
 }
