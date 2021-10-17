@@ -58,8 +58,8 @@ public class RestauranteService implements IRestauranteService {
     }
 
     private List<AltaPedidoDto> mapPedidoToDtos(List<PedidoEntity> pedidoEntities)  {
-        List<AltaPedidoDto> pedidoDtos = Arrays.asList(modelMapper.map(pedidoEntities, AltaPedidoDto[].class));
-        return pedidoDtos;
+        List<AltaPedidoDto> altaPedidoDtos = Arrays.asList(modelMapper.map(pedidoEntities, AltaPedidoDto[].class));
+        return altaPedidoDtos;
     }
     private List<AltaPedidoDto> mapPedidoToDtosManual(List<PedidoEntity> pedidoEntities)  {
         List<AltaPedidoDto> altaPedidoDtos = new ArrayList<>();

@@ -78,8 +78,8 @@ public class ClienteService implements IClienteService {
     }
 
     private List<AltaPedidoDto> mapPedidoToDtos(List<PedidoEntity> pedidoEntities)  {
-        List<AltaPedidoDto> pedidoDtos = Arrays.asList(modelMapper.map(pedidoEntities, AltaPedidoDto[].class));
-        return pedidoDtos;
+        List<AltaPedidoDto> altaPedidoDtos = Arrays.asList(modelMapper.map(pedidoEntities, AltaPedidoDto[].class));
+        return altaPedidoDtos;
     }
 
     private RestauranteDto mapToDto(RestauranteEntity restauranteEntity)  {
@@ -90,6 +90,11 @@ public class ClienteService implements IClienteService {
     private List<DireccionDto> mapDireccionToDtos(List<DireccionEntity> direccionEntities)  {
         List<DireccionDto> direccionDtos = Arrays.asList(modelMapper.map(direccionEntities, DireccionDto[].class));
         return direccionDtos;
+    }
+
+    private List<PedidoDto> mapPedidoDetalleToDtos(List<PedidoEntity> pedidoEntities)  {
+        List<PedidoDto> pedidoDtos = Arrays.asList(modelMapper.map(pedidoEntities, PedidoDto[].class));
+        return pedidoDtos;
     }
 
 
@@ -124,7 +129,7 @@ public class ClienteService implements IClienteService {
         return cliente.getBloqueado();
     }
 
-    public PedidoEntity altaPedido(AltaPedidoDto altaPedidoDto,String idRest, String idCliente ) {
+    public PedidoEntity altaPedido(AltaPedidoDto altaPedidoDto, String idRest, String idCliente ) {
         Optional<ClienteEntity> clienteOpt = clienteRepository.findByEmail(idCliente);
         ClienteEntity clienteEntity = clienteOpt.get();
         Optional<RestauranteEntity> restOpt = restauranteRepository.findByEmail(idRest);
@@ -154,6 +159,7 @@ public class ClienteService implements IClienteService {
         pedidoEntity.setFecha(currentSqlDate);
         pedidoEntity.setRestaurante(restauranteEntity);
         pedidoEntity.setCliente(clienteEntity);
+        pedidoEntity.setDireccion(pedido.getDireccion());
 
 
         return pedidoRepository.save(pedidoEntity);
@@ -299,6 +305,15 @@ public class ClienteService implements IClienteService {
 
         }
         return  calificacionGlobal;
+    }
+
+    @Override
+    public List<PedidoDto> getPedidos(String email) {
+        Optional<ClienteEntity> clienteOpt = clienteRepository.findByEmail(email);
+        ClienteEntity cliente = clienteOpt.get();
+        List<PedidoDto> pedidoDtos = mapPedidoDetalleToDtos(pedidoRepository.findByClienteOrderByIdPedidoDesc(cliente));
+
+        return pedidoDtos;
     }
 
 

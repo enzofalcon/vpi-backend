@@ -1,5 +1,6 @@
 package com.VPI.VPI.Repositories;
 
+import com.VPI.VPI.Entities.ClienteEntity;
 import com.VPI.VPI.Entities.PedidoEntity;
 import com.VPI.VPI.Entities.RestauranteEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -13,6 +14,7 @@ public interface IPedidoRepository extends JpaRepository<PedidoEntity, Integer> 
 
    Optional<PedidoEntity> findByIdPedido(Integer id);
    List<PedidoEntity> findByRestaurante(RestauranteEntity restaurante);
+   List<PedidoEntity> findByClienteOrderByIdPedidoDesc(ClienteEntity cliente);
 
 
 

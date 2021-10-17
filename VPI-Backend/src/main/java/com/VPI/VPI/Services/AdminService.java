@@ -1,9 +1,7 @@
 package com.VPI.VPI.Services;
 
 
-import com.VPI.VPI.Dtos.AltaAgregadoDto;
 import com.VPI.VPI.Dtos.NuevoAdminDto;
-import com.VPI.VPI.Dtos.RestauranteDto;
 import com.VPI.VPI.Entities.*;
 import com.VPI.VPI.Repositories.IAdminRepository;
 import com.VPI.VPI.Repositories.IClienteRepository;

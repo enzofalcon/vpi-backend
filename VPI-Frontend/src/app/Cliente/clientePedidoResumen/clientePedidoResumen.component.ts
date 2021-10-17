@@ -63,7 +63,6 @@ export class ClientePedidoResumenComponent implements OnInit {
       cm = this.itemArray[i].precio;
       this.costoMenus += cm;
     }
-   // var pe = this.restaurante.precioEnvio;
     this.costoTotal = this.costoMenus+this.precioEnvio;
        console.log(data)
       },
@@ -71,8 +70,6 @@ export class ClientePedidoResumenComponent implements OnInit {
         console.log(err);
       }
     );
-   
-  //  this.calcularCosto();
   }
 
   cargarItem(){
@@ -133,10 +130,8 @@ export class ClientePedidoResumenComponent implements OnInit {
   confirmarPedido(){
     //comentario
     this.pedido = new Pedido(this.idPedido, this.email, this.restaurante.email, this.pagoOnline, this.pagoAcreditado,
-      this.comentario, this.costoTotal, this.itemArray);
-      const formData = new FormData();
-      formData.append('altaPedidoDto', JSON.stringify(this.pedido));
-      
+      this.comentario, this.costoTotal, this.itemArray, this.direccion);
+          
       this.clienteService.altaPedido(this.pedido).subscribe(
       data=> {
         this.toastr.success('Pedido creado con exito', '',{

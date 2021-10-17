@@ -22,6 +22,7 @@ public interface IClienteService {
     List<DireccionDto> getDirecciones(String email);
     List<UsuarioDto> buscarClientes(Boolean bloqueado, String busqueda);
     Double obtenerCalificacionGlobal(String idCliente);
+    List<PedidoDto> getPedidos(String email);
 
 
 

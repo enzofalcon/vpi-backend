@@ -7,6 +7,7 @@ import { Agregado } from '../../models/Restaurante/Agregado';
 import { environment } from 'src/environments/environment';
 import { Direccion } from '../../models/Cliente/Direccion';
 import { Pedido } from 'src/app/models/Pedido/Pedido';
+import { PedidoDetalle } from 'src/app/models/Pedido/PedidoDetalle';
 
 
 @Injectable({
@@ -45,11 +46,10 @@ public getDirecciones(email: string): Observable<Direccion[]> {
 
 public altaPedido(pedido: Pedido): Observable<Pedido>{
   return this.httpClient.post<Pedido>(this.Base + 'cliente/altaPedido', pedido);
+}
 
-  /*
-public registroCliente(formData: FormData): Observable<any>{
-  return this.httpClient.post<any>(this.authURL + 'RegistroCliente', formData);
-} */
+public getPedidos(email: string): Observable<PedidoDetalle[]> {
+  return this.httpClient.get<PedidoDetalle[]>( `${this.Base+'cliente/getPedidos?email='}${email}`);
 }
 
 

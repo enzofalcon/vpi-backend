@@ -23,6 +23,9 @@ public class AltaPedidoDto {
     private String comentario;
     private Double precioTotal;
     private List<AltaItemDto> items;
+    private String direccion;
+
+
 
     public String getCliente() {
         return cliente;
@@ -78,5 +81,13 @@ public class AltaPedidoDto {
 
     public void setItems(List<AltaItemDto> items) {
         this.items = items;
+    }
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(String direccion) {
+        this.direccion = direccion;
     }
 }

@@ -1,6 +1,8 @@
 package com.VPI.VPI.Dtos;
 
-import javax.validation.constraints.NotBlank;
+import com.VPI.VPI.Entities.PedidoEntity;
+
+import java.util.Date;
 import java.util.List;
 
 public class PedidoDto {
@@ -18,13 +20,15 @@ public class PedidoDto {
     private String cliente;
     private String restaurante;
     private Boolean pagoOnline;
-    @NotBlank
     private Boolean pagoAcreditado;
     private String comentario;
     private Double precioTotal;
     private List<AltaItemDto> items;
-
-
+    private PedidoEntity.EstadoPedido estado;
+    private String comentarioEstado;
+    private Date fecha;
+    private Integer tiempoE;
+    private String direccion;
 
     public String getCliente() {
         return cliente;
@@ -80,5 +84,45 @@ public class PedidoDto {
 
     public void setItems(List<AltaItemDto> items) {
         this.items = items;
+    }
+
+    public PedidoEntity.EstadoPedido getEstado() {
+        return estado;
+    }
+
+    public void setEstado(PedidoEntity.EstadoPedido estado) {
+        this.estado = estado;
+    }
+
+    public String getComentarioEstado() {
+        return comentarioEstado;
+    }
+
+    public void setComentarioEstado(String comentarioEstado) {
+        this.comentarioEstado = comentarioEstado;
+    }
+
+    public Date getFecha() {
+        return fecha;
+    }
+
+    public void setFecha(Date fecha) {
+        this.fecha = fecha;
+    }
+
+    public Integer getTiempoE() {
+        return tiempoE;
+    }
+
+    public void setTiempoE(Integer tiempoE) {
+        this.tiempoE = tiempoE;
+    }
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(String direccion) {
+        this.direccion = direccion;
     }
 }

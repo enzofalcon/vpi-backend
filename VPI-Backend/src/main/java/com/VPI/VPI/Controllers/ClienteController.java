@@ -85,6 +85,13 @@ public class ClienteController {
         return clienteService.getDirecciones(email);
     }
 
+    @GetMapping("/getPedidos")
+    public List<PedidoDto> getPedidos(String email) {
+        return clienteService.getPedidos(email);
+    }
+
+
+
 
 
 }
