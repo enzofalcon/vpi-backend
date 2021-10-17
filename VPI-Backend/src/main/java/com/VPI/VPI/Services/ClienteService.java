@@ -10,10 +10,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.sql.Date;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.text.DecimalFormat;
+import java.util.*;
 
 @Service
 
@@ -245,6 +243,61 @@ public class ClienteService implements IClienteService {
         ClienteEntity clienteEntity = clienteOpt.get();
         List<DireccionDto> direccioDtos = mapDireccionToDtos(direccionRepository.findByCliente(clienteEntity));
         return direccioDtos;
+    public List<UsuarioDto> buscarClientes(Boolean bloqueado, String busqueda){
+
+        List<UsuarioDto> clienteBusquedaDtoList = new ArrayList<>();
+
+        List<ClienteEntity> clientes = new ArrayList<>();
+        if(bloqueado){
+
+            clientes = clienteRepository.findByBloqueadoTrueAndEmailIgnoreCaseContainingOrNombreIgnoreCaseContainingOrCelularIgnoreCaseContaining(busqueda,busqueda,busqueda);
+
+        }else{
+            clientes = clienteRepository.findByBloqueadoFalseAndEmailIgnoreCaseContainingOrNombreIgnoreCaseContainingOrCelularIgnoreCaseContaining(busqueda,busqueda,busqueda);
+        }
+
+        for(ClienteEntity c: clientes){
+
+            UsuarioDto cli = new UsuarioDto();
+
+            cli.setEmail(c.getEmail());
+            cli.setBloqueado(c.getBloqueado());
+            cli.setCelular(c.getCelular());
+            cli.setNombre( c.getNombre());
+
+            cli.setFechaCreacion(c.getFecha());
+            cli.setCalificacionGlobal(obtenerCalificacionGlobal(c.getEmail()));
+
+            clienteBusquedaDtoList.add(cli);
+        }
+
+        return clienteBusquedaDtoList;
+    }
+
+    public Double obtenerCalificacionGlobal(String idCliente){
+
+        Double calificacionGlobal = 0.0;
+        try {
+            List<CalificacionEntity> calificaciones = clienteRepository.obtenerMisCalificaciones(idCliente);
+
+            Double calificacionSuma = 0.0;
+
+            if (calificaciones.stream().count() > 0) {
+                for (CalificacionEntity c : calificaciones) {
+                    calificacionSuma += c.getPuntuacion();
+                }
+
+                DecimalFormat df = new DecimalFormat("#.#");
+                calificacionGlobal = Double.valueOf(calificacionSuma / calificaciones.stream().count());
+
+                String cali = df.format(calificacionGlobal);
+                calificacionGlobal = Double.parseDouble(cali);
+            }
+        }
+        catch (Exception exception){
+
+        }
+        return  calificacionGlobal;
     }
 
 

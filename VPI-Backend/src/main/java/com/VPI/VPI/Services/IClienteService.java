@@ -20,6 +20,8 @@ public interface IClienteService {
     ReclamoEntity altaReclamo(ReclamoDto reclamoDto);
     RestauranteDto getDatosRestaurante(String nomRestaurante);
     List<DireccionDto> getDirecciones(String email);
+    List<UsuarioDto> buscarClientes(Boolean bloqueado, String busqueda);
+    Double obtenerCalificacionGlobal(String idCliente);
 
 
 

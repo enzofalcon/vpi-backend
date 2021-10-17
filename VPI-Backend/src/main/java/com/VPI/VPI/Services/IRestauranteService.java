@@ -24,4 +24,7 @@ public interface IRestauranteService {
     void pagoEnEfectivo(Integer idPedido);
     void confirmarPedido(Integer idPedido, Integer tiempoE);
     void aceptarReclamo(Integer idReclamo, String estado);
-    }
+    List<UsuarioDto> buscarRestaurantes(Boolean bloqueado, String busqueda);
+    Double obtenerCalificacionGlobal(String idRestaurante);
+
+}

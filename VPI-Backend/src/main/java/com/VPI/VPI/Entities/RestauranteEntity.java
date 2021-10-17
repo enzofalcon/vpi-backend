@@ -25,7 +25,7 @@ public class RestauranteEntity extends UsuarioEntity{
     public RestauranteEntity() {
     }
 
-    public RestauranteEntity(String nombreRestaurante, String nroHabilitacion, String razonSocial, String rut, Boolean abierto, String direccion, String descripcionMenues, Boolean confirmado, Boolean bloqueado, String celular, String foto, Integer precioEnvio, String horario, Set<ClienteEntity> clientes, CalificacionEntity calificacion, Set<MenuEntity> menus, Set<AgregadoEntity> agregado, Set<PedidoEntity> pedido) {
+    public RestauranteEntity(String nombreRestaurante, String nroHabilitacion, String razonSocial, String rut, Boolean abierto, String direccion, String descripcionMenues, Boolean confirmado, Boolean bloqueado, String celular, String foto, Integer precioEnvio, String horario, Set<ClienteEntity> clientes, Set<MenuEntity> menus, Set<AgregadoEntity> agregado, Set<PedidoEntity> pedido) {
         this.nombreRestaurante = nombreRestaurante;
         this.nroHabilitacion = nroHabilitacion;
         this.razonSocial = razonSocial;
@@ -40,7 +40,6 @@ public class RestauranteEntity extends UsuarioEntity{
         this.precioEnvio = precioEnvio;
         this.horario = horario;
         this.clientes = clientes;
-        this.calificacion = calificacion;
         this.menus = menus;
         this.agregado = agregado;
         this.pedido = pedido;
@@ -108,14 +107,6 @@ public class RestauranteEntity extends UsuarioEntity{
         this.clientes = clientes;
     }
 
-    public CalificacionEntity getCalificacion() {
-        return calificacion;
-    }
-
-    public void setCalificacion(CalificacionEntity calificacion) {
-        this.calificacion = calificacion;
-    }
-
     public Set<MenuEntity> getMenus() {
         return menus;
     }
@@ -143,9 +134,6 @@ public class RestauranteEntity extends UsuarioEntity{
     /*Relaciones*/
     @ManyToMany(mappedBy = "restaurantes")
     private Set<ClienteEntity> clientes = new HashSet<>();
-
-    @OneToOne(mappedBy = "restaurante")
-    private CalificacionEntity calificacion;
 
     @OneToMany(mappedBy = "restaurante",cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<MenuEntity> menus = new HashSet<>();

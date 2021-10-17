@@ -18,14 +18,13 @@ public class ClienteEntity extends UsuarioEntity{
     public ClienteEntity() {
     }
 
-    public ClienteEntity(String nombre, String apellido, Boolean bloqueado, String celular, String foto, Set<RestauranteEntity> restaurantes, CalificacionEntity calificacion, Set<PedidoEntity> pedido, Set<DireccionEntity> direccion) {
+    public ClienteEntity(String nombre, String apellido, Boolean bloqueado, String celular, String foto, Set<RestauranteEntity> restaurantes, Set<PedidoEntity> pedido, Set<DireccionEntity> direccion) {
         this.nombre = nombre;
         this.apellido = apellido;
         this.bloqueado = bloqueado;
         this.celular = celular;
         this.foto = foto;
         this.restaurantes = restaurantes;
-        this.calificacion = calificacion;
         this.pedido = pedido;
         this.direccion = direccion;
     }
@@ -62,14 +61,6 @@ public class ClienteEntity extends UsuarioEntity{
         this.restaurantes = restaurantes;
     }
 
-    public CalificacionEntity getCalificacion() {
-        return calificacion;
-    }
-
-    public void setCalificacion(CalificacionEntity calificacion) {
-        this.calificacion = calificacion;
-    }
-
     public Set<PedidoEntity> getPedido() {
         return pedido;
     }
@@ -96,9 +87,6 @@ public class ClienteEntity extends UsuarioEntity{
             joinColumns = { @JoinColumn(name = "cliente_id") },
             inverseJoinColumns = { @JoinColumn(name = "Restaurante_id") })
     private Set<RestauranteEntity> restaurantes = new HashSet<>();
-
-    @OneToOne(mappedBy = "cliente")
-    private CalificacionEntity calificacion;
 
     @OneToMany(mappedBy = "cliente")
     private Set<PedidoEntity> pedido;
