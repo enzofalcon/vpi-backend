@@ -12,6 +12,7 @@ import { AltaMenuComponent } from './Restaurante/Menus/altaMenu/altaMenu.compone
 import { MenusRestauranteComponent } from './Cliente/clienteRestaurantes/MenusRestaurante/MenusRestaurante.component';
 import { ClienteMisPedidosComponent } from './Cliente/clienteMisPedidos/clienteMisPedidos.component';
 import { ClientePedidoResumenComponent } from './Cliente/clientePedidoResumen/clientePedidoResumen.component';
+import { RestauranteMenusYPromocionesComponent } from './Restaurante/restauranteMenusYPromociones/restauranteMenusYPromociones.component';
 
 
 
@@ -25,11 +26,13 @@ const routes: Routes = [
   {path: 'registro', component: RegistroComponent},
   {path: 'misPedidos', component: ClienteMisPedidosComponent},
   {path: 'miPedidoActual', component: ClientePedidoResumenComponent},
+  {path: 'menusYPromociones', component: RestauranteMenusYPromocionesComponent},
   {path: 'changePassword/:tokenPassword', component: ChangePasswordComponent},
   {path: 'altaMenu', component: AltaMenuComponent},
   {path: 'clienteRestaurante', component: ClienteRestaurantesComponent, canActivate: [guard], data:{expectedRol: ['Cliente']}},
   {path: 'clienteRestaurante/:idRestaurante', component: MenusRestauranteComponent, canActivate: [guard], data:{expectedRol: ['Cliente']}},
   {path: '**', redirectTo: '', pathMatch: 'full'}
+  
 ];
 
 @NgModule({
