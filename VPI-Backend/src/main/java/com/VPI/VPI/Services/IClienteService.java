@@ -18,6 +18,7 @@ public interface IClienteService {
     void agregarFavorito(String idCliente, String idRestaurante);
     void agregarDireccion(DireccionDto direccion);
     ReclamoEntity altaReclamo(ReclamoDto reclamoDto);
+    RestauranteDto getDatosRestaurante(String nomRestaurante);
 
 
 

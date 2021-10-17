@@ -74,6 +74,10 @@ public class ClienteController {
         return new ResponseEntity(HttpStatus.OK);
     }
 
+    @GetMapping("/getDatosRestaurante")
+    public RestauranteDto getDatosRestaurante(String nombreRestaurante) {
+        return clienteService.getDatosRestaurante(nombreRestaurante);
+    }
 
 
 

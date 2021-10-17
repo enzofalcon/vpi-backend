@@ -9,7 +9,7 @@ export class Restaurante {
     descripcionMenues: string;
     celular: string;
     foto: string;
-    precioEnvio: Number;
+    precioEnvio: number;
     horario: string;
 
     /**/
@@ -19,7 +19,7 @@ export class Restaurante {
 
     constructor(email: string, nombreRestaurante: string, nroHabilitacion: string,
         razonSocial: string, rut: string, direccion: string, descripcionMenues: string, celular: string,
-        foto: string, precioEnvio: Number, horario: string)
+        foto: string, precioEnvio: number, horario: string)
         {
         this.email = email;
         this.nombreRestaurante = nombreRestaurante;

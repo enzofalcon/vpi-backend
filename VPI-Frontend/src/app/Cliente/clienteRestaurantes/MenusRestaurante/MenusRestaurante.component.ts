@@ -212,11 +212,15 @@ limpiarForm(){
 finalizarPedido(){
   localStorage.setItem('Items', JSON.stringify(this.itemArray)) 
   
+  this.router.navigate(['pedido/',this.nombreRestaurante]);
+  console.log(this.nombreRestaurante);
+  //this.router.navigate(['/clienteRestaurante/',nombreRest]);
   /* para obtener los datos
   var array = localStorage.getItem('myArray');
 // Se parsea para poder ser usado en js con JSON.parse :)
 array = JSON.parse(array);*/
-
+//  {path: 'clienteRestaurante/:idRestaurante', component: MenusRestauranteComponent, canActivate: [guard], data:{expectedRol: ['Cliente']}},
+//{path: 'clienteRestaurante/:idRestaurante/pedid
 }
   
   

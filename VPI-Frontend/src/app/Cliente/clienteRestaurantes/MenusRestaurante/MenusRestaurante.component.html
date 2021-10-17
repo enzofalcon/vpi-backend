@@ -228,8 +228,8 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-danger btn-rounded btn-lg" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Cerrar</button>
                     <button *ngIf="sinItems" type="button" class="btn btn-warning btn-rounded btn-lg" (click)="agregarItemAPedido()">Agregar al pedido</button>
-                    <button *ngIf="!sinItems" type="button" class="btn btn-warning btn-rounded btn-lg" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Seguier comprando</button>
-                    <button *ngIf="!sinItems" type="button" class="btn btn-dark btn-rounded btn-lg" (click)="finalizarPedido()">Finalizar pedido</button>
+                    <button *ngIf="!sinItems" type="button" class="btn btn-warning btn-rounded btn-lg" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Seguir comprando</button>
+                    <button *ngIf="!sinItems" type="button" class="btn btn-dark btn-rounded btn-lg" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()" (click)="finalizarPedido()">Finalizar pedido</button>
 
                 </div>
             </div>

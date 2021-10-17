@@ -33,6 +33,10 @@ public getAgrados(idMenu: number): Observable<Agregado[]> {
   return this.httpClient.get<Agregado[]>( `${this.Base+'cliente/getAgregados?idMenu='}${idMenu}`);
 }
 
+public getDatosRestaurante(nombreRestaurante: string): Observable<Restaurante> {
+  return this.httpClient.get<Restaurante>( `${this.Base+'cliente/getDatosRestaurante?nombreRestaurante='}${nombreRestaurante}`);
+}
+
 
 
 

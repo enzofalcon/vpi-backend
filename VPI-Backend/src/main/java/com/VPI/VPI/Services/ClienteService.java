@@ -84,6 +84,11 @@ public class ClienteService implements IClienteService {
         return pedidoDtos;
     }
 
+    private RestauranteDto mapToDto(RestauranteEntity restauranteEntity)  {
+        RestauranteDto restauranteDto = modelMapper.map(restauranteEntity, RestauranteDto.class);
+        return restauranteDto;
+    }
+
 
 
 
@@ -219,6 +224,14 @@ public class ClienteService implements IClienteService {
 
 
         return reclamoRepository.save(reclamoEntity);
+    }
+
+    @Override
+    public RestauranteDto getDatosRestaurante(String nomRestaurante) {
+        Optional<RestauranteEntity> restauranteOPt = restauranteRepository.findByNombreRestaurante(nomRestaurante);
+        RestauranteEntity restaurante = restauranteOPt.get();
+        RestauranteDto restauranteDto = mapToDto(restaurante);
+        return restauranteDto;
     }
 
 
