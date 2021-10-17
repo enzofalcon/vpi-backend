@@ -3,6 +3,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ClienteService } from 'src/app/service/Cliente/cliente.service';
 import { Restaurante } from '../../models/Restaurante/Restaurante';
 import { Item } from '../../models/Cliente/Item';
+import { TokenService } from '../../service/token.service';
+import { Direccion } from '../../models/Cliente/Direccion';
 
 @Component({
   selector: 'app-clientePedidoResumen',
@@ -15,6 +17,7 @@ export class ClientePedidoResumenComponent implements OnInit {
     private router: Router,
     private activatedRoute : ActivatedRoute,
     private clienteService: ClienteService,
+    private tokenService: TokenService,
   ) { }
   nombreRestaurante: string;
   restaurante : Restaurante;
@@ -22,10 +25,15 @@ export class ClientePedidoResumenComponent implements OnInit {
   itemArray : Item[]= [];
   costoMenus : number = 0;
   costoTotal : number = 0;
+  direcciones : Direccion[] = [];
+  direccionPrincipal: Direccion;
+  direccion: string;
+
 
   ngOnInit() {
 
     this.cargarDatosRest();
+    this.getDirecciones();
     
   }
   
@@ -70,5 +78,33 @@ export class ClientePedidoResumenComponent implements OnInit {
     console.log("costoTotal" + this.costoTotal);
 
   }
+  getDirecciones(){
+
+    let email = this.tokenService.getUsername();
+
+    this.clienteService.getDirecciones(email).subscribe(
+      data => {
+        this.direcciones = data;
+
+        for(let i in this.direcciones){
+          if(this.direcciones[i].principal)
+          this.direccionPrincipal = this.direcciones[i];
+        }
+        this.concatDireccion();
+      console.log("Direcciones: "+data);
+      },
+      err => {
+        console.log(err);
+      }
+    );
+  }
+
+  concatDireccion(){
+    this.direccion = this.direccionPrincipal.calle.concat(' ', this.direccionPrincipal.numero).
+        concat(' , Apto :',this.direccionPrincipal.apto).concat('(',this.direccionPrincipal.barrio,')' )
+
+  }
+
+ 
 
 }

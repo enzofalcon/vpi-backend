@@ -93,11 +93,7 @@ seleccionado(idMenu: number,nombre: string, costo:number, descuento:number):void
   this.costoTotal = this.costoMenu;
   this.cargarAgregados();
   this.sinItems = true;
- /* if(this.itemArray.length==0){
-    this.sinItems = true;
-  }else{
-    this.sinItems = false;
-  }*/
+
 }
 
 Oncantidad(){
@@ -164,7 +160,7 @@ submitForm() {
     for(let i in this.agregados){
       if(this.nombreAgregado==this.agregados[i].nombre)
       ca = this.agregados[i].costo;
-     // console.log(this.agregados[i].costo);
+     
       
   }
     this.costoAgregados += ca;
@@ -172,10 +168,6 @@ submitForm() {
     
   
     });
-   // console.log("Costo total agregados: "+this.costoAgregados)
-    //console.log("nombreItem: "+this.nombreItem);
-    //console.log("form: " + this.form.value);
-  //  console.log("formArray: " + this.checkArray.value);
     this.costoTotal += this.CostoAgregadosCantidad;
   
 }
@@ -207,20 +199,14 @@ limpiarForm(){
     this.sinItems = false;
     console.log(this.item);
     console.log(this.itemArray);
-    //this.limpiarForm();
+
   }
 finalizarPedido(){
   localStorage.setItem('Items', JSON.stringify(this.itemArray)) 
   
   this.router.navigate(['pedido/',this.nombreRestaurante]);
   console.log(this.nombreRestaurante);
-  //this.router.navigate(['/clienteRestaurante/',nombreRest]);
-  /* para obtener los datos
-  var array = localStorage.getItem('myArray');
-// Se parsea para poder ser usado en js con JSON.parse :)
-array = JSON.parse(array);*/
-//  {path: 'clienteRestaurante/:idRestaurante', component: MenusRestauranteComponent, canActivate: [guard], data:{expectedRol: ['Cliente']}},
-//{path: 'clienteRestaurante/:idRestaurante/pedid
+
 }
   
   

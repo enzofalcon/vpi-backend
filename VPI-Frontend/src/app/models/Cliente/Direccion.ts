@@ -6,11 +6,11 @@ export class Direccion {
     esquina: string;
     numero: string;
     apto: string;
-    Barrio: string;
+    barrio: string;
        
 
     constructor( nombre: string, principal: boolean, calle: string, esquina: string, numero: string,
-        apto: string, Barrio: string)
+        apto: string, barrio: string)
         {
       
           this.nombre = nombre;
@@ -20,7 +20,7 @@ export class Direccion {
           this.esquina = esquina;
           this.numero = numero;
           this.apto = apto;
-          this.Barrio = Barrio;
+          this.barrio = barrio;
            
     }
 

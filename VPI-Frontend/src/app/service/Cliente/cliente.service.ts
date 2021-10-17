@@ -5,6 +5,7 @@ import { Restaurante } from 'src/app/models/Restaurante/Restaurante';
 import { Menu } from '../../models/Restaurante/Menu';
 import { Agregado } from '../../models/Restaurante/Agregado';
 import { environment } from 'src/environments/environment';
+import { Direccion } from '../../models/Cliente/Direccion';
 
 
 @Injectable({
@@ -37,7 +38,9 @@ public getDatosRestaurante(nombreRestaurante: string): Observable<Restaurante> {
   return this.httpClient.get<Restaurante>( `${this.Base+'cliente/getDatosRestaurante?nombreRestaurante='}${nombreRestaurante}`);
 }
 
-
+public getDirecciones(email: string): Observable<Direccion[]> {
+  return this.httpClient.get<Direccion[]>( `${this.Base+'cliente/getDirecciones?email='}${email}`);
+}
 
 
 }

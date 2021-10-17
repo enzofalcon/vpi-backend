@@ -20,6 +20,7 @@ public class PedidoEntity {
     private Double precioTotal;
     private Date fecha;
     private Integer tiempoE;
+    private String direccion;
 
     public enum EstadoPedido {Pendiente, Confirmado,
         Entregado, Rechazado}
@@ -27,7 +28,7 @@ public class PedidoEntity {
     public PedidoEntity() {
     }
 
-    public PedidoEntity(Integer idPedido, Boolean pagoOnline, EstadoPedido estado, Boolean pagoAcreditado, String comentario, String comentarioEstado, Double precioTotal, Date fecha, Integer tiempoE, Set<ReclamoEntity> reclamo, ClienteEntity cliente, Set<ItemEntity> items, RestauranteEntity restaurante) {
+    public PedidoEntity(Integer idPedido, Boolean pagoOnline, EstadoPedido estado, Boolean pagoAcreditado, String comentario, String comentarioEstado, Double precioTotal, Date fecha, Integer tiempoE, String direccion, Set<ReclamoEntity> reclamo, ClienteEntity cliente, Set<ItemEntity> items, RestauranteEntity restaurante) {
         this.idPedido = idPedido;
         this.pagoOnline = pagoOnline;
         this.estado = estado;
@@ -37,6 +38,7 @@ public class PedidoEntity {
         this.precioTotal = precioTotal;
         this.fecha = fecha;
         this.tiempoE = tiempoE;
+        this.direccion = direccion;
         this.reclamo = reclamo;
         this.cliente = cliente;
         this.items = items;
@@ -157,6 +159,14 @@ public class PedidoEntity {
 
     public String getClienteEmail(){
         return this.cliente.getEmail();
+    }
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(String direccion) {
+        this.direccion = direccion;
     }
 
     /*Relaciones*/
