@@ -243,6 +243,7 @@ public class ClienteService implements IClienteService {
         ClienteEntity clienteEntity = clienteOpt.get();
         List<DireccionDto> direccioDtos = mapDireccionToDtos(direccionRepository.findByCliente(clienteEntity));
         return direccioDtos;
+    }
     public List<UsuarioDto> buscarClientes(Boolean bloqueado, String busqueda){
 
         List<UsuarioDto> clienteBusquedaDtoList = new ArrayList<>();
