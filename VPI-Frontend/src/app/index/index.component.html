@@ -20,11 +20,11 @@
                     <table class="table table-hover">
                         <thead>
                             <tr>
-                                <th>Id</th>
+                                <th>Id de Pedido</th>
                                 <th>Estado</th>
                                 <th>Dirección</th>
                                 <th>Fecha</th>
-                                <th> </th>
+                                <th>Total </th>
                             </tr>
                         </thead>
                         <tbody *ngFor="let pedido of pedidos">
@@ -33,25 +33,27 @@
                                 <td>{{pedido.estado}}</td>
                                 <td>{{pedido.direccion}}</td>
                                 <td>{{pedido.fecha}}</td>
+                                <td>{{pedido.precioTotal}}</td>
                                 <td>
                                     <i class="fas fa-plus-circle expanded" data-mdb-toggle="collapse" data-mdb-target="#test" aria-expanded="false" aria-controls="test"></i>
                                     <!--ACÁ REDIRIGE A CALIFICAR CLIENTE-->
                                     <a href=""><i class="fas fa-star"></i></a>
                                 </td>
                             </tr>
-                            <tr class=" collapse" id="test">
+                            <tr *ngFor="let item of pedido.items" class=" collapse" id="test">
                                 <td>
                                     <ul class=" list-unstyled fw-normal pb-1 small mt-1 mb-0 ">
                                         <li class="item-list"><b>Comentario:</b> {{pedido.comentario}}</li>
                                         <li *ngIf="pedido.pagoAcreditado" class="item-list"><b>Pago:</b> Acreditado </li>
                                         <li *ngIf="!pedido.pagoAcreditado" class="item-list"><b>Pago:</b> Pendiente </li>
-                                        <li class="item-list"><b>Tiempo de entrega:</b> </li>
-                                        <li class="list-unstyled_li item-list"><b>Agregados:</b> </li>
+                                        <li class="item-list"><b>Tiempo de entrega:</b>{{pedido.tiempoE}} </li>
+
                                     </ul>
                                 </td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
+                                <li class="list-unstyled_li item-list"><b>Items:</b> </li>
+                                <td>Cantidad: {{item.cantidad}}</td>
+                                <td>Menu y extras: {{item.nombre}}</td>
+                                <td>Costo $: {{item.precio}}</td>
                                 <td>
                                     <!--ACÁ REDIRIGE A APROBAR PEDIDO-->
                                     <a href=""><i class="fas fa-clipboard-check"></i></a>
