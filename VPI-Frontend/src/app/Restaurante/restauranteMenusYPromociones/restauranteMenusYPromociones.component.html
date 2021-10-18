@@ -35,7 +35,7 @@
                 <td class="td-description">Descripcion. Lorem ipsum dolor sit amet consectetur adipisicing amet consectetur adipisicing</td>
                 <td>$360</td>
                 <td>
-                  <a href="/menusYPromociones"><i class="fas fa-pen"></i></a>
+                  <a routerLink="/modificarMenu"><i class="fas fa-pen"></i></a>
 
                   <a href="#" data-mdb-toggle="modal" data-mdb-target="#eliminarMenu"><i class="fas fa-backspace"></i></a>
                   <!-- Modal -->
@@ -94,7 +94,7 @@
               <td class="td-description">Descripcion. Lorem ipsum dolor sit amet consectetur adipisicing amet consectetur adipisicing</td>
               <td>$360</td>
               <td>
-                <a href="/menusYPromociones"><i class="fas fa-pen"></i></a>
+                <a routerLink="/modificarMenu"><i class="fas fa-pen"></i></a>
 
                 <a href="#" data-mdb-toggle="modal" data-mdb-target="#eliminarPromocion"><i class="fas fa-backspace"></i></a>
                 <!-- Modal -->
@@ -144,11 +144,12 @@
             <h6>Potencia tu restaurante agregando nuevos menús y promociones a la lista.</h6>
             <div class="conteiner-btn">
               <button
+                routerLink="/crearMasMenus"
                 type="button"
                 class="btn btn-outline-warning btn-rounded"
               >
                 Crear menú / promoción
-              </button>  
+              </button>
             </div>
             <h6>También puedes añadir agregados.</h6>
             <div class="conteiner-btn">

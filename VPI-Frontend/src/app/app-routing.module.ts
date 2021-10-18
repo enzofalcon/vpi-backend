@@ -15,6 +15,9 @@ import { RestauranteMenusYPromocionesComponent } from './Restaurante/restaurante
 import { ClientePedidoResumenComponent } from './Cliente/clientePedidoResumen/clientePedidoResumen.component';
 import { RestauranteReclamosComponent } from './Restaurante/restauranteReclamos/restauranteReclamos.component';
 import { RestauranteHistoricoPedidosComponent } from './Restaurante/restauranteHistoricoPedidos/restauranteHistoricoPedidos.component';
+import { CrearMasMenusComponent } from './Restaurante/Menus/crearMasMenus/crearMasMenus.component';
+import { ModificarMenuComponent } from './Restaurante/Menus/modificarMenu/modificarMenu.component';
+import { ObtenerBalanceComponent } from './Restaurante/obtenerBalance/obtenerBalance.component';
 
 
 
@@ -31,6 +34,9 @@ const routes: Routes = [
   {path: 'menusYPromociones', component: RestauranteMenusYPromocionesComponent},
   {path: 'changePassword/:tokenPassword', component: ChangePasswordComponent},
   {path: 'altaMenu', component: AltaMenuComponent},
+  {path: 'crearMasMenus', component: CrearMasMenusComponent},
+  {path: 'modificarMenu', component: ModificarMenuComponent},
+  {path: 'obtenerBalance', component: ObtenerBalanceComponent},
   {path: 'clienteRestaurante', component: ClienteRestaurantesComponent, canActivate: [guard], data:{expectedRol: ['Cliente']}},
   {path: 'clienteRestaurante/:idRestaurante', component: MenusRestauranteComponent, canActivate: [guard], data:{expectedRol: ['Cliente']}},
   {path: 'pedido/:nombreRestaurante', component: ClientePedidoResumenComponent, canActivate: [guard], data:{expectedRol: ['Cliente']}},
