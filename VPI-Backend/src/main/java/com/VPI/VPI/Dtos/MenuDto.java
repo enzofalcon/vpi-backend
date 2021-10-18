@@ -10,6 +10,7 @@ public class MenuDto {
     private Double costo;
     private Double descuento;
     private String imagen;
+    private String restaurante;
 
 
     public Integer getIdMenu() {
@@ -74,5 +75,13 @@ public class MenuDto {
 
     public void setImagen(String imagen) {
         this.imagen = imagen;
+    }
+
+    public String getRestaurante() {
+        return restaurante;
+    }
+
+    public void setRestaurante(String restaurante) {
+        this.restaurante = restaurante;
     }
 }

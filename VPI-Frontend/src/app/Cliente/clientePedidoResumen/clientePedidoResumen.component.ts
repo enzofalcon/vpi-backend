@@ -128,9 +128,8 @@ export class ClientePedidoResumenComponent implements OnInit {
   }
 
   confirmarPedido(){
-    //comentario
     this.pedido = new Pedido(this.idPedido, this.email, this.restaurante.email, this.pagoOnline, this.pagoAcreditado,
-      this.comentario, this.costoTotal, this.itemArray, this.direccion);
+    this.comentario, this.costoTotal, this.itemArray, this.direccion);
           
       this.clienteService.altaPedido(this.pedido).subscribe(
       data=> {

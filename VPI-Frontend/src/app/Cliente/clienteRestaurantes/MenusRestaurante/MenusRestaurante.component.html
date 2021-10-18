@@ -25,14 +25,26 @@
     <!--Restaurante-->
     <div class="container ">
         <div class="card ">
+
             <div class="justify-content-center align-items-center text-center">
+
                 <img src="./assets/laPasiva.png" class="card-img-top" height="250" style="max-width: 25rem;" />
             </div>
             <div class="card-body ">
                 <p class="card-text">
                     <i class="fas fa-2x fa-star" style="color: #ff0808"> 3,8 &nbsp; </i>
-                    <i class="fas fa-lg fa-stopwatch"> 30-45 min &nbsp; Envio gratis</i>
+                    <i class="fas fa-lg fa-stopwatch"> 30-45 min &nbsp; Envio gratis</i> &nbsp;
+
+                    <button *ngIf="isFavorito" type="button" class="btn btn-primary btn-lg btn-floating">
+                        <i class="fas fa-heart"></i>
+                      </button>
+                    <button *ngIf="!isFavorito" (click)="agregarFavorito()" type="button" class="btn btn-primary btn-lg btn-floating">
+                        <i class="far fa-heart"></i>
+                      </button>
                 </p>
+
+
+
             </div>
         </div>
 

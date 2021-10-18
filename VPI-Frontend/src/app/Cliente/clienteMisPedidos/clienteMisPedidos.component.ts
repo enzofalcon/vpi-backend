@@ -22,6 +22,7 @@ export class ClienteMisPedidosComponent implements OnInit {
 
   email: string;
   pedidos: PedidoDetalle[] = [];
+  pago: string;
 
   ngOnInit() {
     this.cargarPedidos();
@@ -32,7 +33,7 @@ export class ClienteMisPedidosComponent implements OnInit {
     this.clienteService.getPedidos(this.email).subscribe(
       data => {
         this.pedidos = data;
-          console.log(data)
+        
       },
       err => {
         console.log(err);

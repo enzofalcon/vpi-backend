@@ -1,12 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300&family=Roboto:wght@100&display=swap');
-.col-md-7{
+.col-md-7 {
     background-color: #ffff;
     margin-top: 35px;
     height: 600px;
     padding: 50px;
     border-radius: 30px;
+    overflow: auto;
 }
-.title{
+
+.title {
     background-color: #fdcc46;
     height: 50px;
     width: 250px;
@@ -20,11 +22,13 @@
     font-family: 'Poppins', sans-serif;
     font-weight: bold;
 }
-.title span{
+
+.title span {
     color: #ffff;
     font-size: 15px;
 }
-.col-md-4{
+
+.col-md-4 {
     background-color: #ffff;
     margin-top: 35px;
     margin-left: 90px;
@@ -32,7 +36,8 @@
     padding: 50px;
     border-radius: 30px;
 }
-.title_col_4{
+
+.title_col_4 {
     background-color: #fdcc46;
     height: 50px;
     width: 250px;
@@ -46,48 +51,60 @@
     font-family: 'Poppins', sans-serif;
     font-weight: bold;
 }
-.title_col_4 span{
-    color:#ffff;
+
+.title_col_4 span {
+    color: #ffff;
 }
-.btn-outline-warning{
+
+.btn-outline-warning {
     margin: 20px;
 }
-.list-unstyled_li{
+
+.list-unstyled_li {
     color: #fdcc46;
     font-weight: bold;
 }
-.table_action{
+
+.table_action {
     border: none;
 }
-.fa-plus-circle{
+
+.fa-plus-circle {
     color: #fdcc46;
     font-size: 20px;
     margin: 10px;
 }
-.fa-plus-circle:hover{
+
+.fa-plus-circle:hover {
     color: #ecb725;
     cursor: pointer;
 }
-.fa-bookmark{
+
+.fa-bookmark {
     color: rgb(214, 70, 99);
     margin: 10px;
     font-size: 20px;
 }
-.fa-bookmark:hover{
+
+.fa-bookmark:hover {
     color: rgb(192, 47, 76);
     cursor: pointer;
 }
-.expanded{
+
+.expanded {
     margin-left: 10px;
 }
-.div-s:hover{
+
+.div-s:hover {
     background-color: #daa924;
     cursor: pointer;
 }
-.item-list{
-    font-family: 'Poppins',sans-serif ;
+
+.item-list {
+    font-family: 'Poppins', sans-serif;
     font-size: 13px;
 }
-.container{
+
+.container {
     margin-bottom: 40px;
 }

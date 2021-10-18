@@ -8,6 +8,7 @@ import { environment } from 'src/environments/environment';
 import { Direccion } from '../../models/Cliente/Direccion';
 import { Pedido } from 'src/app/models/Pedido/Pedido';
 import { PedidoDetalle } from 'src/app/models/Pedido/PedidoDetalle';
+import { Favorito } from '../../models/Cliente/Favorito';
 
 
 @Injectable({
@@ -50,6 +51,10 @@ public altaPedido(pedido: Pedido): Observable<Pedido>{
 
 public getPedidos(email: string): Observable<PedidoDetalle[]> {
   return this.httpClient.get<PedidoDetalle[]>( `${this.Base+'cliente/getPedidos?email='}${email}`);
+}
+
+public agregarFavorito(favorito: Favorito): Observable<Favorito>{
+  return this.httpClient.post<Favorito>(this.Base + 'cliente/agregarFavorito', favorito);
 }
 
 

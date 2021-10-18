@@ -5,6 +5,10 @@ import { ClienteService } from '../../../service/Cliente/cliente.service';
 import { Agregado } from '../../../models/Restaurante/Agregado';
 import { FormBuilder, FormGroup, FormArray, FormControl, Validators } from '@angular/forms';
 import { Item } from 'src/app/models/Cliente/Item';
+import { TokenService } from '../../../service/token.service';
+import { ToastrService } from 'ngx-toastr';
+import { Favorito } from '../../../models/Cliente/Favorito';
+import { Restaurante } from '../../../models/Restaurante/Restaurante';
 
 @Component({
   selector: 'app-MenusRestaurante',
@@ -39,6 +43,11 @@ export class MenusRestauranteComponent implements OnInit {
   costoTotal: number;
   CostoAgregadosCantidad: number;
   sinItems: boolean;
+  isFavorito: boolean = false;
+  favorito: Favorito;
+  idRestaurante: string = '';
+  idCliente: string = '';
+  restaurante: Restaurante;
   
   
   
@@ -46,7 +55,9 @@ export class MenusRestauranteComponent implements OnInit {
     private router: Router,
     private activatedRoute : ActivatedRoute,
     private clienteService: ClienteService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private toastr: ToastrService,
+    private tokenServie: TokenService,
   ) { 
     
 }
@@ -76,8 +87,7 @@ cargarMenus(): void {
   this.clienteService.getMenusRestaurante(this.nombreRestaurante).subscribe(
     data => {
       this.menus = data;
-     // console.log(data)
-    },
+  },
     err => {
       console.log(err);
     }
@@ -208,11 +218,38 @@ finalizarPedido(){
   console.log(this.nombreRestaurante);
 
 }
-  
-  
+agregarFavorito(){
+  this.cargarDatosRest();
+  this.idCliente = this.tokenServie.getUsername();
+  this.favorito = new Favorito(this.idCliente, this.restaurante.email)      
+    this.clienteService.agregarFavorito(this.favorito).subscribe(
+      data=> {
+        this.toastr.success('Favorito agregado con exito', '',{
+          timeOut: 3000, positionClass: 'toast-top-center'
+        });
+        this.isFavorito = true;
+        },
+        err=>{
+          this.toastr.error( 'error', '',{
+            timeOut: 3000, positionClass: 'toast-top-center',
+          });
+         console.log(err);
+        }
+      );
+    }
 
-}
+    cargarDatosRest() {
+        this.clienteService.getDatosRestaurante(this.nombreRestaurante).subscribe(
+        data => {
+          this.restaurante = data;
+        },
+        err => {
+          console.log(err);
+        }
+      );
+    }
 
+  }
 
 
 
