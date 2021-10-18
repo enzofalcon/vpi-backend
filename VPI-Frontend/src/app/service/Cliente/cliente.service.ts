@@ -9,6 +9,7 @@ import { Direccion } from '../../models/Cliente/Direccion';
 import { Pedido } from 'src/app/models/Pedido/Pedido';
 import { PedidoDetalle } from 'src/app/models/Pedido/PedidoDetalle';
 import { Favorito } from '../../models/Cliente/Favorito';
+import { PedidoConfirmar } from '../../models/Pedido/PedidoConfirmar';
 
 
 @Injectable({

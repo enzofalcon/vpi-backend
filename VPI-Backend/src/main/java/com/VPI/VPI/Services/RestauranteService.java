@@ -349,7 +349,7 @@ public class RestauranteService implements IRestauranteService {
         Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(idRestaurante);
         RestauranteEntity restaurante = restauranteOpt.get();
         List<PedidoEntity> pedidoEntities = pedidoRepository.findByRestauranteAndEstadoOrderByIdPedidoDesc(restaurante, PedidoEntity.EstadoPedido.Pendiente);
-        List<PedidoDto> pedidos = mapPedidoDetalleToDtos(pedidoRepository.findByRestauranteOrderByIdPedidoDesc(restaurante));
+        List<PedidoDto> pedidos = mapPedidoDetalleToDtos(pedidoEntities);
         return pedidos;
     }
     public  List<ReclamoDto> listarReclamos(BusquedaReclamoDto busquedaReclamoDto){

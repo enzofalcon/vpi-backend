@@ -3,6 +3,9 @@ import { TokenService } from '../service/token.service';
 import { FooterComponent } from '../footer/footer.component';
 import { RestauranteService } from '../service/Restaurante/restaurante.service';
 import { PedidoDetalle } from '../models/Pedido/PedidoDetalle';
+import { Pedido } from 'src/app/models/Pedido/Pedido';
+import { PedidoConfirmar } from '../models/Pedido/PedidoConfirmar';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-index',
@@ -16,11 +19,15 @@ export class IndexComponent implements OnInit {
   email = ''; 
   roles : string[];
   pedidos: PedidoDetalle[] = [];
+  pedidoSelecionado : PedidoDetalle; 
+  tiempoE: number;
+  pedidoConfirmar: PedidoConfirmar;
 
 
   constructor(
     private tokenService: TokenService,
     private restauranteService: RestauranteService,
+    private toastr: ToastrService,
     ) { }
 
   ngOnInit() {
@@ -56,5 +63,33 @@ export class IndexComponent implements OnInit {
       }
     );
   }
+
+  seleccionar(pedido: PedidoDetalle){
+    this.pedidoSelecionado = pedido;
+
+  }
+
+  confirmarPedido(){
+    this.pedidoConfirmar = new PedidoConfirmar( this.pedidoSelecionado.idPedido, this.tiempoE);
+          
+    this.restauranteService.confirmPedido(this.pedidoConfirmar).subscribe(
+      data=> {
+        this.toastr.success('Pedido confirmado con exito', '',{
+          timeOut: 3000, positionClass: 'toast-top-center'
+        });
+        console.log(data);
+        this.cargarPedidosPendientes();
+        },
+        err=>{
+          //this.errMsj = err.error;
+         this.toastr.error( 'error', '',{
+            timeOut: 3000, positionClass: 'toast-top-center',
+          });
+         console.log(err);
+        }
+      );
+    }
+
+    
 
 }

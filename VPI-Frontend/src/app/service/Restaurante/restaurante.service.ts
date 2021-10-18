@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { PedidoConfirmar } from 'src/app/models/Pedido/PedidoConfirmar';
 import { PedidoDetalle } from 'src/app/models/Pedido/PedidoDetalle';
 import { environment } from 'src/environments/environment';
 
@@ -21,6 +22,8 @@ public getPedidos(email: string): Observable<PedidoDetalle[]> {
 public getPedidosPendientes(email: string): Observable<PedidoDetalle[]> {
   return this.httpClient.get<PedidoDetalle[]>( `${this.Base+'restaurante/getPedidosPendientes?idRestaurante='}${email}`);
 }
+public confirmPedido(pedidoConfirm: PedidoConfirmar): Observable<PedidoConfirmar> {
+  return this.httpClient.post<PedidoConfirmar>(this.Base + 'restaurante/confirmarPedido/', pedidoConfirm);
+}
 
 }
-//getPedidosPendientes
