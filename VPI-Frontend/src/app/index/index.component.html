@@ -1,173 +1,116 @@
 <app-menu></app-menu>
 <div class="container text-center">
     <div *ngIf="isLogged; else loggedOut">
-      <div class="container">
-        <div class="row"> 
-          <h2>Bienvenido {{email}}</h2>
+        <div class="container">
+            <div class="row">
+                <h2>Bienvenido {{email}}</h2>
+            </div>
         </div>
-      </div>
+        <!--Cliente-->
         <div *ngIf="isCliente">
         </div>
+
+        <!--Restaurante-->
         <div *ngIf="!isCliente" class="container">
             <div class=" row">
                 <div class="contitolo redondo col-md-7 bg-white">
                     <div class="title div-s">
                         <span>Pedidos Pendientes</span>
                     </div>
-                        <table class="table table-hover">
-                            <thead>
-                                <tr>
-                                    <th>Id</th>
-                                    <th>Estado</th>
-                                    <th>Dirección</th>
-                                    <th>Fecha</th>
-                                    <th> </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Cell</td>
-                                    <td>Cell</td>
-                                    <td>Cell</td>
-                                    <td>Cell</td>
-                                    <td>
-                                      <i class="fas fa-plus-circle expanded"  
-                                      data-mdb-toggle="collapse"
-                                      data-mdb-target="#test"
-                                      aria-expanded="false"
-                                      aria-controls="test"></i>
-                                      <!--ACÁ REDIRIGE A CALIFICAR CLIENTE-->
-                                      <a href=""><i class="fas fa-star"></i></a>
-                                    </td>
-                                </tr>
-                                <tr class=" collapse" id="test">
-                                  <td>
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Estado</th>
+                                <th>Dirección</th>
+                                <th>Fecha</th>
+                                <th> </th>
+                            </tr>
+                        </thead>
+                        <tbody *ngFor="let pedido of pedidos">
+                            <tr>
+                                <td>{{pedido.idPedido}}</td>
+                                <td>{{pedido.estado}}</td>
+                                <td>{{pedido.direccion}}</td>
+                                <td>{{pedido.fecha}}</td>
+                                <td>
+                                    <i class="fas fa-plus-circle expanded" data-mdb-toggle="collapse" data-mdb-target="#test" aria-expanded="false" aria-controls="test"></i>
+                                    <!--ACÁ REDIRIGE A CALIFICAR CLIENTE-->
+                                    <a href=""><i class="fas fa-star"></i></a>
+                                </td>
+                            </tr>
+                            <tr class=" collapse" id="test">
+                                <td>
                                     <ul class=" list-unstyled fw-normal pb-1 small mt-1 mb-0 ">
-                                      <li class="item-list"><b>Comentario:</b> dato</li>
-                                      <li class="item-list"><b>Pago acreditado:</b> dato</li>
-                                      <li class="item-list"><b>Tiempo de entrega:</b> </li>
-                                      <li class="list-unstyled_li item-list"><b>Agregados:</b> </li>
+                                        <li class="item-list"><b>Comentario:</b> {{pedido.comentario}}</li>
+                                        <li *ngIf="pedido.pagoAcreditado" class="item-list"><b>Pago:</b> Acreditado </li>
+                                        <li *ngIf="!pedido.pagoAcreditado" class="item-list"><b>Pago:</b> Pendiente </li>
+                                        <li class="item-list"><b>Tiempo de entrega:</b> </li>
+                                        <li class="list-unstyled_li item-list"><b>Agregados:</b> </li>
                                     </ul>
-                                  </td>
-                                  <td></td>
-                                  <td></td>
-                                  <td></td>
-                                  <td>
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>
                                     <!--ACÁ REDIRIGE A APROBAR PEDIDO-->
                                     <a href=""><i class="fas fa-clipboard-check"></i></a>
                                     <!--ACÁ REDIRIGE A RECHAZAR PEDIDO-->
                                     <a href=""><i class="fas fa-times"></i></a>
-                                  </td>
-                                </tr>
-                            </tbody>
-                          </table>                    
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
                 <div class="redondo col-md-4">
                     <br>
                     <h3>
-                      Gracias por ser parte de nuestra comunidad.
+                        Gracias por ser parte de nuestra comunidad.
                     </h3>
                     <img src="https://cdn0.iconfinder.com/data/icons/mother-s-day-bzzricon-filled-lines/512/10_Heart_Hands-128.png" class="img-fluid" alt="..." />
                     <h4>
-                      VPI se esfuerza por satisfacer las necesidades de cada restaurante y ofrecerle a cada cliente lo mejor
+                        VPI se esfuerza por satisfacer las necesidades de cada restaurante y ofrecerle a cada cliente lo mejor
                     </h4>
                     <br>
                 </div>
             </div>
             <div class="row">
-              <div id="carouselExampleIndicators" class="carousel slide col-md-8 offset-md-2" data-mdb-ride="carousel">
-                <div class="carousel-indicators">
-                  <button
-                  type="button"
-                  class="active"
-                  aria-current="true"
-                  data-mdb-target="#carouselExampleIndicators"
-                  data-mdb-slide-to="0"
-                  aria-label="Slide 1"
-                ></button>
-                  <button
-                    type="button"
-                    data-mdb-target="#carouselExampleIndicators"
-                    data-mdb-slide-to="1"
-                    aria-label="Slide 2"
-                  ></button>
-                  <button
-                    type="button"
-                    data-mdb-target="#carouselExampleIndicators"
-                    data-mdb-slide-to="2"
-                    aria-label="Slide 3"
-                  ></button>
-                    <button
-                    type="button"
-                    data-mdb-target="#carouselExampleIndicators"
-                    data-mdb-slide-to="3"
-                    aria-label="Slide 4"
-                  ></button>
-                    <button
-                    type="button"
-                    data-mdb-target="#carouselExampleIndicators"
-                    data-mdb-slide-to="4"
-                    aria-label="Slide 5"
-                  ></button>
-                </div>
-                <div class="redondo carousel-inner">
-                  <div class="carousel-item active">
-                    <img
-                      src="assets\carousel1.jpeg"
-                      class="d-block w-100"
-                      alt="..."
-                    />
-                  </div>
-                  <div class="carousel-item">
-                    <img
-                      src="assets\carousel4.jpeg"
-                      class="d-block w-100"
-                      alt="..."
-                    />
-                  </div>
-                  <div class="carousel-item">
-                    <img
-                      src="assets\carousel6.jpeg"
-                      class="d-block w-100"
-                      alt="..."
-                    />
-                  </div>
-                  <div class="carousel-item">
-                    <img
-                      src="assets\carousel7.jpeg"
-                      class="d-block w-100"
-                      alt="..."
-                    />
-                  </div>
-                  <div class="carousel-item">
-                    <img
-                      src="assets\carousel8.jpeg"
-                      class="d-block w-100"
-                      alt="..."
-                    />
-                  </div>
-                </div>
-                <button
-                  class="carousel-control-prev"
-                  type="button"
-                  data-mdb-target="#carouselExampleIndicators"
-                  data-mdb-slide="prev"
-                >
+                <div id="carouselExampleIndicators" class="carousel slide col-md-8 offset-md-2" data-mdb-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" class="active" aria-current="true" data-mdb-target="#carouselExampleIndicators" data-mdb-slide-to="0" aria-label="Slide 1"></button>
+                        <button type="button" data-mdb-target="#carouselExampleIndicators" data-mdb-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-mdb-target="#carouselExampleIndicators" data-mdb-slide-to="2" aria-label="Slide 3"></button>
+                        <button type="button" data-mdb-target="#carouselExampleIndicators" data-mdb-slide-to="3" aria-label="Slide 4"></button>
+                        <button type="button" data-mdb-target="#carouselExampleIndicators" data-mdb-slide-to="4" aria-label="Slide 5"></button>
+                    </div>
+                    <div class="redondo carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="assets\carousel1.jpeg" class="d-block w-100" alt="..." />
+                        </div>
+                        <div class="carousel-item">
+                            <img src="assets\carousel4.jpeg" class="d-block w-100" alt="..." />
+                        </div>
+                        <div class="carousel-item">
+                            <img src="assets\carousel6.jpeg" class="d-block w-100" alt="..." />
+                        </div>
+                        <div class="carousel-item">
+                            <img src="assets\carousel7.jpeg" class="d-block w-100" alt="..." />
+                        </div>
+                        <div class="carousel-item">
+                            <img src="assets\carousel8.jpeg" class="d-block w-100" alt="..." />
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-mdb-target="#carouselExampleIndicators" data-mdb-slide="prev">
                   <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                   <span class="visually-hidden">Previous</span>
                 </button>
-                <button
-                  class="carousel-control-next"
-                  type="button"
-                  data-mdb-target="#carouselExampleIndicators"
-                  data-mdb-slide="next"
-                >
+                    <button class="carousel-control-next" type="button" data-mdb-target="#carouselExampleIndicators" data-mdb-slide="next">
                   <span class="carousel-control-next-icon" aria-hidden="true"></span>
                   <span class="visually-hidden">Next</span>
                 </button>
-              </div>
+                </div>
             </div>
-        </div> 
+        </div>
     </div>
     <ng-template #loggedOut> No has iniciado sesion</ng-template>
 </div>

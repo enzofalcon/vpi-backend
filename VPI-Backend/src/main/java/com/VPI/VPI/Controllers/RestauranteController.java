@@ -37,7 +37,7 @@ public class RestauranteController{
     }
 
     @GetMapping("/getPedidos")
-    public List<AltaPedidoDto> getPedidos(String idRestaurante) {
+    public List<PedidoDto> getPedidos(String idRestaurante) {
         return restauranteService.pedidoByRestaurante(idRestaurante);
     }
 
@@ -65,5 +65,10 @@ public class RestauranteController{
 
         restauranteService.rechazarReclamo(rechazoReclamoDto.getIdReclamo(),rechazoReclamoDto.getMotivoRechazo());
         return new ResponseEntity(HttpStatus.OK);
+    }
+
+    @GetMapping("/getPedidosPendientes")
+    public List<PedidoDto> getPedidosPendientes(String idRestaurante) {
+        return restauranteService.pedidosPendienteRestaurante(idRestaurante);
     }
 }

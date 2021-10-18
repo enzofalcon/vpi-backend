@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { TokenService } from '../service/token.service';
 import { FooterComponent } from '../footer/footer.component';
+import { RestauranteService } from '../service/Restaurante/restaurante.service';
+import { PedidoDetalle } from '../models/Pedido/PedidoDetalle';
 
 @Component({
   selector: 'app-index',
@@ -13,8 +15,13 @@ export class IndexComponent implements OnInit {
   isLogged = false;
   email = ''; 
   roles : string[];
+  pedidos: PedidoDetalle[] = [];
 
-  constructor(private tokenService: TokenService) { }
+
+  constructor(
+    private tokenService: TokenService,
+    private restauranteService: RestauranteService,
+    ) { }
 
   ngOnInit() {
     if(this.tokenService.getToken()){
@@ -31,6 +38,23 @@ export class IndexComponent implements OnInit {
         this.isCliente = true; 
       }
     })
+
+    this.cargarPedidos();
+  }
+
+  /**Restaurante**/
+
+  cargarPedidos() {
+    this.email = this.tokenService.getUsername();
+    this.restauranteService.getPedidosPendientes(this.email).subscribe(
+      data => {
+        this.pedidos = data;
+        
+      },
+      err => {
+        console.log(err);
+      }
+    );
   }
 
 }

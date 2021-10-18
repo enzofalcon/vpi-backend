@@ -19,7 +19,7 @@ public interface IRestauranteService {
     AgregadoEntity altaAgregado(AltaAgregadoDto agregadoDto, String idRestaurante);
     List<RestauranteDto> findByConfirmado(Boolean confirmado);
     void deleteByEmail(String email,String motivo);
-    List<AltaPedidoDto> pedidoByRestaurante(String idRestaurante);
+    List<PedidoDto> pedidoByRestaurante(String idRestaurante);
     Boolean abrirCerrar (String idRestaurante, Boolean abierto);
     void pagoEnEfectivo(Integer idPedido);
     void confirmarPedido(Integer idPedido, Integer tiempoE);
@@ -27,5 +27,6 @@ public interface IRestauranteService {
     List<UsuarioDto> buscarRestaurantes(Boolean bloqueado, String busqueda);
     Double obtenerCalificacionGlobal(String idRestaurante);
     void rechazarReclamo(Integer idReclamo, String motivo);
+    List<PedidoDto> pedidosPendienteRestaurante(String idRestaurante);
 
 }

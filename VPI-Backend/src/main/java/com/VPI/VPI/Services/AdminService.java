@@ -93,7 +93,7 @@ public class AdminService implements IAdminService {
 
         Optional<RestauranteEntity> restaurante = restauranteRepository.findByEmail(idRestaurante);
         restaurante.get().setBloqueado(true);
-        List<PedidoEntity> pedidos = pedidoRepository.findByRestaurante(restaurante.get());
+        List<PedidoEntity> pedidos = pedidoRepository.findByRestauranteOrderByIdPedidoDesc(restaurante.get());
 
         for(PedidoEntity p: pedidos){
 

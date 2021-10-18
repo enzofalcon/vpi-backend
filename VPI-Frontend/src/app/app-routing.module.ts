@@ -22,12 +22,12 @@ const routes: Routes = [
   /*pantallas*/ 
   {path: 'clienteHome', component: ClienteRestaurantesComponent},
    
-  /****/
+  /**Cliente**/
   {path: '', component: IndexComponent},
   {path: 'login', component: LoginComponent},
   {path: 'registro', component: RegistroComponent},
-  {path: 'misPedidos', component: ClienteMisPedidosComponent},
-  {path: 'miPedidoActual', component: ClientePedidoResumenComponent},
+  //{path: 'misPedidos', component: ClienteMisPedidosComponent},
+  //{path: 'miPedidoActual', component: ClientePedidoResumenComponent},
   {path: 'menusYPromociones', component: RestauranteMenusYPromocionesComponent},
   {path: 'changePassword/:tokenPassword', component: ChangePasswordComponent},
   {path: 'altaMenu', component: AltaMenuComponent},
@@ -36,7 +36,10 @@ const routes: Routes = [
   {path: 'pedido/:nombreRestaurante', component: ClientePedidoResumenComponent, canActivate: [guard], data:{expectedRol: ['Cliente']}},
   {path: 'misPedidos', component: ClienteMisPedidosComponent, canActivate: [guard], data:{expectedRol: ['Cliente']}},
   {path: 'reclamos', component: RestauranteReclamosComponent},
-  {path: 'historicoPedidos', component: RestauranteHistoricoPedidosComponent},
+ 
+  /**Restaurante**/
+  {path: 'historicoPedidos', component: RestauranteHistoricoPedidosComponent, canActivate: [guard], data:{expectedRol: ['Restaurante']}},
+
   {path: '**', redirectTo: '', pathMatch: 'full'},
   
 ];
