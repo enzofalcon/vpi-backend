@@ -352,6 +352,52 @@ public class RestauranteService implements IRestauranteService {
         List<PedidoDto> pedidos = mapPedidoDetalleToDtos(pedidoRepository.findByRestauranteOrderByIdPedidoDesc(restaurante));
         return pedidos;
     }
+    public  List<ReclamoDto> listarReclamos(BusquedaReclamoDto busquedaReclamoDto){
+
+        List<ReclamoDto> reclamos = new ArrayList<>();
+        List<ReclamoEntity> reclamoEntities = new ArrayList<>();
+        if(busquedaReclamoDto.getIdPedido() != 0) {
+
+            Optional<PedidoEntity> pedido = pedidoRepository.findByIdPedido(busquedaReclamoDto.getIdPedido());
+
+            if (busquedaReclamoDto.getEstadoReclamo().equals("Todo")){
+
+                reclamoEntities = reclamoRepository.findByPedidoAndFechaLessThanEqualAndFechaGreaterThanEqual(pedido.get(),busquedaReclamoDto.getFechaHasta(),busquedaReclamoDto.getFechaDesde());
+
+            }
+            else {
+                reclamoEntities = reclamoRepository.findByPedidoAndEstadoEqualsAndFechaLessThanEqualAndFechaGreaterThanEqual(pedido.get(), busquedaReclamoDto.getEstadoReclamo(),busquedaReclamoDto.getFechaHasta(),busquedaReclamoDto.getFechaDesde());
+            }
+        }
+        else{
+
+            if (busquedaReclamoDto.getEstadoReclamo().equals("Todo")){
+
+                reclamoEntities = reclamoRepository.findByFechaLessThanEqualAndFechaGreaterThanEqual(busquedaReclamoDto.getFechaHasta(),busquedaReclamoDto.getFechaDesde());
+
+            }
+            else {
+                reclamoEntities = reclamoRepository.findByEstadoEqualsAndFechaLessThanEqualAndFechaGreaterThanEqual(busquedaReclamoDto.getEstadoReclamo(),busquedaReclamoDto.getFechaHasta(),busquedaReclamoDto.getFechaDesde());
+            }
+
+        }
+
+        for(ReclamoEntity r: reclamoEntities){
+
+            ReclamoDto reclamoDto = new ReclamoDto();
+
+            reclamoDto.setIdReclamo(r.getIdReclamo());
+            reclamoDto.setPedido(r.getPedido().getIdPedido());
+            reclamoDto.setEstado(r.getEstado().toString());
+            reclamoDto.setTipo(r.getTipo());
+            reclamoDto.setFecha(r.getFecha());
+
+            reclamos.add(reclamoDto);
+        }
+        return  reclamos;
+    }
+
+
 
 
 }

@@ -28,5 +28,6 @@ public interface IRestauranteService {
     Double obtenerCalificacionGlobal(String idRestaurante);
     void rechazarReclamo(Integer idReclamo, String motivo);
     List<PedidoDto> pedidosPendienteRestaurante(String idRestaurante);
+    List<ReclamoDto> listarReclamos(BusquedaReclamoDto busquedaReclamoDto);
 
 }
