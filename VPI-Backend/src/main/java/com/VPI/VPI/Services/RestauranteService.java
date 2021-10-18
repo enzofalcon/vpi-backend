@@ -278,10 +278,10 @@ public class RestauranteService implements IRestauranteService {
         List<RestauranteEntity> restaurantes = new ArrayList<>();
         if(bloqueado){
 
-            restaurantes = restauranteRepository.findByBloqueadoTrueAndEmailIgnoreCaseContainingOrNombreRestauranteIgnoreCaseContainingOrCelularIgnoreCaseContaining(busqueda,busqueda,busqueda);
+            restaurantes = restauranteRepository.findByBloqueadoTrueAndEmailIgnoreCaseContainingOrBloqueadoTrueAndNombreRestauranteIgnoreCaseContainingOrBloqueadoTrueAndCelularIgnoreCaseContaining(busqueda,busqueda,busqueda);
 
         }else{
-            restaurantes = restauranteRepository.findByBloqueadoFalseAndEmailIgnoreCaseContainingOrNombreRestauranteIgnoreCaseContainingOrCelularIgnoreCaseContaining(busqueda,busqueda,busqueda);
+            restaurantes = restauranteRepository.findByBloqueadoFalseAndEmailIgnoreCaseContainingOrBloqueadoFalseAndNombreRestauranteIgnoreCaseContainingOrBloqueadoFalseAndCelularIgnoreCaseContaining(busqueda,busqueda,busqueda);
         }
 
         for(RestauranteEntity r: restaurantes){

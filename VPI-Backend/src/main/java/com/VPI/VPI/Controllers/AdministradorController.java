@@ -86,8 +86,8 @@ public class AdministradorController {
         return new ResponseEntity(HttpStatus.OK);
     }
 
-    @PostMapping("restaurantesBusqueda")
-    public List<UsuarioDto> restaurantesBusqueda(@RequestBody BusquedaUsuarioDto busquedaUsuarioDto) {
+    @PostMapping("usuariosBusqueda")
+    public List<UsuarioDto> usuariosBusqueda(@RequestBody BusquedaUsuarioDto busquedaUsuarioDto) {
 
         if(busquedaUsuarioDto.getTipoCliente()) {
             return this.clienteService.buscarClientes(busquedaUsuarioDto.getBloqueado(),busquedaUsuarioDto.getTextoBusqueda());
