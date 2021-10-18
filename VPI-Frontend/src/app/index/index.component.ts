@@ -39,12 +39,12 @@ export class IndexComponent implements OnInit {
       }
     })
 
-    this.cargarPedidos();
+    this.cargarPedidosPendientes();
   }
 
   /**Restaurante**/
 
-  cargarPedidos() {
+  cargarPedidosPendientes() {
     this.email = this.tokenService.getUsername();
     this.restauranteService.getPedidosPendientes(this.email).subscribe(
       data => {
