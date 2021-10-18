@@ -57,9 +57,9 @@ public class RestauranteService implements IRestauranteService {
         return res;
     }
 
-    private List<AltaPedidoDto> mapPedidoToDtos(List<PedidoEntity> pedidoEntities)  {
-        List<AltaPedidoDto> altaPedidoDtos = Arrays.asList(modelMapper.map(pedidoEntities, AltaPedidoDto[].class));
-        return altaPedidoDtos;
+    private List<PedidoDto> mapPedidoDetalleToDtos(List<PedidoEntity> pedidoEntities)  {
+        List<PedidoDto> pedidoDtos = Arrays.asList(modelMapper.map(pedidoEntities, PedidoDto[].class));
+        return pedidoDtos;
     }
     private List<AltaPedidoDto> mapPedidoToDtosManual(List<PedidoEntity> pedidoEntities)  {
         List<AltaPedidoDto> altaPedidoDtos = new ArrayList<>();
@@ -218,11 +218,11 @@ public class RestauranteService implements IRestauranteService {
 
 
     @Override
-    public List<AltaPedidoDto> pedidoByRestaurante(String idRestaurante) {
+    public List<PedidoDto> pedidoByRestaurante(String idRestaurante) {
         Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(idRestaurante);
         RestauranteEntity restaurante = restauranteOpt.get();
-        List<PedidoEntity> pedidoEntities = pedidoRepository.findByRestaurante((restaurante));
-        List<AltaPedidoDto> pedidos = mapPedidoToDtosManual(pedidoRepository.findByRestaurante(restaurante));
+        List<PedidoEntity> pedidoEntities = pedidoRepository.findByRestauranteOrderByIdPedidoDesc((restaurante));
+        List<PedidoDto> pedidos = mapPedidoDetalleToDtos(pedidoRepository.findByRestauranteOrderByIdPedidoDesc(restaurante));
         return pedidos;
     }
 
@@ -344,7 +344,14 @@ public class RestauranteService implements IRestauranteService {
 
     }
 
-
+    @Override
+    public List<PedidoDto> pedidosPendienteRestaurante(String idRestaurante) {
+        Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(idRestaurante);
+        RestauranteEntity restaurante = restauranteOpt.get();
+        List<PedidoEntity> pedidoEntities = pedidoRepository.findByRestauranteAndEstadoOrderByIdPedidoDesc(restaurante, PedidoEntity.EstadoPedido.Pendiente);
+        List<PedidoDto> pedidos = mapPedidoDetalleToDtos(pedidoRepository.findByRestauranteOrderByIdPedidoDesc(restaurante));
+        return pedidos;
+    }
 
 
 }
