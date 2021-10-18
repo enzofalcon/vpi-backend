@@ -70,6 +70,7 @@ public class RestauranteController{
     @GetMapping("/getPedidosPendientes")
     public List<PedidoDto> getPedidosPendientes(String idRestaurante) {
         return restauranteService.pedidosPendienteRestaurante(idRestaurante);
+    }
     @PostMapping("/listarReclamos")
     public ResponseEntity<List<ReclamoDto>> listarReclamos (@Valid @RequestBody BusquedaReclamoDto busquedaReclamoDto, BindingResult bindingResult){
         if(bindingResult.hasErrors())
