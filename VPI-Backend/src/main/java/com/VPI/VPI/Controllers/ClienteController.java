@@ -100,6 +100,10 @@ public class ClienteController {
         return new ResponseEntity(HttpStatus.OK);
     }
 
+    @PostMapping("/IsFavorito")
+    public Boolean isFavorito(@Valid @RequestBody FavoritoDto favoritoDto) {
 
+        return clienteService.isFavorito(favoritoDto);
+    }
 
 }

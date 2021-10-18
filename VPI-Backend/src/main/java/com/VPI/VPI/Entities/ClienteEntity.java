@@ -77,6 +77,8 @@ public class ClienteEntity extends UsuarioEntity{
         this.direccion = direccion;
     }
 
+
+
     /*Relaciones*/
     @ManyToMany(cascade = {
             CascadeType.PERSIST,

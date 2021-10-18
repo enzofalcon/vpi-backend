@@ -57,5 +57,9 @@ public agregarFavorito(favorito: Favorito): Observable<Favorito>{
   return this.httpClient.post<Favorito>(this.Base + 'cliente/agregarFavorito', favorito);
 }
 
+public postIsFavorito(favorito: Favorito): Observable<boolean> {
+  return this.httpClient.post<boolean>(this.Base + 'cliente/IsFavorito', favorito);
+}
+
 
 }

@@ -74,8 +74,8 @@ export class MenusRestauranteComponent implements OnInit {
     this.CostoAgregadosCantidad = 0;
     this.cantidad = 1;
     this.sinItems = true;
-    
-
+    this.cargarDatosRest();
+     
     
     
 
@@ -242,12 +242,26 @@ agregarFavorito(){
         this.clienteService.getDatosRestaurante(this.nombreRestaurante).subscribe(
         data => {
           this.restaurante = data;
+          this.buscarFavorito();
         },
         err => {
           console.log(err);
         }
       );
     }
+
+    buscarFavorito(){
+      this.idCliente = this.tokenServie.getUsername();
+      this.favorito = new Favorito(this.idCliente, this.restaurante.email) 
+      this.clienteService.postIsFavorito(this.favorito).subscribe(
+        data=> {
+          this.isFavorito = data;
+          },
+          err=>{
+           console.log(err);
+          }
+        );
+      }
 
   }
 

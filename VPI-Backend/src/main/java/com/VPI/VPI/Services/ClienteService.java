@@ -331,5 +331,12 @@ public class ClienteService implements IClienteService {
 
     }
 
+    @Override
+    public boolean isFavorito(FavoritoDto favoritoDto) {
+        Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(favoritoDto.getIdRestaurante());
+        RestauranteEntity restauranteEntity = restauranteOpt.get();
+        return clienteRepository.existsByEmailAndRestaurantes(favoritoDto.getIdCliente(), restauranteEntity);
+    }
+
 
 }
