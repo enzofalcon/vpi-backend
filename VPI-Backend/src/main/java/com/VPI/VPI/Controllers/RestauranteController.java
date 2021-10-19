@@ -30,10 +30,10 @@ public class RestauranteController{
         restauranteService.altaAgregado(agregadoDto,idRest);
         return new ResponseEntity(HttpStatus.OK);
     }
-    @PostMapping("abrirCerrar/{id}/{abierto}")
-    public ResponseEntity<?> abrirCerrarRestaurante(@PathVariable("id") String id, @PathVariable("abierto") Boolean abierto){
+    @PostMapping("abrirCerrar")
+    public ResponseEntity<?> abrirCerrarRestaurante(@RequestBody AbiertoDto abiertoDto){
 
-        return new ResponseEntity(this.restauranteService.abrirCerrar(id,abierto),HttpStatus.OK);
+        return new ResponseEntity(this.restauranteService.abrirCerrar(abiertoDto),HttpStatus.OK);
     }
 
     @GetMapping("/getPedidos")

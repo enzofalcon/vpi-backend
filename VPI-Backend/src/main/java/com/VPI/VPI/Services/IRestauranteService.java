@@ -20,7 +20,7 @@ public interface IRestauranteService {
     List<RestauranteDto> findByConfirmado(Boolean confirmado);
     void deleteByEmail(String email,String motivo);
     List<PedidoDto> pedidoByRestaurante(String idRestaurante);
-    Boolean abrirCerrar (String idRestaurante, Boolean abierto);
+    Boolean abrirCerrar (AbiertoDto abiertoDto);
     void pagoEnEfectivo(Integer idPedido);
     void confirmarPedido(Integer idPedido, Integer tiempoE);
     void aceptarReclamo(Integer idReclamo, String estado);

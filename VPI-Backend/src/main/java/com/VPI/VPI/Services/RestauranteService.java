@@ -227,11 +227,11 @@ public class RestauranteService implements IRestauranteService {
     }
 
     @Override
-    public  Boolean abrirCerrar(String id, Boolean abierto){
-        Optional<RestauranteEntity> restaurante = restauranteRepository.findByEmail(id);
-        restaurante.get().setAbierto(abierto);
+    public  Boolean abrirCerrar(AbiertoDto abiertoDto){
+        Optional<RestauranteEntity> restaurante = restauranteRepository.findByEmail(abiertoDto.getIdRestaurante());
+        restaurante.get().setAbierto(abiertoDto.getAbierto());
         restauranteRepository.save(restaurante.get());
-        return abierto;
+        return abiertoDto.getAbierto();
 
     }
 

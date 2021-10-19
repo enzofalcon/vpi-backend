@@ -79,10 +79,10 @@
                                         <a class="dropdown-item" href="#">Mis calificación VPI</a>
                                     </li>
                                     <li *ngIf="abierto">
-                                        <a class="dropdown-item" href="#">Cerrar Local</a>
+                                        <a class="dropdown-item" (click)="cerrarLocal()">Cerrar Local</a>
                                     </li>
                                     <li *ngIf="!abierto">
-                                        <a class="dropdown-item" href="#">Abrir Local</a>
+                                        <a class="dropdown-item" (click)="abrirLocal()">Abrir Local</a>
                                     </li>
                                     <li *ngIf="isLogged" (click)="onLogOut()">
                                         <a class="dropdown-item" href="#">Cerrar sesión</a>

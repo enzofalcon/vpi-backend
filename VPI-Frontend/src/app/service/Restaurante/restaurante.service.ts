@@ -5,6 +5,7 @@ import { PedidoConfirmar } from 'src/app/models/Pedido/PedidoConfirmar';
 import { PedidoDetalle } from 'src/app/models/Pedido/PedidoDetalle';
 import { environment } from 'src/environments/environment';
 import { Agregado } from '../../models/Restaurante/Agregado';
+import { AbrirCerrar } from '../../models/Restaurante/AbrirCerrar';
 
 @Injectable({
   providedIn: 'root'
@@ -33,6 +34,10 @@ public crearAgregado(agregado: Agregado): Observable<Agregado> {
 
 public idAbierto(email: string): Observable<boolean> {
   return this.httpClient.get<boolean>( `${this.Base+'restaurante/isAbierto?idRestaurante='}${email}`);
+}
+
+public abrirCerrarRest(abierto: AbrirCerrar): Observable<AbrirCerrar> {
+  return this.httpClient.post<AbrirCerrar>(this.Base + 'restaurante/abrirCerrar/', abierto);
 }
 
 }

@@ -3,6 +3,7 @@ import { ToastrService } from 'ngx-toastr';
 import { TokenService } from '../service/token.service';
 import { Restaurante } from 'src/app/models/Restaurante/Restaurante';
 import { RestauranteService } from '../service/Restaurante/restaurante.service';
+import { AbrirCerrar } from '../models/Restaurante/AbrirCerrar';
 
 @Component({
   selector: 'app-menu',
@@ -16,11 +17,13 @@ export class MenuComponent implements OnInit {
   roles : string[];
   abierto : boolean;
   email : string;
+  abrirCerrar: AbrirCerrar;
 
 
   constructor(
     private tokenService: TokenService,
     private restauranteService: RestauranteService,
+    private toastr : ToastrService,
 
     ) { }
 
@@ -61,6 +64,52 @@ export class MenuComponent implements OnInit {
       }
     );
   }
+
+  abrirLocal(){
+    this.abierto = true;
+    this.abrirCerrar = new AbrirCerrar(this.email, this.abierto);
+          
+    this.restauranteService.abrirCerrarRest(this.abrirCerrar).subscribe(
+      data=> {
+        
+        this.toastr.success('Local abierto', '',{
+          timeOut: 3000, positionClass: 'toast-top-center'
+        });
+            
+        },
+        err=>{
+          this.toastr.error( 'error', '',{
+            timeOut: 3000, positionClass: 'toast-top-center',
+          });
+         console.log(err);
+        }
+      );
+    }
+
+  
+
+  cerrarLocal(){
+    this.abierto = false;
+    this.abrirCerrar = new AbrirCerrar(this.email, this.abierto);
+          
+    this.restauranteService.abrirCerrarRest(this.abrirCerrar).subscribe(
+      data=> {
+       
+        this.toastr.success('Local cerrado', '',{
+          timeOut: 3000, positionClass: 'toast-top-center'
+        });
+           
+        },
+        err=>{
+            this.toastr.error( 'error', '',{
+            timeOut: 3000, positionClass: 'toast-top-center',
+          });
+         console.log(err);
+        }
+      );
+    }
+
+  
 
   
 
