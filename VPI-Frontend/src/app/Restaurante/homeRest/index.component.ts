@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { TokenService } from '../service/token.service';
-import { FooterComponent } from '../footer/footer.component';
-import { RestauranteService } from '../service/Restaurante/restaurante.service';
-import { PedidoDetalle } from '../models/Pedido/PedidoDetalle';
+import { TokenService } from '../../service/token.service';
+import { FooterComponent } from '../../footer/footer.component';
+import { RestauranteService } from '../../service/Restaurante/restaurante.service';
+import { PedidoDetalle } from '../../models/Pedido/PedidoDetalle';
 import { Pedido } from 'src/app/models/Pedido/Pedido';
-import { PedidoConfirmar } from '../models/Pedido/PedidoConfirmar';
+import { PedidoConfirmar } from '../../models/Pedido/PedidoConfirmar';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
@@ -22,6 +22,7 @@ export class IndexComponent implements OnInit {
   pedidoSelecionado : PedidoDetalle; 
   tiempoE: number;
   pedidoConfirmar: PedidoConfirmar;
+  abrirModal: boolean = false;
 
 
   constructor(
@@ -38,7 +39,6 @@ export class IndexComponent implements OnInit {
       this.isLogged = false;
       this.email = '';
     }
-
     this.roles = this.tokenService.getAuthorities();
     this.roles.forEach( rol=>{
       if(rol === 'Cliente'){
@@ -66,6 +66,7 @@ export class IndexComponent implements OnInit {
 
   seleccionar(pedido: PedidoDetalle){
     this.pedidoSelecionado = pedido;
+    this.abrirModal = true;
 
   }
 

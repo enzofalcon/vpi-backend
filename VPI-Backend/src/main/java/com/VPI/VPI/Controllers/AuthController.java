@@ -25,11 +25,9 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.mail.Multipart;
 import javax.validation.Valid;
 import java.io.IOException;
 import java.security.Principal;
-import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -123,6 +121,16 @@ public class AuthController {
         cli.setUrlFoto(urlFoto);
 
         clienteService.createCliente(cli);
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
+    @PostMapping("/RegistroClienteSinFoto")
+    public ResponseEntity<?> registroClienteSinFoto (@RequestBody NuevoClienteDto clienteDto){
+
+        if(usuarioService.existsByEmail(clienteDto.getEmail())){
+            return new ResponseEntity(("El email ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
+        }
+        clienteService.createCliente(clienteDto);
         return new ResponseEntity(HttpStatus.OK);
     }
 

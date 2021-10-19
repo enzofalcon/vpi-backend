@@ -57,6 +57,10 @@
                                     <!--ACÁ REDIRIGE A APROBAR PEDIDO-->
                                     <a><i class="fas fa-clipboard-check"  data-mdb-toggle="modal" data-mdb-target="#confirmacionModal"
                                      (click)="seleccionar(pedido)"></i></a>
+
+
+
+
                                     <!--ACÁ REDIRIGE A RECHAZAR PEDIDO-->
                                     <a href=""><i class="fas fa-times"></i></a>
                                 </td>
@@ -64,6 +68,52 @@
                         </tbody>
                     </table>
                 </div>
+
+                <!--Modal Confirmar Pedido-->
+                <div *ngIf="abrirModal" class="modal top fade" id="confirmacionModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-mdb-backdrop="static" data-mdb-keyboard="false">
+                    <div class="modal-dialog modal-lg  modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalLabel">Cofirmar Pedido</h5>
+                                <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Id Pedido</th>
+                                            <th scope="col">Costo</th>
+                                            <th scope="col">Dirección</th>
+                                            <th scope="col">Ingrese tiempo de entrega</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>{{pedidoSelecionado.idPedido}}</td>
+                                            <td>{{pedidoSelecionado.precioTotal}}</td>
+                                            <td>{{pedidoSelecionado.direccion}}</td>
+                                            <td>
+                                                <div class="form-outline" (ngSubmit)="confirmarPedido()" novalidate>
+                                                    <input type="number" id="form12" class="form-control" [(ngModel)]="tiempoE" />
+                                                    <label class="form-label" for="form12">Minutos</label>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-mdb-dismiss="modal">
+                                Close
+                            </button>
+                                <button type="button" class="btn btn-primary" (click)="confirmarPedido()" data-mdb-dismiss="modal">Save changes</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Cierre modal -->
+
                 <div class="redondo col-md-4">
                     <br>
                     <h3>
@@ -113,51 +163,13 @@
                 </div>
             </div>
         </div>
+
+
     </div>
+
     <ng-template #loggedOut> No has iniciado sesion</ng-template>
+
+
 </div>
+
 <app-footer></app-footer>
-
-<!--Modal Confirmar Pedido-->
-<div class="modal top fade" id="confirmacionModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-mdb-backdrop="static" data-mdb-keyboard="false">
-    <div class="modal-dialog modal-lg  modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Cofirmar Pedido</h5>
-                <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <table class="table table-striped">
-                    <thead>
-                        <tr>
-                            <th scope="col">Id Pedido</th>
-                            <th scope="col">Costo</th>
-                            <th scope="col">Dirección</th>
-                            <th scope="col">Ingrese tiempo de entrega</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>{{pedidoSelecionado.idPedido}}</td>
-                            <td>{{pedidoSelecionado.precioTotal}}</td>
-                            <td>{{pedidoSelecionado.direccion}}</td>
-                            <td>
-                                <div class="form-outline" (ngSubmit)="confirmarPedido()" novalidate>
-                                    <input type="number" id="form12" class="form-control" [(ngModel)]="tiempoE" />
-                                    <label class="form-label" for="form12">Minutos</label>
-                                </div>
-                            </td>
-                        </tr>
-
-                    </tbody>
-                </table>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-mdb-dismiss="modal">
-            Close
-          </button>
-                <button type="button" class="btn btn-primary" (click)="confirmarPedido()" data-mdb-dismiss="modal">Save changes</button>
-            </div>
-        </div>
-    </div>
-</div>

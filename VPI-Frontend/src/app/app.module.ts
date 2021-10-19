@@ -12,7 +12,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from 'ngx-toastr';
 import { MenuComponent } from './menu/menu.component';
-import { IndexComponent } from './index/index.component';
+import { IndexComponent } from './Restaurante/homeRest/index.component';
 import { LoginComponent } from './auth/login/login.component';
 import { RegistroComponent } from './registro/registro.component';
 import { TokenService } from './service/token.service';

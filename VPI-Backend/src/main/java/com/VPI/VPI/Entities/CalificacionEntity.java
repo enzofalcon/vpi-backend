@@ -11,7 +11,7 @@ public class CalificacionEntity {
     private Integer puntuacion;
     private Boolean isCliente;
     private String cliente_id;
-    private String restaurante_id;
+    private String restaurante_id;  
 
     public CalificacionEntity() {
     }
