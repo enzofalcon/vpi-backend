@@ -6,6 +6,7 @@ import { PedidoDetalle } from '../../models/Pedido/PedidoDetalle';
 import { Pedido } from 'src/app/models/Pedido/Pedido';
 import { PedidoConfirmar } from '../../models/Pedido/PedidoConfirmar';
 import { ToastrService } from 'ngx-toastr';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-index',
@@ -56,7 +57,6 @@ export class IndexComponent implements OnInit {
     this.restauranteService.getPedidosPendientes(this.email).subscribe(
       data => {
         this.pedidos = data;
-        
       },
       err => {
         console.log(err);

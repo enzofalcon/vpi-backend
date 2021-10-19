@@ -1,136 +1,121 @@
 <app-menu></app-menu>
 <div class="container">
     <div class=" row">
+
+
+
+
         <div class="contitulo redondo col-md-12 bg-white">
             <div class="title div-s">
                 <span>Crear Menús / Promociones</span>
             </div>
-            <div class="row">
-                <div class="border align-items-center contitulo border-warning col-md-3">
-                    <div>
-                        Ingrese Nombre:
-                        <div class="form-outline">
-                            <input type="text" id="formControlLg" class="form-control form-control-lg" />
-                            <label class="form-label" for="formControlLg">...</label>
-                        </div>
-                    </div>
-                </div>
-                <div class="border contitulo border-warning col-md-2 ">
-                    <div>
-                        Tipo:
-                        <!-- Default radio -->
-                        <div class="form-check">
-                            <input
-                            class="form-check-input"
-                            type="radio"
-                            name="flexRadioDefault"
-                            id="flexRadioDefault1"
-                            />
-                            <label class="form-check-label" for="flexRadioDefault1"> Menú </label>
-                        </div>
-                        <!-- Default checked radio -->
-                        <div class="form-check">
-                            <input
-                            class="form-check-input"
-                            type="radio"
-                            name="flexRadioDefault"
-                            id="flexRadioDefault2"
-                            checked
-                            />
-                            <label class="form-check-label" for="flexRadioDefault2"> Promoción </label>
-                        </div>
-                    </div>
-                </div>
-                <div class="border contitulo border-warning col-md-5">
-                    <div>
-                        Descripción:
-                        <div class="form-outline">
-                            <textarea class="form-control" id="textAreaExample" rows="3"></textarea>
-                            <label class="form-label" for="textAreaExample">...</label>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <br><br>
             <div class="row">
                 <div class="border border-warning col-md-3">
                     <div>
                         Categoría:
                         <div class="form-outline">
-                            <select class="select border form-control form-control-lg" data-mdb-clear-button="true">
-                                <option value="1">Hamburguesas</option>
-                                <option value="2">Pizzas</option>
-                                <option value="3">Vegetariano</option>
-                                <option value="4">Sushi</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <div class="border border-warning col-md-2">
-                    <div>
-                        <div class="form-outline">
-                            <input type="number" id="typeNumber" class=" border form-control form-control-lg" />
-                            <label class="form-label" for="typeNumber">Costo</label>
-                        </div>
-                            <div class="form-outline">
-                            <input type="number" id="typeNumber" class=" border form-control form-control-lg" />
-                            <label class="form-label" for="typeNumber">Descuento</label>
-                        </div> 
-                    </div> 
-                </div>
-                <div class="border border-warning col-md-5 ">
-                    <div>
-                        <div class="mb-3">
-                            <label for="formFileLg" class="form-label">Imagen:</label>
-                            <input class="form-outline form-control form-control-lg" id="formFileLg" type="file" />
+                            <select class="form-select" aria-label="Default select example" [(ngModel)]="opcionSeleccionado" (change)="capturar()">
+                                <option value="0">Selecciona una categoria</option>
+                                <option *ngFor="let dato of lista">{{dato}}</option>
+        
+                              </select>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col text-center">
-                    <button type="button" data-mdb-toggle="modal" data-mdb-target="#crearMenuModal" class="btn btn-warning btn-rounded">Confirmar Menú / Promoción</button>
-                    <div
-                    class="modal fade"
-                    id="crearMenuModal"
-                    tabindex="-1"
-                    aria-labelledby="exampleModalLabel"
-                    aria-hidden="true"
-                    >
-                    <div class="modal-dialog">
-                      <div class="modal-content">
-                        <div class="modal-header">
-                          <h5 class="modal-title" id="exampleModalLabel">¿Desea asociar agregados?</h5>
-                          <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+            <form #f="ngForm" (ngSubmit)="onRegisterMenu()" novalidate>
+
+
+                <div class="row">
+                    <div class="border align-items-center contitulo border-warning col-md-3">
+                        <div>
+                            Ingrese Nombre:
+                            <div class="form-outline">
+                                <input type="text" name="nombre" id="formControlLg" class="form-control form-control-lg" [(ngModel)]="nombre" required />
+                                <label class="form-label" for="formControlLg">...</label>
+                            </div>
                         </div>
-                        <div class="modal-body">
-                            <p>Seleccione los agregados que necesite su menú / promoción.</p>
-                            <div class="border redondo border-warning">
-                                <div>
-                                    <ul class=" list-unstyled fw-normal pb-1 small mt-1 mb-0 ">
-                                        <li class="item-list">
-                                            <input type="checkbox"
-                                            class="form-check-input"
-                                            value="">
-                                            Lechuga
-                                        </li>
-                                        <li class="item-list">
-                                            <input type="checkbox"
-                                            class="form-check-input"
-                                            value="">
-                                            Tomate
-                                        </li>
-                                    </ul>
+                    </div>
+                    <div class="border contitulo border-warning col-md-2 ">
+                        <div>
+                            Tipo:
+                            <!-- Default radio -->
+                            <div class="form-check">
+                                <input (change)="onChange()" name="promocion" [(ngModel)]="promocion" class="form-check-input" type="checkbox" id="flexRadioDefault1" />
+                                <label class="form-check-label" for="flexRadioDefault1"> Promoción </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border contitulo border-warning col-md-5">
+                        <div>
+                            Descripción:
+                            <div class="form-outline">
+                                <textarea name="descripcion" class="form-control" [(ngModel)]="descripcion" required id="textAreaExample" rows="3"></textarea>
+                                <label class="form-label" for="textAreaExample">...</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="border border-warning col-md-2">
+                        <div>
+                            <div class="form-outline">
+                                <input type="number" id="typeNumber" name="costo" class=" border form-control form-control-lg" [(ngModel)]="costo" required />
+                                <label class="form-label" for="typeNumber">Costo</label>
+                            </div>
+                            <div class="form-outline" *ngIf="isPromo">
+                                <input type="number" name="descuento" id="typeNumber" class=" border form-control form-control-lg" [(ngModel)]="descuento" />
+                                <label class="form-label" for="typeNumber">Descuento</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border border-warning col-md-5 ">
+                        <div>
+                            <div class="mb-3">
+                                <label for="formFileLg" class="form-label">Imagen:</label>
+                                <input class="form-outline form-control form-control-lg" id="formFileLg" type="file" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col text-center">
+                        <button type="submit" data-mdb-toggle="modal" data-mdb-target="#crearMenuModal" class="btn btn-warning btn-rounded">Confirmar Menú / Promoción</button>
+                    </div>
+                    <div class="modal fade" id="crearMenuModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLabel">¿Desea asociar agregados?</h5>
+                                    <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+                                </div>
+                                <div class="modal-body">
+                                    <p>Seleccione los agregados que necesite su menú / promoción.</p>
+                                    <div class="border redondo border-warning">
+                                        <div>
+                                            <ul class=" list-unstyled fw-normal pb-1 small mt-1 mb-0 ">
+                                                <li class="item-list">
+                                                    <input type="checkbox" class="form-check-input" value=""> Lechuga
+                                                </li>
+                                                <li class="item-list">
+                                                    <input type="checkbox" class="form-check-input" value=""> Tomate
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer text-center">
+                                    <button type="button" class="centrado btn btn-warning btn-rounded">Confirmar Agregados</button>
                                 </div>
                             </div>
                         </div>
-                        <div class="modal-footer text-center">
-                            <button type="button" class="centrado btn btn-warning btn-rounded">Confirmar Agregados</button>
-                        </div>
-                      </div>
                     </div>
                 </div>
-            </div>
+            </form>
         </div>
+
     </div>
 </div>
 <app-footer></app-footer>
