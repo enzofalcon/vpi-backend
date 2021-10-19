@@ -15,7 +15,7 @@ public interface IPedidoRepository extends JpaRepository<PedidoEntity, Integer> 
    Optional<PedidoEntity> findByIdPedido(Integer id);
    List<PedidoEntity> findByRestauranteOrderByIdPedidoDesc(RestauranteEntity restaurante);
    List<PedidoEntity> findByClienteOrderByIdPedidoDesc(ClienteEntity cliente);
-   List<PedidoEntity> findByRestauranteAndEstadoOrderByIdPedidoDesc(RestauranteEntity restauranteEntity, PedidoEntity.EstadoPedido estado);
+   List<PedidoEntity> findByRestauranteAndEstadoNotOrderByIdPedidoDesc(RestauranteEntity restauranteEntity, PedidoEntity.EstadoPedido estado);
 
 
 
