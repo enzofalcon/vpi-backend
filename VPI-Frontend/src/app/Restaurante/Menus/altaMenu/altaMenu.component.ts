@@ -80,6 +80,7 @@ export class AltaMenuComponent implements OnInit {
         timeOut: 3000, positionClass: 'toast-top-center'
       });
       console.log(data);
+      this.limpiarForm();
       if((this.cantMenu = parseInt(localStorage.getItem('cantMenu')))<2){
         this.cantMenu++;
         localStorage.setItem('cantMenu', this.cantMenu.toString());
@@ -118,6 +119,18 @@ export class AltaMenuComponent implements OnInit {
       this.isPromo=true;
     else
     this.isPromo=false
+  }
+
+  limpiarForm(){
+    this.restaurante = '';
+    this.nombre = '';
+    this.categoria= '';
+    this.promocion = false;
+    this.descripcion = '';
+    this.costo = 0;
+    this.descuento = 0;
+    this.imagen = '';
+    this.opcionSeleccionado = '0';
   }
   
 }

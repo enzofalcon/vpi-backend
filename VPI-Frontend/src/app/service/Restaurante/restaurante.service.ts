@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { PedidoConfirmar } from 'src/app/models/Pedido/PedidoConfirmar';
 import { PedidoDetalle } from 'src/app/models/Pedido/PedidoDetalle';
 import { environment } from 'src/environments/environment';
+import { Agregado } from '../../models/Restaurante/Agregado';
 
 @Injectable({
   providedIn: 'root'
@@ -26,4 +27,7 @@ public confirmPedido(pedidoConfirm: PedidoConfirmar): Observable<PedidoConfirmar
   return this.httpClient.post<PedidoConfirmar>(this.Base + 'restaurante/confirmarPedido/', pedidoConfirm);
 }
 
+public crearAgregado(agregado: Agregado): Observable<Agregado> {
+  return this.httpClient.post<Agregado>(this.Base + 'restaurante/altaAgregado/', agregado);
+}
 }
