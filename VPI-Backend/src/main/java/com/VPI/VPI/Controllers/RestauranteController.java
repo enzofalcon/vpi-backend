@@ -79,4 +79,9 @@ public class RestauranteController{
         restauranteService.listarReclamos(busquedaReclamoDto);
         return new ResponseEntity(HttpStatus.OK);
     }
+
+    @GetMapping("/isAbierto")
+    public Boolean isAbierto(String idRestaurante) {
+        return restauranteService.isAbierto(idRestaurante);
+    }
 }

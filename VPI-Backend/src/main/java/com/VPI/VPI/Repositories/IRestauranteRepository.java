@@ -5,7 +5,6 @@ import com.VPI.VPI.Entities.RestauranteEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import org.springframework.scheduling.support.SimpleTriggerContext;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -27,6 +26,8 @@ public interface IRestauranteRepository extends JpaRepository<RestauranteEntity,
    @Query("select c from CalificacionEntity c where c.isCliente=true and   c.restaurante_id = :restaurante")
    List<CalificacionEntity> obtenerMisCalificaciones(@Param("restaurante")String restaurante);
 
+   @Query("select r.abierto from RestauranteEntity r where r.email = :restaurante")
+   Boolean isAbierto(@Param("restaurante")String restaurante);
 
 
 

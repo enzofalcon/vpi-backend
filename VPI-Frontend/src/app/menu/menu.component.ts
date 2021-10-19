@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { TokenService } from '../service/token.service';
+import { Restaurante } from 'src/app/models/Restaurante/Restaurante';
+import { RestauranteService } from '../service/Restaurante/restaurante.service';
 
 @Component({
   selector: 'app-menu',
@@ -12,9 +14,15 @@ export class MenuComponent implements OnInit {
   isLogged = false;
   isCliente = false;
   roles : string[];
+  abierto : boolean;
+  email : string;
 
 
-  constructor(private tokenService: TokenService) { }
+  constructor(
+    private tokenService: TokenService,
+    private restauranteService: RestauranteService,
+
+    ) { }
 
   ngOnInit() {
     if(this.tokenService.getToken()){
@@ -30,6 +38,10 @@ export class MenuComponent implements OnInit {
       }
     })
 
+    if(!this.isCliente){
+      this.isAbierto();
+    }
+
     
   }
 
@@ -37,5 +49,19 @@ export class MenuComponent implements OnInit {
     this.tokenService.logOut();
     window.location.reload();
   }
+
+  isAbierto(){
+    this.email = this.tokenService.getUsername();
+    this.restauranteService.idAbierto(this.email).subscribe(
+      data => {
+        this.abierto = data;
+      },
+      err => {
+        console.log(err);
+      }
+    );
+  }
+
+  
 
 }

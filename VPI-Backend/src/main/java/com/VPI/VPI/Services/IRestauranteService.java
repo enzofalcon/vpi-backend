@@ -29,5 +29,6 @@ public interface IRestauranteService {
     void rechazarReclamo(Integer idReclamo, String motivo);
     List<PedidoDto> pedidosPendienteRestaurante(String idRestaurante);
     List<ReclamoDto> listarReclamos(BusquedaReclamoDto busquedaReclamoDto);
+    Boolean isAbierto(String idRestaurante);
 
 }

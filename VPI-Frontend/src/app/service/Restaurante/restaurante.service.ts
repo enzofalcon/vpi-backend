@@ -30,4 +30,9 @@ public confirmPedido(pedidoConfirm: PedidoConfirmar): Observable<PedidoConfirmar
 public crearAgregado(agregado: Agregado): Observable<Agregado> {
   return this.httpClient.post<Agregado>(this.Base + 'restaurante/altaAgregado/', agregado);
 }
+
+public idAbierto(email: string): Observable<boolean> {
+  return this.httpClient.get<boolean>( `${this.Base+'restaurante/isAbierto?idRestaurante='}${email}`);
+}
+
 }
