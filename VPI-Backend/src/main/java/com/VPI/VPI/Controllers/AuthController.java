@@ -100,6 +100,23 @@ public class AuthController {
         return new ResponseEntity(HttpStatus.OK);
     }
 
+    @PostMapping("/RegistroRestauranteSinFoto")
+    public ResponseEntity<?> registroRestauranteSinFoto (@RequestBody NuevoRestauranteDto restauranteDto){
+        
+        if(usuarioService.existsByEmail(restauranteDto.getEmail())){
+            return new ResponseEntity(("El email ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
+        }
+        if(restauranteService.existsByNombreRestaurante(restauranteDto.getNombreRestaurante())){
+            return new ResponseEntity(("El nombre ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
+        }
+        if(restauranteService.existsByNroHabilitacion(restauranteDto.getNroHabilitacion())){
+            return new ResponseEntity(("El numero de habilitación ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
+        }
+
+        restauranteService.createRestaurante(restauranteDto);
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
     @PostMapping("/RegistroCliente")
     public ResponseEntity<?> registroCliente (@RequestParam("file")MultipartFile file,@RequestParam("clienteDto") String clienteDto){
 
