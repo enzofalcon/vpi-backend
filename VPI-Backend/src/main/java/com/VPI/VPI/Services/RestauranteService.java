@@ -260,18 +260,18 @@ public class RestauranteService implements IRestauranteService {
         pedidoRepository.save(pedidoEntity);
         emialService.sendEmailConfirmarPedido(pedidoEntity.getClienteEmail(), tiempoE);
     }
-    public void aceptarReclamo(Integer idReclamo, String estado) {
+    public void aceptarReclamo(Integer idReclamo, String tipo) {
         Optional<ReclamoEntity> reclamoOpt = reclamoRepository.findByIdReclamo(idReclamo);
         ReclamoEntity reclamoEntity = reclamoOpt.get();
-        if(estado.equals("Reembolsado")) {
+        if(tipo.equals("Reembolso")) {
             reclamoEntity.setEstado(ReclamoEntity.EstadoReclamo.Reembolsado);
         }
-        if(estado.equals("Compensado")) {
+        if(tipo.equals("Compensacion")) {
             reclamoEntity.setEstado(ReclamoEntity.EstadoReclamo.Compensado);
         }
         reclamoRepository.save(reclamoEntity);
 
-        emialService.sendEmailAceptaReclamo(reclamoEntity.getPedido().getCliente().getEmail(), estado);
+        emialService.sendEmailAceptaReclamo(reclamoEntity.getPedido().getCliente().getEmail(), tipo);
 
 //restauranteEntity.setRol(ClienteEntity.Rol.Restaurante);
 

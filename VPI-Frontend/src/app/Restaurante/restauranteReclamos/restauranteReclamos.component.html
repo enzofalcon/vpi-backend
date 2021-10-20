@@ -3,106 +3,74 @@
 <div class="container">
     <div class="row">
         <div class="col-md-7">
-          <div class="title div-s">
-            <span>Reclamos</span>
-          </div>
-              <form class="search-container " action="//llamaswill.tumblr.com/search">
+            <div class="title div-s">
+                <span>Reclamos Pendientes</span>
+            </div>
+            <form class="search-container " action="//llamaswill.tumblr.com/search">
                 <input id="search-box" type="text" class="search-box" name="q" />
                 <label for="search-box"><span class="fas fa-search"></span></label>
                 <input type="submit" id="search-submit" />
-              </form>
+            </form>
 
-              <table class="table table-hover">
+            <table class="table table-hover">
                 <thead>
-                  <tr>
-                      <th>Id</th>
-                      <th>Estado</th>
-                      <th>Tipo</th>
-                      <th>Fecha</th>
-                      <th> </th>
-                  </tr>
-                </thead>
-                <tbody>
                     <tr>
-                        <td>Cell</td>
-                        <td>Cell</td>
-                        <td>Cell</td>
-                        <td>Cell</td>
+                        <th>Nro Reclamo</th>
+                        <th>Nro Pedido</th>
+                        <th>Fecha</th>
+                        <th>Tipo</th>
+                        <th>Comentario</th>
+                        <th> </th>
+                    </tr>
+                </thead>
+                <tbody *ngFor="let reclamo of reclamos">
+                    <tr>
+                        <td>{{reclamo.idReclamo}}</td>
+                        <td>{{reclamo.pedido}}</td>
+                        <td>{{reclamo.fecha}}</td>
+                        <td>{{reclamo.tipo}}</td>
+                        <td>{{reclamo.comentario}}</td>
                         <td>
-                          <a ><i class="fas fa-clipboard-check" data-mdb-toggle="modal"  data-mdb-target="#exampleModal"></i></a>
-                          <!-- Modal -->
-                          <div
-                          class="modal fade"
-                          id="exampleModal"
-                          tabindex="-1"
-                          aria-labelledby="exampleModalLabel"
-                          aria-hidden="true"
-                          >
-                          <div class="modal-dialog">
-                            <div class="modal-content">
-                              <div class="modal-header">
-                                <h5 class="modal-title" id="exampleModalLabel">Aceptar reclamo</h5>
-                                <i class="fas fa-times" data-mdb-dismiss="modal"></i>
-                              </div>
-                              <div class="modal-body">
-                                <h6>Se ha confirmado el reclamo por variableTipo del pedido Nro variableNumero</h6>
-                              </div>
-                            </div>
-                          </div>
-                          </div>
+                            <a><i class="fas fa-clipboard-check" (click)="aceptarReclamo(reclamo)"></i></a>
 
-                          <a><i class="fas fa-times-circle" data-mdb-toggle="modal"  data-mdb-target="#cancelModal"></i></a>
-                          <!-- Modal -->
-                          <div
-                            class="modal fade"
-                            id="cancelModal"
-                            tabindex="-1"
-                            aria-labelledby="exampleModalLabel"
-                            aria-hidden="true"
-                            >
-                            <div class="modal-dialog">
-                              <div class="modal-content">
-                                <div class="modal-header">
-                                  <h5 class="modal-title" id="exampleModalLabel">Rechazar reclamo</h5>
-                                  <i class="fas fa-times" data-mdb-dismiss="modal"></i>
-                                </div>
-                                <div class="modal-body">
-                                  <h6 style="margin-left: 20px;">Ingrese el motivo del rechazo</h6>
-                                  <div class="form-outline">
-                                    <textarea class="form-control" style="resize: none;" id="textAreaExample" rows="4"></textarea>
-                                    <label class="form-label" for="textAreaExample">Message</label>
-                                  </div>
-                                </div>
-                                <div class="modal-footer">
-                                  <button
-                                    type="button"
-                                    class="btn btn-outline-warning btn-rounded"
-                                    data-mdb-ripple-color="dark"
-                                    data-mdb-dismiss="modal"
-                                  >
+
+                            <a><i class="fas fa-times-circle" data-mdb-toggle="modal"  data-mdb-target="#cancelModal"></i></a>
+                            <!-- Modal -->
+                            <div class="modal fade" id="cancelModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="exampleModalLabel">Rechazar reclamo</h5>
+                                            <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+                                        </div>
+                                        <div class="modal-body">
+                                            <h6 style="margin-left: 20px;">Ingrese el motivo del rechazo</h6>
+                                            <div class="form-outline">
+                                                <textarea class="form-control" style="resize: none;" id="textAreaExample" rows="4"></textarea>
+                                                <label class="form-label" for="textAreaExample">Message</label>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" data-mdb-dismiss="modal">
                                     Cancelar
                                   </button>
-                                  <button type="button" class="btn btn-warning btn-rounded">Confirmar</button>
+                                            <button type="button" class="btn btn-warning btn-rounded">Confirmar</button>
+                                        </div>
+                                    </div>
                                 </div>
-                              </div>
                             </div>
-                          </div>
 
-                          <i class="fas fa-plus-circle expanded"  
-                          data-mdb-toggle="collapse"
-                          data-mdb-target="#test"
-                          aria-expanded="false"
-                          aria-controls="test"></i>
+                            <i class="fas fa-plus-circle expanded" data-mdb-toggle="collapse" data-mdb-target="#test" aria-expanded="false" aria-controls="test"></i>
                         </td>
                     </tr>
                     <tr class=" collapse" id="test">
-                      <td>
-                        <ul class=" list-unstyled fw-normal pb-1 small mt-1 mb-0 ">
-                          <li class="item-list"><b>Comentario:</b> dato</li>
-                          <li class="item-list"><b>Pago acreditado:</b> dato</li>
-                          <li class="item-list"><b>Tiempo de entrega:</b> </li>
-                          <li class="list-unstyled_li item-list"><b>Agregados:</b> </li>
-                          <!-- 
+                        <td>
+                            <ul class=" list-unstyled fw-normal pb-1 small mt-1 mb-0 ">
+                                <li class="item-list"><b>Comentario:</b> dato</li>
+                                <li class="item-list"><b>Pago acreditado:</b> dato</li>
+                                <li class="item-list"><b>Tiempo de entrega:</b> </li>
+                                <li class="list-unstyled_li item-list"><b>Agregados:</b> </li>
+                                <!-- 
                             Aca se listarían los agregados del pedido
                           <table>
                             <tr *ngFor="let item of listaAgregados">
@@ -112,34 +80,27 @@
                             </tr>
                           </table>
                         -->
-                        </ul>
-                      </td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
+                            </ul>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
                     </tr>
                 </tbody>
-              </table> 
+            </table>
         </div>
 
         <div class="col-md-4">
-          <div class="title_col_4 div-s">
-            <span>Filtros</span>
-          </div>
-          <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" > Reembolsado </button>
-          <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" > Pendiente </button>
-          <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" > Compensado </button>
-          <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" > Rechazado </button>
-          
+            <div class="title_col_4 div-s">
+                <span>Filtros</span>
+            </div>
+            <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark"> Reembolsado </button>
+            <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark"> Pendiente </button>
+            <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark"> Compensado </button>
+            <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark"> Rechazado </button>
+
         </div>
     </div>
 </div>
-<app-footer></app-footer>  
-
-
-
-
-
-
-
+<app-footer></app-footer>

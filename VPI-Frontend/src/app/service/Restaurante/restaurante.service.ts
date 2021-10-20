@@ -6,6 +6,8 @@ import { PedidoDetalle } from 'src/app/models/Pedido/PedidoDetalle';
 import { environment } from 'src/environments/environment';
 import { Agregado } from '../../models/Restaurante/Agregado';
 import { AbrirCerrar } from '../../models/Restaurante/AbrirCerrar';
+import { Reclamo } from '../../models/Reclamo/Reclamo';
+import { AceptaReclamo } from 'src/app/models/Reclamo/AceptaReclamo';
 
 @Injectable({
   providedIn: 'root'
@@ -38,6 +40,14 @@ public idAbierto(email: string): Observable<boolean> {
 
 public abrirCerrarRest(abierto: AbrirCerrar): Observable<AbrirCerrar> {
   return this.httpClient.post<AbrirCerrar>(this.Base + 'restaurante/abrirCerrar/', abierto);
+}
+
+public getReclamos(idRestaurante: string): Observable<Reclamo[]> {
+  return this.httpClient.get<Reclamo[]>( `${this.Base+'restaurante/getAllReclamos?idRestaurante='}${idRestaurante}`);
+}
+
+public aceptarReclamo(reclamo: AceptaReclamo): Observable<AceptaReclamo> {
+  return this.httpClient.post<AceptaReclamo>(this.Base + 'restaurante/aceptarReclamo/', reclamo);
 }
 
 }

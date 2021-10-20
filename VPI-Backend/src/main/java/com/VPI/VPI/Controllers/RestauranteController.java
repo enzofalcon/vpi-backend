@@ -53,8 +53,8 @@ public class RestauranteController{
         return new ResponseEntity(HttpStatus.OK);
     }
     @PostMapping("/aceptarReclamo")
-    public ResponseEntity<?> aceptarReclamo(Integer idReclamo, String estado) {
-        restauranteService.aceptarReclamo(idReclamo, estado);
+    public ResponseEntity<?> aceptarReclamo(@RequestBody AceptaReclamoDto aceptaReclamoDto) {
+        restauranteService.aceptarReclamo(aceptaReclamoDto.getIdReclamo(), aceptaReclamoDto.getTipo());
         return new ResponseEntity(HttpStatus.OK);
     }
 
