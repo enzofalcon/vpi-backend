@@ -61,6 +61,12 @@ public class RestauranteService implements IRestauranteService {
         List<PedidoDto> pedidoDtos = Arrays.asList(modelMapper.map(pedidoEntities, PedidoDto[].class));
         return pedidoDtos;
     }
+
+    private List<ReclamoDto> mapReclamoToDtos(List<ReclamoEntity> reclamoEntities)  {
+        List<ReclamoDto> reclamoDtos = Arrays.asList(modelMapper.map(reclamoEntities, ReclamoDto[].class));
+        return reclamoDtos;
+    }
+
     private List<AltaPedidoDto> mapPedidoToDtosManual(List<PedidoEntity> pedidoEntities)  {
         List<AltaPedidoDto> altaPedidoDtos = new ArrayList<>();
         for (PedidoEntity p: pedidoEntities) {
@@ -400,6 +406,16 @@ public class RestauranteService implements IRestauranteService {
     @Override
     public Boolean isAbierto(String idRestaurante) {
         return restauranteRepository.isAbierto(idRestaurante);
+    }
+
+    @Override
+    public List<ReclamoDto> listarAllReclamos(String idRestaurante) {
+        List<ReclamoDto> reclamoDtos = new ArrayList<>();
+        Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(idRestaurante);
+        RestauranteEntity restaurante = restauranteOpt.get();
+
+        reclamoDtos = mapReclamoToDtos(reclamoRepository.listReclamos(restaurante, ReclamoEntity.EstadoReclamo.Pendiente));
+        return reclamoDtos;
     }
 
 

@@ -84,4 +84,9 @@ public class RestauranteController{
     public Boolean isAbierto(String idRestaurante) {
         return restauranteService.isAbierto(idRestaurante);
     }
+
+    @GetMapping("/getAllReclamos")
+    public List<ReclamoDto> getAllReclamos(String idRestaurante) {
+        return restauranteService.listarAllReclamos(idRestaurante);
+    }
 }

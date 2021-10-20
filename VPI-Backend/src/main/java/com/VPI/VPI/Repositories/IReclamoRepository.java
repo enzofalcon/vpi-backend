@@ -2,7 +2,10 @@ package com.VPI.VPI.Repositories;
 
 import com.VPI.VPI.Entities.PedidoEntity;
 import com.VPI.VPI.Entities.ReclamoEntity;
+import com.VPI.VPI.Entities.RestauranteEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.Date;
@@ -21,6 +24,11 @@ public interface IReclamoRepository extends JpaRepository<ReclamoEntity, Integer
     //List<ReclamoEntity> findByPedidoAndEstadoCompensadoAndFechaLessThanEqualAndFechaGreaterThanEqual(PedidoEntity pedido,Date fechaHasta, Date fechaDesde);
     List<ReclamoEntity> findByEstadoEqualsAndFechaLessThanEqualAndFechaGreaterThanEqual(ReclamoEntity.EstadoReclamo estadoReclamo, Date fechaHasta,Date fechaDesde);
     List<ReclamoEntity> findByFechaLessThanEqualAndFechaGreaterThanEqual(Date fechaHasta, Date fechaDesde);
+    @Query("select r FROM ReclamoEntity r JOIN PedidoEntity p on r.pedido=p.idPedido where p.restaurante=:restaurante And r.estado=:estado")
+    List<ReclamoEntity> listReclamos(@Param("restaurante") RestauranteEntity restaurante, @Param("estado") ReclamoEntity.EstadoReclamo estado);
+
+    /* @Query("select m FROM MenuEntity m JOIN RestauranteEntity r on m.restaurante=r.email where  r.nombreRestaurante=:restaurante")
+   List<MenuEntity> menusRestaurante(@Param("restaurante")String restaurante);*/
 
 }
 
