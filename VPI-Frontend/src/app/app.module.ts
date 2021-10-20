@@ -32,6 +32,7 @@ import { RestauranteHistoricoPedidosComponent } from './Restaurante/restauranteH
 import { CrearMasMenusComponent } from './Restaurante/Menus/crearMasMenus/crearMasMenus.component';
 import { ModificarMenuComponent } from './Restaurante/Menus/modificarMenu/modificarMenu.component';
 import { ObtenerBalanceComponent } from './Restaurante/obtenerBalance/obtenerBalance.component';
+import { ClienteMisDireccionesComponent } from './Cliente/clienteMisDirecciones/clienteMisDirecciones.component';
 
 
 
@@ -60,7 +61,8 @@ import { ObtenerBalanceComponent } from './Restaurante/obtenerBalance/obtenerBal
       FooterComponent,
       CrearMasMenusComponent,
       ModificarMenuComponent,
-      ObtenerBalanceComponent
+      ObtenerBalanceComponent,
+      ClienteMisDireccionesComponent,
 
       
       

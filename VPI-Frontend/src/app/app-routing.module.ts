@@ -18,6 +18,7 @@ import { RestauranteHistoricoPedidosComponent } from './Restaurante/restauranteH
 import { CrearMasMenusComponent } from './Restaurante/Menus/crearMasMenus/crearMasMenus.component';
 import { ModificarMenuComponent } from './Restaurante/Menus/modificarMenu/modificarMenu.component';
 import { ObtenerBalanceComponent } from './Restaurante/obtenerBalance/obtenerBalance.component';
+import { ClienteMisDireccionesComponent } from './Cliente/clienteMisDirecciones/clienteMisDirecciones.component'; 
 
 
 
@@ -31,6 +32,7 @@ const routes: Routes = [
   {path: 'registro', component: RegistroComponent},
   //{path: 'misPedidos', component: ClienteMisPedidosComponent},
   //{path: 'miPedidoActual', component: ClientePedidoResumenComponent},
+  {path: 'misDirecciones', component: ClienteMisDireccionesComponent},
   {path: 'menusYPromociones', component: RestauranteMenusYPromocionesComponent},
   {path: 'changePassword/:tokenPassword', component: ChangePasswordComponent},
   {path: 'altaMenu', component: AltaMenuComponent},

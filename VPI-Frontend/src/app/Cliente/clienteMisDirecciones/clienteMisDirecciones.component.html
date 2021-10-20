@@ -1,0 +1,188 @@
+<app-menu></app-menu>
+<div class="container">
+    <div class="row">
+        <div class="col-md-7">
+            <div class="title div-s">
+                <span>Mis Direcciones</span>
+            </div>
+            <form class="search-container " action="//llamaswill.tumblr.com/search">
+                <input id="search-box" type="text" class="search-box" name="q" />
+                <label for="search-box"><span class="fas fa-search"></span></label>
+                <input type="submit" id="search-submit" />
+            </form>
+            <table class="table table-hover">
+                <tbody>
+                    <tr>
+                        <td><i class="fas fa-map-marker-alt"></i></td>
+                        <td><p>DIRECCION...</p></td>
+                        <!-- <td> </td>
+                        <td> </td> -->
+                        <td>
+                            <a data-mdb-toggle="modal" data-mdb-target="#modificarDirModal"><i class="fas fa-pen expanded"></i></a>
+                            <div class="modal fade" id="modificarDirModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="exampleModalLabel">Modificar dirección</h5>
+                                            <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <div class="col">
+                                                    <ul class="d-flex justify-content-center list-unstyled">
+                                                        <li class="item-list">
+                                                            <input type="checkbox" class="form-check-input" value=""> Principal
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <div class="col">
+                                                    <div class="form-outline">
+                                                        <input type="text" id="formControlLg" class="form-control form-control-lg" disabled/>
+                                                        <label class="form-label" for="formControlLgNombre" >Nombre</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    <div class="form-outline">
+                                                        <input type="text" id="formControlLg" class="form-control form-control-lg" />
+                                                        <label class="form-label" for="formControlLgNumero">Numero</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    <div class="form-outline">
+                                                        <input type="text" id="formControlLg" class="form-control form-control-lg" />
+                                                        <label class="form-label" for="formControlLgApto">Apto</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col">
+                                                    <div class="form-outline">
+                                                        <input type="text" id="formControlLg" class="form-control form-control-lg" />
+                                                        <label class="form-label" for="formControlLgCalle">Calle</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col">
+                                                    <div class="form-outline">
+                                                        <input type="text" id="formControlLg" class="form-control form-control-lg" />
+                                                        <label class="form-label" for="formControlLgEsquina">Esquina</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col">
+                                                    <div class="form-outline">
+                                                        <input type="text" id="formControlLg" class="form-control form-control-lg" />
+                                                        <label class="form-label" for="formControlLgBarrio">Barrio</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer text-center">
+                                            <button type="button" class="centrado btn btn-warning btn-rounded">Confirmar Dirección</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <a data-mdb-toggle="modal" data-mdb-target="#eliminarDirModal"><i class="fas fa-backspace expanded" ></i></a>
+                            <div class="modal fade" id="eliminarDirModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="exampleModalLabel">Eliminar dirección</h5>
+                                            <i class="fas fa-times " data-mdb-dismiss="modal"></i>
+                                        </div>
+                                        <div class="modal-body text-center">
+                                            <h6 class="delete-h6">Se eliminará la dirección ..Nombre de dir..</h6>
+                                        </div>
+                                        <div class="modal-footer text-center">
+                                            <button type="button" class="centrado btn btn-warning btn-rounded">Confirmar Eliminación</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-4">
+            <div class="text-center">
+                <div class="title div-s">
+                    <span>Acciones</span>
+                </div>
+                <h6>Ingresa una nueva dirección para seleccionar en tu próximo pedido</h6>
+                <div class="conteiner-btn">
+                    <div class="col text-center">
+                        <button type="submit" data-mdb-toggle="modal" data-mdb-target="#crearDirModal"  class="btn btn-outline-warning btn-rounded">
+                            Agregar Dirección</button>
+                    </div>
+                    <div class="modal fade" id="crearDirModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLabel">Agregar dirección</h5>
+                                    <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <ul class="d-flex justify-content-center list-unstyled">
+                                                <li class="item-list">
+                                                    <input type="checkbox" class="form-check-input" value=""> Principal
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col">
+                                            <div class="form-outline">
+                                                <input type="text" id="formControlLg" class="form-control form-control-lg" />
+                                                <label class="form-label" for="formControlLg">Nombre</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <div class="form-outline">
+                                                <input type="text" id="formControlLg" class="form-control form-control-lg" />
+                                                <label class="form-label" for="formControlLg">Numero</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <div class="form-outline">
+                                                <input type="text" id="formControlLg" class="form-control form-control-lg" />
+                                                <label class="form-label" for="formControlLg">Apto</label>
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="form-outline">
+                                                <input type="text" id="formControlLg" class="form-control form-control-lg" />
+                                                <label class="form-label" for="formControlLg">Calle</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="form-outline">
+                                                <input type="text" id="formControlLg" class="form-control form-control-lg" />
+                                                <label class="form-label" for="formControlLg">Esquina</label>
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="form-outline">
+                                                <input type="text" id="formControlLg" class="form-control form-control-lg" />
+                                                <label class="form-label" for="formControlLg">Barrio</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer text-center">
+                                    <button type="button" class="centrado btn btn-warning btn-rounded">Confirmar Dirección</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>        
+    </div>
+</div>
+<app-footer></app-footer>
