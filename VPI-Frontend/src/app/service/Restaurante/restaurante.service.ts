@@ -20,8 +20,8 @@ Base = environment.base;
    
 constructor( private httpClient:HttpClient) { }
 
-public getPedidos(email: string): Observable<PedidoDetalle[]> {
-  return this.httpClient.get<PedidoDetalle[]>( `${this.Base+'restaurante/getPedidos?idRestaurante='}${email}`);
+public getPedidosSinPendientes(email: string): Observable<PedidoDetalle[]> {
+  return this.httpClient.get<PedidoDetalle[]>( `${this.Base+'restaurante/getPedidosSinPendientes?idRestaurante='}${email}`);
 }
 
 public getPedidosPendientes(email: string): Observable<PedidoDetalle[]> {
@@ -53,6 +53,10 @@ public aceptarReclamo(reclamo: AceptaReclamo): Observable<AceptaReclamo> {
 
 public rechazarReclamo(reclamo: RechazaReclamo): Observable<RechazaReclamo> {
   return this.httpClient.post<RechazaReclamo>(this.Base + 'restaurante/rechazarReclamo/', reclamo);
+}
+
+public registrarPago(pago: number): Observable<number> {
+  return this.httpClient.post<number>(this.Base + 'restaurante/pagoEnEfectivo/', pago);
 }
 
 }

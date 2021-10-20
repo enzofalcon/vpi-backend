@@ -41,8 +41,8 @@ public class RestauranteController{
         return restauranteService.pedidoByRestaurante(idRestaurante);
     }
 
-    @PostMapping("/pagoEnEfectivo/{idPedido}")
-    public ResponseEntity<?> pagoEnEfectivo(@PathVariable("id")Integer idPedido) {
+    @PostMapping("/pagoEnEfectivo")
+    public ResponseEntity<?> pagoEnEfectivo(@RequestBody Integer idPedido) {
         restauranteService.pagoEnEfectivo(idPedido);
         return new ResponseEntity(HttpStatus.OK);
     }
@@ -88,5 +88,10 @@ public class RestauranteController{
     @GetMapping("/getAllReclamos")
     public List<ReclamoDto> getAllReclamos(String idRestaurante) {
         return restauranteService.listarAllReclamos(idRestaurante);
+    }
+
+    @GetMapping("/getPedidosSinPendientes")
+    public List<PedidoDto> getPedidosSinPendientes(String idRestaurante) {
+        return restauranteService.pedidosSinPendienteRestaurante(idRestaurante);
     }
 }

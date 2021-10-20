@@ -354,7 +354,7 @@ public class RestauranteService implements IRestauranteService {
     public List<PedidoDto> pedidosPendienteRestaurante(String idRestaurante) {
         Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(idRestaurante);
         RestauranteEntity restaurante = restauranteOpt.get();
-        List<PedidoEntity> pedidoEntities = pedidoRepository.findByRestauranteAndEstadoNotOrderByIdPedidoDesc(restaurante, PedidoEntity.EstadoPedido.Pendiente);
+        List<PedidoEntity> pedidoEntities = pedidoRepository.findByRestauranteAndEstadoOrderByIdPedidoDesc(restaurante, PedidoEntity.EstadoPedido.Pendiente);
         List<PedidoDto> pedidos = mapPedidoDetalleToDtos(pedidoEntities);
         return pedidos;
     }
@@ -416,6 +416,15 @@ public class RestauranteService implements IRestauranteService {
 
         reclamoDtos = mapReclamoToDtos(reclamoRepository.listReclamos(restaurante, ReclamoEntity.EstadoReclamo.Pendiente));
         return reclamoDtos;
+    }
+
+    @Override
+    public List<PedidoDto> pedidosSinPendienteRestaurante(String idRestaurante) {
+        Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(idRestaurante);
+        RestauranteEntity restaurante = restauranteOpt.get();
+        List<PedidoEntity> pedidoEntities = pedidoRepository.findByRestauranteAndEstadoNotOrderByIdPedidoDesc(restaurante, PedidoEntity.EstadoPedido.Pendiente);
+        List<PedidoDto> pedidos = mapPedidoDetalleToDtos(pedidoEntities);
+        return pedidos;
     }
 
 
