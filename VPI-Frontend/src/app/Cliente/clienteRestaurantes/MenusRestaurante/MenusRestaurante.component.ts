@@ -9,6 +9,7 @@ import { TokenService } from '../../../service/token.service';
 import { ToastrService } from 'ngx-toastr';
 import { Favorito } from '../../../models/Cliente/Favorito';
 import { Restaurante } from '../../../models/Restaurante/Restaurante';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-MenusRestaurante',
@@ -17,6 +18,7 @@ import { Restaurante } from '../../../models/Restaurante/Restaurante';
 })
 export class MenusRestauranteComponent implements OnInit {
 
+  s3Url: string = environment.s3url;
   nombreRestaurante: string;
   menus: Menu[];
   idMenu: number;

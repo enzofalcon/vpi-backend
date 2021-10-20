@@ -88,7 +88,7 @@
                     <div class="col" *ngFor="let menu of menus">
                         <div class="card border h-70 border-warning shadow-0 " style="max-width: 15rem;">
                             <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
-                                <img src="./assets/pizza2.png" height="160" alt="" loading="lazy" (click)="seleccionado(menu.idMenu,menu.nombre,menu.costo,menu.descuento)" data-mdb-toggle="modal" data-mdb-target="#exampleModal" />
+                                <img src="{{this.s3Url}}/{{menu.imagen}}" height="160" alt="" loading="lazy" (click)="seleccionado(menu.idMenu,menu.nombre,menu.costo,menu.descuento)" data-mdb-toggle="modal" data-mdb-target="#exampleModal" />
                                 <a href="#!">
 
                                 </a>

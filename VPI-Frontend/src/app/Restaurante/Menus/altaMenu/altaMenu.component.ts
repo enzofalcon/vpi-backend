@@ -23,7 +23,7 @@ export class AltaMenuComponent implements OnInit {
   costo: number;
   descuento: number;
   imagen: string;
-
+  foto: File;
   errMsj: string;
   isLogged = false;
   lista: string[]=[];
@@ -74,7 +74,11 @@ export class AltaMenuComponent implements OnInit {
   onRegisterMenu():void{
     this.nuevoMenu = new NuevoMenu(this.restaurante, this.nombre, this.categoria, this.promocion, this.descripcion,
       this.costo, this.descuento, this.imagen);
-    this.authService.altaMenu(this.nuevoMenu).subscribe(
+      const formData = new FormData();
+      formData.append('restauranteDto', JSON.stringify(this.nuevoMenu));
+      formData.append('file',this.foto);
+
+    this.authService.altaMenu(formData).subscribe(
       data=> {
       this.toastr.success('Menu creado con exito', '',{
         timeOut: 3000, positionClass: 'toast-top-center'

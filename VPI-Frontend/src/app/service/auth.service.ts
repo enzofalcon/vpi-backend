@@ -35,8 +35,8 @@ public registroRestaurante(formData: FormData): Observable<any>{
   return this.httpClient.post<any>(this.authURL + 'RegistroRestaurante', formData);
 }
 
-public altaMenu(nuevoMenu: NuevoMenu): Observable<NuevoMenu>{
-  return this.httpClient.post<NuevoMenu>(this.authURL + 'altaMenu', nuevoMenu);
+public altaMenu(formData: FormData): Observable<NuevoMenu>{
+  return this.httpClient.post<NuevoMenu>(this.authURL + 'altaMenu', formData);
 }
 
 

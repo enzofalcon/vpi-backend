@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
+import { FooterComponent } from 'src/app/footer/footer.component';
 import { NuevoMenu } from 'src/app/models/Restaurante/NuevoMenu';
 import { AuthService } from 'src/app/service/auth.service';
 import { TokenService } from 'src/app/service/token.service';
@@ -22,7 +23,7 @@ export class CrearMasMenusComponent implements OnInit {
   costo: number;
   descuento: number;
   imagen: string;
-
+  foto: File;
   errMsj: string;
   isLogged = false;
   lista: string[]=[];
@@ -67,7 +68,10 @@ export class CrearMasMenusComponent implements OnInit {
     this.restaurante = this.tokenService.getUsername();
     this.nuevoMenu = new NuevoMenu(this.restaurante, this.nombre, this.categoria, this.promocion, this.descripcion,
       this.costo, this.descuento, this.imagen);
-    this.authService.altaMenu(this.nuevoMenu).subscribe(
+      const formData = new FormData();
+      formData.append('restauranteDto', JSON.stringify(this.nuevoMenu));
+      formData.append('file',this.foto);
+    this.authService.altaMenu(formData).subscribe(
       data=> {
       this.toastr.success('Menu creado con exito', '',{
         timeOut: 3000, positionClass: 'toast-top-center'
