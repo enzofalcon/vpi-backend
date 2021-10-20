@@ -101,7 +101,7 @@
             <div class="col" *ngFor="let restaurante of restaurantes">
                 <div class="card border h-70 border-warning shadow-0 " style="max-width: 18rem;">
                     <div class="bg-image hover-overlay ripple" data-mdb-ripple-color="light">
-                        <img src="./assets/burguerKing.png" height="200" alt="" loading="lazy" />
+                        <img src="{{this.s3Url}}/{{restaurante.foto}}" height="200" alt="" loading="lazy" />
 
                         <a href="#!">
                             <div class="mask" style="background-color: rgba(251, 251, 251, 0.15);"></div>
