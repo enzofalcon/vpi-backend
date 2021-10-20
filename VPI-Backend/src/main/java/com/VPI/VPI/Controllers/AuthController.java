@@ -232,8 +232,8 @@ public class AuthController {
 
     }
 
-    @PostMapping("/altaMenu")
-    public ResponseEntity<?> altaMenu (@RequestBody NuevoMenuDto menuDto, BindingResult bindingResult){
+    @PostMapping("/altaMenuSinFoto")
+    public ResponseEntity<?> altaMenuSinFoto (@RequestBody NuevoMenuDto menuDto, BindingResult bindingResult){
         if(bindingResult.hasErrors())
             return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
 
@@ -244,7 +244,31 @@ public class AuthController {
         restauranteService.createMenu(menuDto, idRestaurante);
         return new ResponseEntity(HttpStatus.OK);
     }
+    @PostMapping("/altaMenu")
+    public ResponseEntity<?> altaMenu (@RequestParam("file")MultipartFile file,@RequestParam("menuDto") String menuDto){
 
+        NuevoMenuDto menu = new NuevoMenuDto();
+        try {
+            menu = new ObjectMapper().readValue(menuDto, NuevoMenuDto.class);
+        } catch (JsonMappingException e) {
+            e.printStackTrace();
+        } catch (JsonGenerationException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        if(restauranteService.existsMenu(menu.getNombre(),menu.getRestaurante())){
+            return new ResponseEntity(("El menu ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
+        }
+
+        String urlFoto = awss3Service.uploadFile(file);
+        menu.setImagen(urlFoto);
+
+        String idRestaurante = menu.getRestaurante();
+        restauranteService.createMenu(menu, idRestaurante);
+        return new ResponseEntity(HttpStatus.OK);
+    }
 
 
 
