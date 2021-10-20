@@ -4,6 +4,7 @@ import { RestauranteService } from '../../service/Restaurante/restaurante.servic
 import { ToastrService } from 'ngx-toastr';
 import { Reclamo } from 'src/app/models/Reclamo/Reclamo';
 import { AceptaReclamo } from '../../models/Reclamo/AceptaReclamo';
+import { RechazaReclamo } from '../../models/Reclamo/RechazaReclamo copy';
 
 @Component({
   selector: 'app-restauranteReclamos',
@@ -16,6 +17,8 @@ export class RestauranteReclamosComponent implements OnInit {
   reclamos: Reclamo[] = [];
   reclamoSeleccionado: Reclamo;
   aceptReclamo: AceptaReclamo;
+  comentario: string;
+  rechazaReclamo: RechazaReclamo;
 
   constructor(
     private tokenService: TokenService,
@@ -67,5 +70,27 @@ export class RestauranteReclamosComponent implements OnInit {
         }
       );
     }
+
+
+    rechazarReclamo(reclamo: Reclamo){
+      this.reclamoSeleccionado = reclamo;
+      this.rechazaReclamo = new RechazaReclamo( this.reclamoSeleccionado.idReclamo, this.comentario);
+            
+      this.restauranteService.rechazarReclamo(this.rechazaReclamo).subscribe(
+        data=> {
+          this.toastr.success('Reclamo rechazado con exito', '',{
+            timeOut: 3000, positionClass: 'toast-top-center'
+          });
+          console.log(data);
+          this.listarReclamos();
+          },
+          err=>{
+              this.toastr.error( 'error', '',{
+              timeOut: 3000, positionClass: 'toast-top-center',
+            });
+           console.log(err);
+          }
+        );
+      }
 
 }

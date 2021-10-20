@@ -8,6 +8,7 @@ import { Agregado } from '../../models/Restaurante/Agregado';
 import { AbrirCerrar } from '../../models/Restaurante/AbrirCerrar';
 import { Reclamo } from '../../models/Reclamo/Reclamo';
 import { AceptaReclamo } from 'src/app/models/Reclamo/AceptaReclamo';
+import { RechazaReclamo } from '../../models/Reclamo/RechazaReclamo copy';
 
 @Injectable({
   providedIn: 'root'
@@ -48,6 +49,10 @@ public getReclamos(idRestaurante: string): Observable<Reclamo[]> {
 
 public aceptarReclamo(reclamo: AceptaReclamo): Observable<AceptaReclamo> {
   return this.httpClient.post<AceptaReclamo>(this.Base + 'restaurante/aceptarReclamo/', reclamo);
+}
+
+public rechazarReclamo(reclamo: RechazaReclamo): Observable<RechazaReclamo> {
+  return this.httpClient.post<RechazaReclamo>(this.Base + 'restaurante/rechazarReclamo/', reclamo);
 }
 
 }
