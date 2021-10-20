@@ -23,6 +23,7 @@ public class RestauranteDto {
     private String foto;
     private Integer precioEnvio;
     private String horario;
+    private Boolean confirmado;
 
     public String getEmail() {
         return email;
@@ -111,5 +112,13 @@ public class RestauranteDto {
 
     public void setHorario(String horario) {
         this.horario = horario;
+    }
+
+    public Boolean getConfirmado() {
+        return confirmado;
+    }
+
+    public void setConfirmado(Boolean confirmado) {
+        this.confirmado = confirmado;
     }
 }
