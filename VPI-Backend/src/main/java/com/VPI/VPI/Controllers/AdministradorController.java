@@ -36,7 +36,7 @@ public class AdministradorController {
         this.adminService.aprobarRestarurante(id);
     }
 
-    @PostMapping("/rechazarRestaurante")
+    @PostMapping("rechazarRestaurante")
     public ResponseEntity<?> rechazarRestaurante (@Valid @RequestBody RechazoBloqueoDTO rechazoDto, BindingResult bindingResult){
         if(bindingResult.hasErrors())
             return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
