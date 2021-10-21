@@ -23,7 +23,8 @@ public interface IClienteRepository extends JpaRepository<ClienteEntity, String>
    List<CalificacionEntity> obtenerMisCalificaciones(@Param("cliente")String cliente);
    Boolean existsByEmailAndRestaurantes(String email, RestauranteEntity restaurante);
 
-
+   List<ClienteEntity> findByBloqueadoTrue();
+   List<ClienteEntity> findByBloqueadoFalse();
 
 
 

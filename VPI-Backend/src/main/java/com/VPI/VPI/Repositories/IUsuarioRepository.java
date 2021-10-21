@@ -14,6 +14,7 @@ public interface IUsuarioRepository extends JpaRepository<UsuarioEntity, String>
    Optional<UsuarioEntity> findByPasswordTemporal(String passwordTemporal);
 
 
+
 }
 
 

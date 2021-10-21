@@ -2,24 +2,24 @@ package com.VPI.VPI.Dtos;
 
 public class BusquedaUsuarioDto {
 
-    private Boolean TipoCliente;
-    private Boolean Bloqueado;
+    private Boolean tipoCliente;
+    private Boolean bloqueado;
     private String textoBusqueda;
 
     public Boolean getTipoCliente() {
-        return TipoCliente;
+        return tipoCliente;
     }
 
     public void setTipoCliente(Boolean tipoCliente) {
-        TipoCliente = tipoCliente;
+        this.tipoCliente = tipoCliente;
     }
 
     public Boolean getBloqueado() {
-        return Bloqueado;
+        return bloqueado;
     }
 
     public void setBloqueado(Boolean bloqueado) {
-        Bloqueado = bloqueado;
+        this.bloqueado = bloqueado;
     }
 
     public String getTextoBusqueda() {
