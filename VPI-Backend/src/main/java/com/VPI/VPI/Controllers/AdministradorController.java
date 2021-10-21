@@ -31,8 +31,8 @@ public class AdministradorController {
     @Autowired
     IUsuarioService usuarioService;
 
-    @PostMapping("aprobarRestaurante/{id}")
-    public void aprobarRestaurante(@PathVariable("id") String id){
+    @PostMapping("aprobarRestaurante")
+    public void aprobarRestaurante(@RequestBody String id){
         this.adminService.aprobarRestarurante(id);
     }
 
