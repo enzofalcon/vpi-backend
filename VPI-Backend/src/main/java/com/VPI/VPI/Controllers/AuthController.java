@@ -10,6 +10,7 @@ import com.fasterxml.jackson.core.JsonGenerationException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.annotations.Api;
+import org.apache.tomcat.util.http.fileupload.FileUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -26,6 +27,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.security.Principal;
 import java.util.Optional;
@@ -71,7 +74,7 @@ public class AuthController {
     }
 
     @PostMapping("/RegistroRestaurante")
-    public ResponseEntity<?> registroRestaurante (@RequestParam("file")MultipartFile file,@RequestParam("restauranteDto") String restauranteDto){
+    public ResponseEntity<?> registroRestaurante (@RequestParam("file")MultipartFile file,@RequestParam("restauranteDto") String restauranteDto) throws IOException {
 
         NuevoRestauranteDto res = new NuevoRestauranteDto();
         try {
@@ -97,6 +100,8 @@ public class AuthController {
         String urlFoto = awss3Service.uploadFile(file);
         res.setUrlFoto(urlFoto);
         restauranteService.createRestaurante(res);
+        File tempFile = convertMultiPartToFile(file);
+        tempFile.delete();
         return new ResponseEntity(HttpStatus.OK);
     }
 
@@ -118,7 +123,7 @@ public class AuthController {
     }
 
     @PostMapping("/RegistroCliente")
-    public ResponseEntity<?> registroCliente (@RequestParam("file")MultipartFile file,@RequestParam("clienteDto") String clienteDto){
+    public ResponseEntity<?> registroCliente (@RequestParam("file")MultipartFile file,@RequestParam("clienteDto") String clienteDto) throws IOException {
 
         NuevoClienteDto cli = new NuevoClienteDto();
         try {
@@ -138,6 +143,8 @@ public class AuthController {
         cli.setUrlFoto(urlFoto);
 
         clienteService.createCliente(cli);
+        File tempFile = convertMultiPartToFile(file);
+        tempFile.delete();
         return new ResponseEntity(HttpStatus.OK);
     }
 
@@ -245,7 +252,7 @@ public class AuthController {
         return new ResponseEntity(HttpStatus.OK);
     }
     @PostMapping("/altaMenu")
-    public ResponseEntity<?> altaMenu (@RequestParam("file")MultipartFile file,@RequestParam("menuDto") String menuDto){
+    public ResponseEntity<?> altaMenu (@RequestParam("file")MultipartFile file,@RequestParam("menuDto") String menuDto) throws IOException {
 
         NuevoMenuDto menu = new NuevoMenuDto();
         try {
@@ -267,7 +274,17 @@ public class AuthController {
 
         String idRestaurante = menu.getRestaurante();
         restauranteService.createMenu(menu, idRestaurante);
+        File tempFile = convertMultiPartToFile(file);
+        tempFile.delete();
         return new ResponseEntity(HttpStatus.OK);
+    }
+
+    public static File convertMultiPartToFile(MultipartFile file) throws IOException {
+        File convFile = new File(file.getOriginalFilename());
+        FileOutputStream fos = new FileOutputStream(convFile);
+        fos.write(file.getBytes());
+        fos.close();
+        return convFile;
     }
 
 
