@@ -1,8 +1,10 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 
+
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { StarComponent } from './Cliente/clienteRestaurantes/MenusRestaurante/star/star.component';
 
 
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
@@ -63,6 +65,7 @@ import { ClienteMisDireccionesComponent } from './Cliente/clienteMisDirecciones/
       ModificarMenuComponent,
       ObtenerBalanceComponent,
       ClienteMisDireccionesComponent,
+      StarComponent
 
       
       
