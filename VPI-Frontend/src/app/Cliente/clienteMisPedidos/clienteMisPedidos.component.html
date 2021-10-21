@@ -2,10 +2,20 @@
 
 <div class="container">
     <div class="row">
-        <div class="col-md-7">
+        <div class="col-md-11">
             <div class="title div-s">
                 <span>Mis Pedidos</span>
             </div>
+            <nav class="navbar">
+
+                <div class="container-fluid">
+                    <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('Entregado')"> Entregados </button>
+                    <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('Pendiente')"> Pendientes </button>
+                    <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('Confirmado')"> Confirmados </button>
+                    <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('Rechazado')"> Rechazados </button>
+                    <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('none')"> Todos </button>
+                </div>
+            </nav>
             <table class="table table-hover">
                 <thead>
                     <tr>
@@ -18,7 +28,7 @@
                 </thead>
                 <tbody *ngFor="let pedido of pedidos">
                     <!-- <ng-container *ngFor="let group of groups"> -->
-                    <tr>
+                    <tr *ngIf= "getFiltro() === 'none'">
                         <td>{{pedido.idPedido}}</td>
                         <td>{{pedido.estado}}</td>
                         <td>$ {{pedido.precioTotal}}</td>
@@ -26,42 +36,93 @@
                         <td>
                             <!-- aca debe dirigirse a realizar reclamo-->
                             <a href="/misPedidos"><i class="fas fa-bookmark"></i></a>
-                            <i class="fas fa-plus-circle expanded" data-mdb-toggle="collapse" data-mdb-target="#test" aria-expanded="false" aria-controls="test"></i>
+                            <i class="fas fa-plus-circle expanded" data-mdb-toggle="modal" data-mdb-target="#detallesPedido"></i>
+                            <!-- Modal -->
+                            <div class="modal fade" id="detallesPedido" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="exampleModalLabel">Información del pedido</h5>
+                                            <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+                                        </div>
+                                        <div class="modal-body">
+                                            <h6>Detalles del pedido</h6>
+                                            <ul class=" list-unstyled fw-normal pb-1 small mt-1 mb-0 ">
+                                                <li class="item-list"><b>Comentario:</b> {{pedido.comentario}}</li>
+                                                <li *ngIf="pedido.pagoAcreditado" class="item-list"><b>Pago:</b> Acreditado</li>
+                                                <li *ngIf="!pedido.pagoAcreditado" class="item-list"><b>Pago:</b> Pendiente</li>
+                                                <li class="item-list"><b>Tiempo de entrega:</b> {{pedido.tiempoE}}</li>
+                                                <li class="list-unstyled_li item-list"><b>Items:</b> </li>
+                                                <!-- 
+                                              Aca se listarían los agregados del pedido-->
+                                                <table>
+                                                    <tr *ngFor="let item of pedido.items">
+                                                        <td>
+                                                            {{item.nombre}}
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                    
+                                            </ul>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" data-mdb-dismiss="modal"> Cerrar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </td>
                     </tr>
-                    <tr class="collapse" id="test">
-                        <ul class=" list-unstyled fw-normal pb-1 small mt-1 mb-0 ">
-                            <li class="item-list"><b>Comentario:</b> {{pedido.comentario}}</li>
-                            <li *ngIf="pedido.pagoAcreditado" class="item-list"><b>Pago:</b> Acreditado</li>
-                            <li *ngIf="!pedido.pagoAcreditado" class="item-list"><b>Pago:</b> Pendiente</li>
-                            <li class="item-list"><b>Tiempo de entrega:</b> {{pedido.tiempoE}}</li>
-                            <li class="list-unstyled_li item-list"><b>Items:</b> </li>
-                            <!-- 
-                          Aca se listarían los agregados del pedido-->
-                            <table>
-                                <tr *ngFor="let item of pedido.items">
-                                    <td>
-                                        {{item.nombre}}
-                                    </td>
-                                </tr>
-                            </table>
+                    <tr *ngIf= "pedido.estado === getFiltro() && getFiltro() != 'none' ">
+                        <td>{{pedido.idPedido}}</td>
+                        <td>{{pedido.estado}}</td>
+                        <td>$ {{pedido.precioTotal}}</td>
+                        <td>{{pedido.fecha}}</td>
+                        <td>
+                            <!-- aca debe dirigirse a realizar reclamo-->
+                            <a href="/misPedidos"><i class="fas fa-bookmark"></i></a>
+                            <i class="fas fa-plus-circle expanded" data-mdb-toggle="modal" data-mdb-target="#detallesPedido"></i>
+                            <!-- Modal -->
+                            <div class="modal fade" id="detallesPedido" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="exampleModalLabel">Información del pedido</h5>
+                                            <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+                                        </div>
+                                        <div class="modal-body">
+                                            <h6>Detalles del pedido</h6>
+                                            <ul class=" list-unstyled fw-normal pb-1 small mt-1 mb-0 ">
+                                                <li class="item-list"><b>Comentario:</b> {{pedido.comentario}}</li>
+                                                <li *ngIf="pedido.pagoAcreditado" class="item-list"><b>Pago:</b> Acreditado</li>
+                                                <li *ngIf="!pedido.pagoAcreditado" class="item-list"><b>Pago:</b> Pendiente</li>
+                                                <li class="item-list"><b>Tiempo de entrega:</b> {{pedido.tiempoE}}</li>
+                                                <li class="list-unstyled_li item-list"><b>Items:</b> </li>
+                                                <!-- 
+                                              Aca se listarían los agregados del pedido-->
+                                                <table>
+                                                    <tr *ngFor="let item of pedido.items">
+                                                        <td>
+                                                            {{item.nombre}}
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </ul>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" data-mdb-dismiss="modal"> Cerrar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="collapse" >
 
-                        </ul>
                     </tr>
                 </tbody>
                 <!-- </ng-container> -->
             </table>
-        </div>
-
-        <div class="col-md-4">
-            <div class="title_col_4 div-s">
-                <span>Filtros</span>
-            </div>
-            <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark"> Entregado </button>
-            <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark"> Pendiente </button>
-            <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark"> Confirmado </button>
-            <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark"> Rechazado </button>
-
         </div>
     </div>
 </div>

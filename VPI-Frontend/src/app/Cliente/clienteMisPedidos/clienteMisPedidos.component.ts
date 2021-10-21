@@ -23,9 +23,12 @@ export class ClienteMisPedidosComponent implements OnInit {
   email: string;
   pedidos: PedidoDetalle[] = [];
   pago: string;
+  filtro: string;
 
   ngOnInit() {
     this.cargarPedidos();
+    this.filtro = 'none'
+    console.log(this.filtro)
   }
 
   cargarPedidos() {
@@ -39,6 +42,16 @@ export class ClienteMisPedidosComponent implements OnInit {
         console.log(err);
       }
     );
+  }
+
+  setFiltro(filtro: string){
+    this.filtro = filtro;
+    console.log('set' + this.filtro)
+  }
+
+  getFiltro(){
+    console.log('get' + this.filtro)
+    return this.filtro;
   }
 
 }

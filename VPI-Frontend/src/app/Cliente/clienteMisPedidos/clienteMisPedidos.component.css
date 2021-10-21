@@ -1,11 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300&family=Roboto:wght@100&display=swap');
-.col-md-7 {
+.col-md-11 {
     background-color: #ffff;
     margin-top: 35px;
     height: 600px;
     padding: 50px;
     border-radius: 30px;
-    overflow: auto;
+    overflow-y: scroll;
 }
 
 .title {
@@ -27,16 +27,6 @@
     color: #ffff;
     font-size: 15px;
 }
-
-.col-md-4 {
-    background-color: #ffff;
-    margin-top: 35px;
-    margin-left: 90px;
-    height: 250px;
-    padding: 50px;
-    border-radius: 30px;
-}
-
 .title_col_4 {
     background-color: #fdcc46;
     height: 50px;
@@ -107,4 +97,36 @@
 
 .container {
     margin-bottom: 40px;
+}
+.modal-content{
+    margin-top: 30vh;
+    border-radius: 30px;
+}
+.form-outline{
+    margin: 20px 15px;
+}
+.modal-header{
+    background-color: #ecb725;
+    color: #ffff;
+    border-radius: 30px;
+    margin: -20px -20px;
+    width: 350px;
+    height: 55px;
+}
+.modal-body{
+    margin: 30px 50px 0 50px;
+}
+.modal-title{
+    margin-left: 20px;
+}
+td{
+    font-size: 18px;
+}
+.row{
+    display: flex;
+    justify-content: center;
+}
+.navbar{
+    background-color: rgba(34, 51, 34, 0);
+    box-shadow: none;
 }
