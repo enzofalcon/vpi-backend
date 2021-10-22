@@ -71,9 +71,10 @@
           <input type="text"  name="descuento" id="descuento" class="form-control" [(ngModel)]="descuento" />
         </div>
 
-        <div class="mb-3">
-          <label for="formFileLg" class="form-label">Imagen</label>
-          <input class="form-control form-control-lg" id="formFileLg" type="file" />
+        <div class="mb-1">
+          <label for="formFileLg" class="form-label">Imagen del menu</label>
+          <input type="file" #file placeholder="Subir foto" (change)="subirIcono(file.files)"/>
+          
         </div>
         <button type="submit" class="btn btn-primary btn-block mb-3" style="background-color: #FFA900;" >Crear Menu</button>
     </form>

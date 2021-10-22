@@ -8,8 +8,6 @@ export class NuevoMenu {
     costo: number;
     descuento: number;
     imagen: string;
-    
-    
 
     constructor(restaurante: string, nombre: string, categoria: string, promocion: boolean,
         descripcion: string, costo: number, descuento: number, imagen: string)
