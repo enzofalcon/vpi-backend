@@ -10,6 +10,7 @@ import { Pedido } from 'src/app/models/Pedido/Pedido';
 import { PedidoDetalle } from 'src/app/models/Pedido/PedidoDetalle';
 import { Favorito } from '../../models/Cliente/Favorito';
 import { PedidoConfirmar } from '../../models/Pedido/PedidoConfirmar';
+import { Reclamo } from 'src/app/models/Reclamo/Reclamo';
 
 
 @Injectable({
@@ -62,6 +63,9 @@ public postIsFavorito(favorito: Favorito): Observable<boolean> {
   return this.httpClient.post<boolean>(this.Base + 'cliente/IsFavorito', favorito);
 }
 
+public realizarReclamo(reclamo: Reclamo): Observable<Reclamo> {
+  return this.httpClient.post<Reclamo>(this.Base + 'altaReclamo', reclamo);
+}
 public registrarDireccion(direccion: Direccion): Observable<Direccion> {
   return this.httpClient.post<Direccion>(this.Base + 'cliente/agregarDireccion', direccion);
 }

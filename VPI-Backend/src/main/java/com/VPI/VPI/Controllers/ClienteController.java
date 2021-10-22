@@ -65,7 +65,7 @@ public class ClienteController {
         return clienteService.agragadosByMenu(idMenu);
     }
 
-    @PostMapping("/altaReclamo")
+    @PostMapping("altaReclamo")
     public ResponseEntity<?> altaReclamo ( @RequestBody ReclamoDto reclamoDto){
         clienteService.altaReclamo(reclamoDto);
         return new ResponseEntity(HttpStatus.OK);

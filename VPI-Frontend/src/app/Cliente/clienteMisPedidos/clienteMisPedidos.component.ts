@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
+import { Reclamo } from 'src/app/models/Reclamo/Reclamo';
 import { ClienteService } from 'src/app/service/Cliente/cliente.service';
 import { TokenService } from 'src/app/service/token.service';
 import { Pedido } from '../../models/Pedido/Pedido';
@@ -24,6 +25,12 @@ export class ClienteMisPedidosComponent implements OnInit {
   pedidos: PedidoDetalle[] = [];
   pago: string;
   filtro: string;
+  seleccionado: string = "";
+  capturado: string;
+  comentario: string = "";
+  reclamo: Reclamo;
+  idPedidoSeleccionado: number;
+
 
   ngOnInit() {
     this.cargarPedidos();
@@ -53,5 +60,20 @@ export class ClienteMisPedidosComponent implements OnInit {
     console.log('get' + this.filtro)
     return this.filtro;
   }
+
+  realizarReclamo(){
+    this.reclamo = new Reclamo(0,this.idPedidoSeleccionado,"",this.seleccionado,this.comentario,new Date());  
+    this.clienteService.realizarReclamo(this.reclamo).subscribe(
+      data=> {
+        
+        }
+      );
+    }
+
+    seleccionPedido(pedido: Pedido){
+      this.idPedidoSeleccionado = pedido.idPedido;
+    }
+
+
 
 }
