@@ -64,7 +64,7 @@ public postIsFavorito(favorito: Favorito): Observable<boolean> {
 }
 
 public realizarReclamo(reclamo: Reclamo): Observable<Reclamo> {
-  return this.httpClient.post<Reclamo>(this.Base + 'altaReclamo', reclamo);
+  return this.httpClient.post<Reclamo>(this.Base + 'cliente/altaReclamo', reclamo);
 }
 public registrarDireccion(direccion: Direccion): Observable<Direccion> {
   return this.httpClient.post<Direccion>(this.Base + 'cliente/agregarDireccion', direccion);
