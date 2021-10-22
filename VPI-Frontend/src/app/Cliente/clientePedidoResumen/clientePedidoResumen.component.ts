@@ -8,6 +8,7 @@ import { Direccion } from '../../models/Cliente/Direccion';
 import { Pedido } from '../../models/Pedido/Pedido';
 import { Email } from '../../models/usuario/email';
 import { ToastrService } from 'ngx-toastr';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-clientePedidoResumen',
@@ -16,6 +17,7 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class ClientePedidoResumenComponent implements OnInit {
 
+  s3Url: string = environment.s3url;
   constructor(
     private router: Router,
     private activatedRoute : ActivatedRoute,
@@ -39,6 +41,7 @@ export class ClientePedidoResumenComponent implements OnInit {
   email: string;
   pagoAcreditado: boolean;
   comentario: string;
+  fotoRestaurante: string;
 
 
   ngOnInit() {
@@ -58,6 +61,7 @@ export class ClientePedidoResumenComponent implements OnInit {
       data => {
         this.restaurante = data;
         this.precioEnvio = this.restaurante.precioEnvio;
+        this.fotoRestaurante = this.restaurante.foto;
         var cm = 0;
     for(let i in this.itemArray){
       cm = this.itemArray[i].precio;
