@@ -46,12 +46,12 @@
                                             <h5 class="modal-title" id="exampleModalLabel">Modificar dirección</h5>
                                             <i class="fas fa-times" data-mdb-dismiss="modal"></i>
                                         </div>
-                                        <div class="modal-body" *ngIf="!onlyRead">
+                                        <div class="modal-body">
                                             <div class="row">
-                                                <div class="col" *ngIf="!onlyRead">
+                                                <div class="col">
                                                     <ul class="d-flex justify-content-center list-unstyled">
                                                         <li class="item-list">
-                                                            <input *ngIf="!onlyRead" type="checkbox" class="form-check-input" value=""> Principal
+                                                            <input type="checkbox" class="form-check-input" value=""> Principal
                                                         </li>
                                                     </ul>
                                                 </div>
@@ -149,7 +149,7 @@
                                         <div class="row">
                                             <div class="col">
                                                 <ul class="d-flex justify-content-center list-unstyled">
-                                                    <li class="item-list">
+                                                    <li class="item-list" *ngIf="onlyRead">
                                                         <input type="checkbox" class="form-check-input" [(ngModel)]="principal" data-md-icheck (change)="capturarPrincipal($event)"> Principal
                                                     </li>
                                                 </ul>

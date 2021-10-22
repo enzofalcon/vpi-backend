@@ -24,9 +24,9 @@ export class ClienteMisDireccionesComponent implements OnInit {
   barrio: string; 
   direccion: Direccion;
   principal: boolean;
-  marked = false;
+  marked: boolean = false;
   cantDir: number;
-  onlyRead = false;
+  onlyRead: boolean = false;
    
 
   constructor(
@@ -75,6 +75,9 @@ export class ClienteMisDireccionesComponent implements OnInit {
 
   registrarDireccion(){
     this.email = this.tokenService.getUsername();
+    if(!this.onlyRead){
+      this.principal = true;
+    }
     this.direccion = new Direccion(this.email, this.nombre, this.principal, this.calle, this.esquina, this.numero, this.apto,
       this.barrio);
       this.clienteService.registrarDireccion(this.direccion).subscribe(
@@ -107,9 +110,9 @@ export class ClienteMisDireccionesComponent implements OnInit {
     this.clienteService.getCantDirecciones(this.email).subscribe(
         data => {
           this.cantDir = data;
-          if(this.cantDir == 0){
+          if(this.cantDir > 0){
             this.onlyRead = true;
-          }     
+          }    
             
         },
         err => {
