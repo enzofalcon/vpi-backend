@@ -54,6 +54,7 @@ export class MenusRestauranteComponent implements OnInit {
   stars = [1, 2, 3, 4, 5];
   rating = 0;
   hoverState = 0;
+  fotoMenu: string;
   
   
   
@@ -112,8 +113,9 @@ cargarMenus(): void {
   );
 }
 
-seleccionado(idMenu: number,nombre: string, costo:number, descuento:number):void{
-  this.limpiarForm(); 
+seleccionado(idMenu: number,nombre: string, costo:number, descuento:number,fotoMenu:string):void{
+  this.limpiarForm();
+  this.fotoMenu = fotoMenu; 
   this.idMenu = idMenu;
   this.nombre = nombre;
   this.costoSinCantidad = costo-(costo*descuento)/100;
