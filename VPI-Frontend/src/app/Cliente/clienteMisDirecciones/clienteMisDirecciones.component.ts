@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { ClienteService } from 'src/app/service/Cliente/cliente.service';
 import { TokenService } from 'src/app/service/token.service';
@@ -24,17 +25,23 @@ export class ClienteMisDireccionesComponent implements OnInit {
   direccion: Direccion;
   principal: boolean;
   marked = false;
+  cantDir: number;
+  onlyRead = false;
    
 
   constructor(
     private clienteService: ClienteService,
     private tokenService: TokenService,
     private toastr : ToastrService, 
+    private router : Router,
   ) { }
 
   ngOnInit() {
     this.cargarDirecciones();
     this.principal = false;
+    this.cantDirecciones();
+   
+    
 
   }
 
@@ -76,8 +83,12 @@ export class ClienteMisDireccionesComponent implements OnInit {
             timeOut: 3000, positionClass: 'toast-top-center'
           });
           console.log(data);
-            //this.router.navigate(['/misPedidos']);
             this.cargarDirecciones();
+            if(this.cantDir == 0 ){
+              this.router.navigate(['/clienteRestaurante']);
+            } 
+           
+            
           },
           err=>{
               this.toastr.error( 'error', '',{
@@ -87,5 +98,26 @@ export class ClienteMisDireccionesComponent implements OnInit {
           }
         );
         this.limpiarForm();
-      }
+        
+       
+  }
+
+  cantDirecciones(){
+    this.email = this.tokenService.getUsername();
+    this.clienteService.getCantDirecciones(this.email).subscribe(
+        data => {
+          this.cantDir = data;
+          if(this.cantDir == 0){
+            this.onlyRead = true;
+          }     
+            
+        },
+        err => {
+          console.log(err);
+        }
+      );
+      
+
     }
+    
+}

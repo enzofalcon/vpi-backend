@@ -46,12 +46,12 @@
                                             <h5 class="modal-title" id="exampleModalLabel">Modificar dirección</h5>
                                             <i class="fas fa-times" data-mdb-dismiss="modal"></i>
                                         </div>
-                                        <div class="modal-body">
+                                        <div class="modal-body" *ngIf="!onlyRead">
                                             <div class="row">
-                                                <div class="col">
+                                                <div class="col" *ngIf="!onlyRead">
                                                     <ul class="d-flex justify-content-center list-unstyled">
                                                         <li class="item-list">
-                                                            <input type="checkbox" class="form-check-input" value=""> Principal
+                                                            <input *ngIf="!onlyRead" type="checkbox" class="form-check-input" value=""> Principal
                                                         </li>
                                                     </ul>
                                                 </div>
@@ -134,7 +134,7 @@
                 <h6>Ingresa una nueva dirección para seleccionar en tu próximo pedido</h6>
                 <div class="conteiner-btn">
                     <div class="col text-center">
-                        <button type="submit" data-mdb-toggle="modal" data-mdb-target="#crearDirModal" class="btn btn-outline-warning btn-rounded">
+                        <button type="submit" (change)="cantDirecciones()" data-mdb-toggle="modal" data-mdb-target="#crearDirModal" class="btn btn-outline-warning btn-rounded">
                             Agregar Dirección</button>
                     </div>
                     <div class="modal fade" id="crearDirModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">

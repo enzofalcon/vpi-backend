@@ -7,6 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import { Email } from 'src/app/models/usuario/email';
 import { EmailPasswordService } from 'src/app/service/email-password.service';
 import { ClienteService } from '../../service/Cliente/cliente.service';
+import { equal } from 'assert';
 
 
 
@@ -25,6 +26,7 @@ export class LoginComponent implements OnInit {
   errMsj: string;
   resetearPass = false;
   dto: Email;
+  isCliente: boolean = false;
   
 
   constructor(
@@ -44,6 +46,13 @@ export class LoginComponent implements OnInit {
     }
   }
 
+  /**  this.roles = this.tokenService.getAuthorities();
+    this.roles.forEach( rol=>{
+      if(rol === 'Cliente'){
+        this.isCliente = true; 
+      }
+    }) */
+
   onLogin():void{
     this.usuarioLogin = new UsuarioLogin(this.email, this.password);
     this.authService.login(this.usuarioLogin).subscribe(
@@ -58,10 +67,20 @@ export class LoginComponent implements OnInit {
 
           
         });
+
+        this.roles = this.tokenService.getAuthorities();
+        this.roles.forEach( rol=>{
+          if(rol === 'Cliente'){
+            this.isCliente = true; 
+          }
+        })
         
-      
+        if(this.isCliente){      
         this.router.navigate(['/clienteRestaurante']);
-        
+        }
+        else{
+          this.router.navigate(['/homeRest'])
+        }
       },
       err=>{
         this.isLogged = false;   

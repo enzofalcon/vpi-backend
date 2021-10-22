@@ -17,7 +17,7 @@ export class ClienteRestaurantesComponent implements OnInit {
 
   restaurantes: Restaurante[] = [];
   email: string;
-  cantDir: number
+  cantDir: number;
 
   constructor(
     private clienteService: ClienteService, 

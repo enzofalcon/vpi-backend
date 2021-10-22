@@ -47,6 +47,7 @@ const routes: Routes = [
  
   /**Restaurante**/
   {path: 'historicoPedidos', component: RestauranteHistoricoPedidosComponent, canActivate: [guard], data:{expectedRol: ['Restaurante']}},
+  {path: 'homeRest', component: IndexComponent, canActivate: [guard], data:{expectedRol: ['Restaurante']}},
   {path: '**', redirectTo: '', pathMatch: 'full'},
   
 ];
