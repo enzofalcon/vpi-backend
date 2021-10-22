@@ -15,6 +15,7 @@ export class RestauranteHistoricoPedidosComponent implements OnInit {
   isLogged = false;
   email = ''; 
   pedidos: PedidoDetalle[] = [];
+  filtro: string;
 
 
 
@@ -34,6 +35,7 @@ export class RestauranteHistoricoPedidosComponent implements OnInit {
     }
 
     this.cargarPedidos();
+    this.filtro = 'none'
   }
 
   cargarPedidos() {
@@ -66,5 +68,14 @@ export class RestauranteHistoricoPedidosComponent implements OnInit {
         }
       );
     }
-
+    
+    setFiltro(filtro: string){
+      this.filtro = filtro;
+      console.log('set' + this.filtro)
+    }
+  
+    getFiltro(){
+      console.log('get' + this.filtro)
+      return this.filtro;
+    }
 }
