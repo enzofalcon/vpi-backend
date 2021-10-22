@@ -103,4 +103,10 @@ public class ClienteController {
         return clienteService.isFavorito(favoritoDto);
     }
 
+    @GetMapping("/getCantDirecciones")
+    public Integer getCantDirecciones(String email) {
+
+        return clienteService.cantDirecciones(email);
+    }
+
 }

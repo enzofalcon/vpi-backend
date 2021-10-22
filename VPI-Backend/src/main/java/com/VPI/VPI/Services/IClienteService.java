@@ -25,6 +25,7 @@ public interface IClienteService {
     List<PedidoDto> getPedidos(String email);
     void calificarRestaurante(CalificacionDto calificacionDto);
     boolean isFavorito(FavoritoDto favoritoDto);
+    Integer cantDirecciones(String email);
 
 
 

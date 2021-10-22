@@ -339,5 +339,12 @@ public class ClienteService implements IClienteService {
         return clienteRepository.existsByEmailAndRestaurantes(favoritoDto.getIdCliente(), restauranteEntity);
     }
 
+    @Override
+    public Integer cantDirecciones(String email) {
+        Optional<ClienteEntity> clienteOpt = clienteRepository.findByEmail(email);
+        ClienteEntity cliente = clienteOpt.get();
+        return  direccionRepository.cantDirecciones(cliente);
+    }
+
 
 }

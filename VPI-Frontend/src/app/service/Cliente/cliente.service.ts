@@ -66,5 +66,8 @@ public registrarDireccion(direccion: Direccion): Observable<Direccion> {
   return this.httpClient.post<Direccion>(this.Base + 'cliente/agregarDireccion', direccion);
 }
 
+public getCantDirecciones(email: string): Observable<number> {
+  return this.httpClient.get<number>( `${this.Base+'cliente/getCantDirecciones?email='}${email}`);
+}
 
 }

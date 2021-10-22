@@ -6,6 +6,7 @@ import { UsuarioLogin } from 'src/app/models/usuario/usuario-login';
 import { ToastrService } from 'ngx-toastr';
 import { Email } from 'src/app/models/usuario/email';
 import { EmailPasswordService } from 'src/app/service/email-password.service';
+import { ClienteService } from '../../service/Cliente/cliente.service';
 
 
 
@@ -24,13 +25,15 @@ export class LoginComponent implements OnInit {
   errMsj: string;
   resetearPass = false;
   dto: Email;
+  cantDir: number;
 
   constructor(
     private tokenService : TokenService,
     private authService : AuthService,
     private router : Router,
     private toastr : ToastrService,
-    private emailPasswordService: EmailPasswordService
+    private emailPasswordService: EmailPasswordService,
+    private clienteService : ClienteService,
   ) { }
 
 
@@ -42,20 +45,26 @@ export class LoginComponent implements OnInit {
   }
 
   onLogin():void{
+    this.cantDirecciones();
     this.usuarioLogin = new UsuarioLogin(this.email, this.password);
     this.authService.login(this.usuarioLogin).subscribe(
       data=> {
-        this.isLogged = true;
-        
+        this.isLogged = true; 
         this.tokenService.setToken(data.token);
         this.tokenService.setUsername(data.email);
         this.tokenService.setAuthorities(data.authorities);
         this.roles = data.authorities;
         this.toastr.success('Va pa i '+ data.email, '',{
           timeOut: 3000, positionClass: 'toast-top-center',
+
+          
         });
+        
+        if(this.cantDir==0){
+          this.router.navigate(['/misDirecciones']);
+        }if(this.cantDir!=0){
         this.router.navigate(['/clienteRestaurante']);
-        console.log(data);
+        }
       },
       err=>{
         this.isLogged = false;   
@@ -92,6 +101,18 @@ export class LoginComponent implements OnInit {
     )
 
   }
+
+  cantDirecciones(){
+    this.clienteService.getCantDirecciones(this.email).subscribe(
+        data => {
+          this.cantDir = data;  
+        },
+        err => {
+          console.log(err);
+        }
+      );
+    }
+  
 
 }
 
