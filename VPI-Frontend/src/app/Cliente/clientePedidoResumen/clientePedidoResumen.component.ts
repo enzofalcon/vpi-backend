@@ -111,8 +111,16 @@ export class ClientePedidoResumenComponent implements OnInit {
   }
 
   concatDireccion(){
-    this.direccion = this.direccionPrincipal.calle.concat(' ', this.direccionPrincipal.numero).
-        concat(' , Apto :',this.direccionPrincipal.apto).concat('(',this.direccionPrincipal.barrio,')' )
+    this.direccion = this.direccionPrincipal.calle.concat(' ', this.direccionPrincipal.numero);
+    if(this.direccionPrincipal.apto!=null){
+      this.direccion = this.direccion.concat(' , Apto :',this.direccionPrincipal.apto).
+      concat('(',this.direccionPrincipal.barrio,')' )
+    }
+    else{
+      this.direccion = this.direccion.concat('(',this.direccionPrincipal.barrio,')' )
+
+    }
+       
 
   }
   cambiarDireccion(direccion: Direccion){

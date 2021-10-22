@@ -96,7 +96,7 @@ export class AltaMenuComponent implements OnInit {
           if(this.cantMenu==2)
           document.getElementById("progressBar").style.width = "66%"; 
                
-        
+        this.promocion = false;
        
       }  
       else{

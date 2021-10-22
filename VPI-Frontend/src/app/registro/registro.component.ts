@@ -15,10 +15,10 @@ export class RegistroComponent implements OnInit {
 
  /*Cliente*/
   nuevoCliente : NuevoCliente;
-  email: string;
+  email: string = '';
   nombre: string;
   apellido: string;
-  password: string; 
+  password: string = ''; 
   celular: string;
   foto: File;
   /*Restaurante*/
@@ -47,11 +47,13 @@ export class RegistroComponent implements OnInit {
   ) { }
 
   ngOnInit() {
+    this.limpiarForm();
     if (this.tokenService.getToken()){
       this.isLogged = true;     
     }
-    this.lista.push("Cliente")
-    this.lista.push("Restaurante")
+    this.lista.push("Cliente");
+    this.lista.push("Restaurante");
+    
   }
 
   onRegisterCliente():void{
@@ -119,5 +121,19 @@ export class RegistroComponent implements OnInit {
 
     let icono = <File>files[0];
     this.foto = icono;
+  }
+
+  limpiarForm(){
+    this.nombreRestaurante = '';
+    this.nroHabilitacion = '';
+    this.razonSocial = '';
+    this.rut = '';
+    this.direccion = '';
+    this.descripcionMenues = '';
+    this.email = "";
+    this.nombre = '';
+    this.apellido = '';
+    this.password = ''; 
+    this.celular = '';  
   }
 }
