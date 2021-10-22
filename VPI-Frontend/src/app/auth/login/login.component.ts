@@ -25,7 +25,7 @@ export class LoginComponent implements OnInit {
   errMsj: string;
   resetearPass = false;
   dto: Email;
-  cantDir: number;
+  
 
   constructor(
     private tokenService : TokenService,
@@ -45,7 +45,6 @@ export class LoginComponent implements OnInit {
   }
 
   onLogin():void{
-    this.cantDirecciones();
     this.usuarioLogin = new UsuarioLogin(this.email, this.password);
     this.authService.login(this.usuarioLogin).subscribe(
       data=> {
@@ -60,11 +59,9 @@ export class LoginComponent implements OnInit {
           
         });
         
-        if(this.cantDir==0){
-          this.router.navigate(['/misDirecciones']);
-        }if(this.cantDir!=0){
+      
         this.router.navigate(['/clienteRestaurante']);
-        }
+        
       },
       err=>{
         this.isLogged = false;   
@@ -102,16 +99,7 @@ export class LoginComponent implements OnInit {
 
   }
 
-  cantDirecciones(){
-    this.clienteService.getCantDirecciones(this.email).subscribe(
-        data => {
-          this.cantDir = data;  
-        },
-        err => {
-          console.log(err);
-        }
-      );
-    }
+  
   
 
 }
