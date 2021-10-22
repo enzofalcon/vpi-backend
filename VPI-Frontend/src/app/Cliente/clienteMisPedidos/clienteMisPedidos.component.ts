@@ -18,7 +18,8 @@ export class ClienteMisPedidosComponent implements OnInit {
     private router: Router,
     private activatedRoute : ActivatedRoute,
     private clienteService: ClienteService,
-    private tokenService: TokenService
+    private tokenService: TokenService,
+    private toastr : ToastrService
   ) { }
 
   email: string;
@@ -62,10 +63,20 @@ export class ClienteMisPedidosComponent implements OnInit {
   }
 
   realizarReclamo(){
+    console.log(this.seleccionado);
     this.reclamo = new Reclamo(0,this.idPedidoSeleccionado,"",this.seleccionado,this.comentario,new Date());  
     this.clienteService.realizarReclamo(this.reclamo).subscribe(
       data=> {
-        
+        this.toastr.success('Reclamo enviado con exito', '',{
+          timeOut: 3000, positionClass: 'toast-top-center'
+        });
+        },
+        err=>{
+          //this.errMsj = err.error;
+         this.toastr.error( 'error', '',{
+            timeOut: 3000, positionClass: 'toast-top-center',
+          });
+         console.log(err);
         }
       );
     }
