@@ -1,5 +1,6 @@
 export class Direccion {
 
+    idCliente: string;
     nombre: string;
     principal: boolean;
     calle: string;
@@ -9,7 +10,7 @@ export class Direccion {
     barrio: string;
        
 
-    constructor( nombre: string, principal: boolean, calle: string, esquina: string, numero: string,
+    constructor(idCliente: string, nombre: string, principal: boolean, calle: string, esquina: string, numero: string,
         apto: string, barrio: string)
         {
       
@@ -21,6 +22,7 @@ export class Direccion {
           this.numero = numero;
           this.apto = apto;
           this.barrio = barrio;
+          this.idCliente = idCliente;
            
     }
 

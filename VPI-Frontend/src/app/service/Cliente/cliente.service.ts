@@ -62,5 +62,9 @@ public postIsFavorito(favorito: Favorito): Observable<boolean> {
   return this.httpClient.post<boolean>(this.Base + 'cliente/IsFavorito', favorito);
 }
 
+public registrarDireccion(direccion: Direccion): Observable<Direccion> {
+  return this.httpClient.post<Direccion>(this.Base + 'cliente/agregarDireccion', direccion);
+}
+
 
 }

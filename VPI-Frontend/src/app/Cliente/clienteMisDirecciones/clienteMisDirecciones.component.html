@@ -11,12 +11,32 @@
                 <input type="submit" id="search-submit" />
             </form>
             <table class="table table-hover">
-                <tbody>
+                <thead>
+                    <tr>
+                        <th> </th>
+                        <th>Nombre</th>
+                        <th>Calle</th>
+                        <th>Barrio</th>
+                        <th>Principal</th>
+                        <th> </th>
+                    </tr>
+                </thead>
+                <tbody *ngFor="let direccion of direcciones">
                     <tr>
                         <td><i class="fas fa-map-marker-alt"></i></td>
-                        <td><p>DIRECCION...</p></td>
-                        <!-- <td> </td>
-                        <td> </td> -->
+                        <td>
+                            <p>{{direccion.nombre}}</p>
+                        </td>
+                        <td>
+                            <p>{{direccion.calle}} {{direccion.numero}} - {{direccion.apto}}</p>
+                        </td>
+                        <td>
+                            <p>{{direccion.barrio}}</p>
+                        </td>
+                        <td>
+                            <p *ngIf="direccion.principal">Principal</p>
+                        </td>
+
                         <td>
                             <a data-mdb-toggle="modal" data-mdb-target="#modificarDirModal"><i class="fas fa-pen expanded"></i></a>
                             <div class="modal fade" id="modificarDirModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -38,7 +58,7 @@
                                                 <div class="col">
                                                     <div class="form-outline">
                                                         <input type="text" id="formControlLg" class="form-control form-control-lg" disabled/>
-                                                        <label class="form-label" for="formControlLgNombre" >Nombre</label>
+                                                        <label class="form-label" for="formControlLgNombre">Nombre</label>
                                                     </div>
                                                 </div>
                                             </div>
@@ -114,75 +134,77 @@
                 <h6>Ingresa una nueva dirección para seleccionar en tu próximo pedido</h6>
                 <div class="conteiner-btn">
                     <div class="col text-center">
-                        <button type="submit" data-mdb-toggle="modal" data-mdb-target="#crearDirModal"  class="btn btn-outline-warning btn-rounded">
+                        <button type="submit" data-mdb-toggle="modal" data-mdb-target="#crearDirModal" class="btn btn-outline-warning btn-rounded">
                             Agregar Dirección</button>
                     </div>
                     <div class="modal fade" id="crearDirModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                         <div class="modal-dialog">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="exampleModalLabel">Agregar dirección</h5>
-                                    <i class="fas fa-times" data-mdb-dismiss="modal"></i>
-                                </div>
-                                <div class="modal-body">
-                                    <div class="row">
-                                        <div class="col">
-                                            <ul class="d-flex justify-content-center list-unstyled">
-                                                <li class="item-list">
-                                                    <input type="checkbox" class="form-check-input" value=""> Principal
-                                                </li>
-                                            </ul>
+                            <form #f="ngForm" (ngSubmit)="registrarDireccion()" novalidate>
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="exampleModalLabel">Agregar dirección</h5>
+                                        <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="row">
+                                            <div class="col">
+                                                <ul class="d-flex justify-content-center list-unstyled">
+                                                    <li class="item-list">
+                                                        <input type="checkbox" class="form-check-input" [(ngModel)]="principal" data-md-icheck (change)="capturarPrincipal($event)"> Principal
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="col">
+                                                <div class="form-outline">
+                                                    <input type="text" name="nombre" id="nombre" class="form-control" [(ngModel)]="nombre" required />
+                                                    <label class="form-label" for="formControlLg">Nombre</label>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="col">
-                                            <div class="form-outline">
-                                                <input type="text" id="formControlLg" class="form-control form-control-lg" />
-                                                <label class="form-label" for="formControlLg">Nombre</label>
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <div class="form-outline">
+                                                    <input type="number" name="numero" id="nombre" class="form-control" [(ngModel)]="numero" required />
+                                                    <label class="form-label" for="formControlLg">Numero</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <div class="form-outline">
+                                                    <input type="text" name="apto" id="nombre" class="form-control" [(ngModel)]="apto" required />
+                                                    <label class="form-label" for="formControlLg">Apto</label>
+                                                </div>
+                                            </div>
+                                            <div class="col">
+                                                <div class="form-outline">
+                                                    <input type="text" name="calle" id="nombre" class="form-control" [(ngModel)]="calle" required />
+                                                    <label class="form-label" for="formControlLg">Calle</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col">
+                                                <div class="form-outline">
+                                                    <input type="text" name="esquina" id="nombre" class="form-control" [(ngModel)]="esquina" required />
+                                                    <label class="form-label" for="formControlLg">Esquina</label>
+                                                </div>
+                                            </div>
+                                            <div class="col">
+                                                <div class="form-outline">
+                                                    <input type="text" name="barrio" id="nombre" class="form-control" [(ngModel)]="barrio" required />
+                                                    <label class="form-label" for="formControlLg">Barrio</label>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-sm-3">
-                                            <div class="form-outline">
-                                                <input type="text" id="formControlLg" class="form-control form-control-lg" />
-                                                <label class="form-label" for="formControlLg">Numero</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-3">
-                                            <div class="form-outline">
-                                                <input type="text" id="formControlLg" class="form-control form-control-lg" />
-                                                <label class="form-label" for="formControlLg">Apto</label>
-                                            </div>
-                                        </div>
-                                        <div class="col">
-                                            <div class="form-outline">
-                                                <input type="text" id="formControlLg" class="form-control form-control-lg" />
-                                                <label class="form-label" for="formControlLg">Calle</label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col">
-                                            <div class="form-outline">
-                                                <input type="text" id="formControlLg" class="form-control form-control-lg" />
-                                                <label class="form-label" for="formControlLg">Esquina</label>
-                                            </div>
-                                        </div>
-                                        <div class="col">
-                                            <div class="form-outline">
-                                                <input type="text" id="formControlLg" class="form-control form-control-lg" />
-                                                <label class="form-label" for="formControlLg">Barrio</label>
-                                            </div>
-                                        </div>
+                                    <div class="modal-footer text-center">
+                                        <button type="submit" class="centrado btn btn-warning btn-rounded" (click)="registrarDireccion()" data-mdb-dismiss="modal">Confirmar Dirección</button>
                                     </div>
                                 </div>
-                                <div class="modal-footer text-center">
-                                    <button type="button" class="centrado btn btn-warning btn-rounded">Confirmar Dirección</button>
-                                </div>
-                            </div>
+                            </form>
                         </div>
                     </div>
                 </div>
-        </div>        
+            </div>
+        </div>
     </div>
-</div>
-<app-footer></app-footer>
+    <app-footer></app-footer>

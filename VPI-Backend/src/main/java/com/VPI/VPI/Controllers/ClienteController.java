@@ -41,10 +41,7 @@ public class ClienteController {
     }
 
     @PostMapping("/agregarDireccion")
-    public ResponseEntity<?> agregarDireccion (@Valid @RequestBody DireccionDto direccionDto, BindingResult bindingResult){
-        if(bindingResult.hasErrors())
-            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
-
+    public ResponseEntity<?> agregarDireccion (@RequestBody DireccionDto direccionDto){
         clienteService.agregarDireccion(direccionDto);
         return new ResponseEntity(HttpStatus.OK);
     }

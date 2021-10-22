@@ -27,7 +27,7 @@ const routes: Routes = [
   {path: 'clienteHome', component: ClienteRestaurantesComponent},
    
   /**Cliente**/
-  {path: '', component: IndexComponent},
+  {path: '', component: LoginComponent},
   {path: 'login', component: LoginComponent},
   {path: 'registro', component: RegistroComponent},
   //{path: 'misPedidos', component: ClienteMisPedidosComponent},
@@ -47,7 +47,6 @@ const routes: Routes = [
  
   /**Restaurante**/
   {path: 'historicoPedidos', component: RestauranteHistoricoPedidosComponent, canActivate: [guard], data:{expectedRol: ['Restaurante']}},
-
   {path: '**', redirectTo: '', pathMatch: 'full'},
   
 ];
