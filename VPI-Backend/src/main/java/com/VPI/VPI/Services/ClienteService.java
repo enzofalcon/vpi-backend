@@ -323,12 +323,24 @@ public class ClienteService implements IClienteService {
 
         CalificacionEntity calificacion = new CalificacionEntity();
 
-        calificacion.setCliente(calificacionDto.getCliente());
-        calificacion.setCliente_id(calificacionDto.getIdCliente());
-        calificacion.setRestaurante_id(calificacionDto.getIdRestaurante());
-        calificacion.setPuntuacion(calificacionDto.getPuntuacion());
+        List<CalificacionEntity> cal = calificacionRepository.obtenerCalificacionCliente(calificacionDto.getIdCliente(),calificacionDto.getIdRestaurante());
 
-        calificacionRepository.save(calificacion);
+        if(cal.stream().count() == 0) {
+
+            calificacion.setCliente(calificacionDto.getCliente());
+            calificacion.setCliente_id(calificacionDto.getIdCliente());
+            calificacion.setRestaurante_id(calificacionDto.getIdRestaurante());
+            calificacion.setPuntuacion(calificacionDto.getPuntuacion());
+
+            calificacionRepository.save(calificacion);
+        }else{
+
+            calificacion = cal.get(0);
+
+            calificacion.setPuntuacion(calificacionDto.getPuntuacion());
+
+            calificacionRepository.save(calificacion);
+        }
 
     }
 
@@ -344,6 +356,14 @@ public class ClienteService implements IClienteService {
         Optional<ClienteEntity> clienteOpt = clienteRepository.findByEmail(email);
         ClienteEntity cliente = clienteOpt.get();
         return  direccionRepository.cantDirecciones(cliente);
+    }
+
+    public void eliminarCalificacionRestaurante(CalificacionDto calificacionDto){
+
+        List<CalificacionEntity> cal = calificacionRepository.obtenerCalificacionCliente(calificacionDto.getIdCliente(),calificacionDto.getIdRestaurante());
+
+        calificacionRepository.delete(cal.get(0));
+
     }
 
 

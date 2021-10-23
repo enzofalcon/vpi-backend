@@ -109,4 +109,13 @@ public class ClienteController {
         return clienteService.cantDirecciones(email);
     }
 
+    @PostMapping("eliminarCalificacion")
+    public ResponseEntity<?> eliminarCalificacionRestaurante (@Valid @RequestBody CalificacionDto calificacionDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        clienteService.eliminarCalificacionRestaurante(calificacionDto);
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
 }
