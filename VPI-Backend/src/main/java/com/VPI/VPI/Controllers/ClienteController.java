@@ -132,4 +132,11 @@ public class ClienteController {
         return new ResponseEntity(HttpStatus.OK);
     }
 
+    @PostMapping("modificarDireccion")
+    public ResponseEntity<?> modificarDireccion ( @RequestBody ModificarDireccionDto modificarDireccionDto){
+
+        clienteService.modificarDireccion(modificarDireccionDto);
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
 }

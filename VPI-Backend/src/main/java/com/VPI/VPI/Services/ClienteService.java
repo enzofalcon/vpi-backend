@@ -375,4 +375,37 @@ public class ClienteService implements IClienteService {
     }
 
 
+    public  void modificarDireccion (ModificarDireccionDto modificarDireccionDto){
+
+        Optional<DireccionEntity> dir = direccionRepository.findById(modificarDireccionDto.getId());
+
+        if(modificarDireccionDto.getPrincipal()){
+
+            Optional<ClienteEntity> cli = clienteRepository.findByEmail(modificarDireccionDto.getIdCliente());
+            List<DireccionEntity> direcciones = direccionRepository.findByCliente(cli.get());
+
+            for(DireccionEntity d : direcciones){
+                d.setPrincipal(false);
+
+                direccionRepository.save(d);
+            }
+
+            dir.get().setPrincipal(true);
+
+        }
+        else{
+            dir.get().setPrincipal(false);
+        }
+
+        dir.get().setNumero(modificarDireccionDto.getNumero());
+        dir.get().setEsquina(modificarDireccionDto.getEsquina());
+        dir.get().setCalle(modificarDireccionDto.getCalle());
+        dir.get().setBarrio(modificarDireccionDto.getBarrio());
+        dir.get().setApto(modificarDireccionDto.getApto());
+
+        direccionRepository.save(dir.get());
+
+    }
+
+
 }
