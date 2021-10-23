@@ -94,4 +94,9 @@ public class RestauranteController{
     public List<PedidoDto> getPedidosSinPendientes(String idRestaurante) {
         return restauranteService.pedidosSinPendienteRestaurante(idRestaurante);
     }
+
+    @GetMapping("/getMenus")
+    public List<MenuDto> getMenus(String nombreRestaurante) {
+        return clienteService.getMenusResturante(nombreRestaurante);
+    }
 }
