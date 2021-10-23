@@ -118,4 +118,11 @@ public class ClienteController {
         return new ResponseEntity(HttpStatus.OK);
     }
 
+    @GetMapping("obtenerMiCalificacion/{id}")
+    public Double obtenerCalificacionGlobal(@PathVariable("id") String id){
+
+        return clienteService.obtenerCalificacionGlobal(id);
+
+    }
+
 }
