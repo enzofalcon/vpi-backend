@@ -38,6 +38,9 @@ public class RestauranteService implements IRestauranteService {
     @Autowired
     private IReclamoRepository reclamoRepository;
 
+    @Autowired
+    private  ICalificacionRepository calificacionRepository;
+
     private MenuEntity mapToEntity(NuevoMenuDto menuDto)  {
         MenuEntity menuEntity = modelMapper.map(menuDto, MenuEntity.class);
         return menuEntity;
@@ -425,6 +428,39 @@ public class RestauranteService implements IRestauranteService {
         List<PedidoEntity> pedidoEntities = pedidoRepository.findByRestauranteAndEstadoNotOrderByIdPedidoDesc(restaurante, PedidoEntity.EstadoPedido.Pendiente);
         List<PedidoDto> pedidos = mapPedidoDetalleToDtos(pedidoEntities);
         return pedidos;
+    }
+
+    public void calificarCliente(CalificacionDto calificacionDto){
+
+        CalificacionEntity calificacion = new CalificacionEntity();
+
+        List<CalificacionEntity> cal = calificacionRepository.obtenerCalificacionRestaurante(calificacionDto.getIdCliente(),calificacionDto.getIdRestaurante());
+
+        if(cal.stream().count() == 0) {
+
+            calificacion.setCliente(calificacionDto.getCliente());
+            calificacion.setCliente_id(calificacionDto.getIdCliente());
+            calificacion.setRestaurante_id(calificacionDto.getIdRestaurante());
+            calificacion.setPuntuacion(calificacionDto.getPuntuacion());
+
+            calificacionRepository.save(calificacion);
+        }else{
+
+            calificacion = cal.get(0);
+
+            calificacion.setPuntuacion(calificacionDto.getPuntuacion());
+
+            calificacionRepository.save(calificacion);
+        }
+
+    }
+
+    public void eliminarCalificacionCliente(CalificacionDto calificacionDto){
+
+        List<CalificacionEntity> cal = calificacionRepository.obtenerCalificacionRestaurante(calificacionDto.getIdCliente(),calificacionDto.getIdRestaurante());
+
+        calificacionRepository.delete(cal.get(0));
+
     }
 
 

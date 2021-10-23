@@ -32,5 +32,7 @@ public interface IRestauranteService {
     Boolean isAbierto(String idRestaurante);
     List<ReclamoDto> listarAllReclamos(String idRestaurante);
     List<PedidoDto> pedidosSinPendienteRestaurante(String idRestaurante);
+    void calificarCliente(CalificacionDto calificacionDto);
+    void eliminarCalificacionCliente(CalificacionDto calificacionDto);
 
 }

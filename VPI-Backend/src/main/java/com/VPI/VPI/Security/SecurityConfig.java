@@ -66,7 +66,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
             "/swagger-ui.html",
             "/webjars/**",
             "/admin/**",
-            "/cliente/**"
+            "/cliente/**",
+            "/restaurante/**"
 
 
 

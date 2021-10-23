@@ -99,4 +99,21 @@ public class RestauranteController{
     public List<MenuDto> getMenus(String nombreRestaurante) {
         return clienteService.getMenusResturante(nombreRestaurante);
     }
+
+    @PostMapping("/calificarCliente")
+    public ResponseEntity<?> calificarCliente (@Valid @RequestBody CalificacionDto calificacionDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        restauranteService.calificarCliente(calificacionDto);
+        return new ResponseEntity(HttpStatus.OK);
+    }
+    @PostMapping("eliminarCalificacion")
+    public ResponseEntity<?> eliminarCalificacionCliente (@Valid @RequestBody CalificacionDto calificacionDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        restauranteService.eliminarCalificacionCliente(calificacionDto);
+        return new ResponseEntity(HttpStatus.OK);
+    }
 }
