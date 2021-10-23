@@ -17,8 +17,8 @@ public interface IClienteRepository extends JpaRepository<ClienteEntity, String>
    Optional<ClienteEntity> findByEmail(String email);
    Optional<ClienteEntity> findByPasswordTemporal(String passwordTemporal);
 
-   List<ClienteEntity> findByBloqueadoTrueAndEmailIgnoreCaseContainingOrNombreIgnoreCaseContainingOrCelularIgnoreCaseContaining(String busqueda, String busqueda2, String busqueda3);
-   List<ClienteEntity> findByBloqueadoFalseAndEmailIgnoreCaseContainingOrNombreIgnoreCaseContainingOrCelularIgnoreCaseContaining(String busqueda,String busqueda2,String busqueda3);
+   List<ClienteEntity> findByBloqueadoTrueAndEmailIgnoreCaseContainingOrBloqueadoTrueAndNombreIgnoreCaseContainingOrBloqueadoTrueAndCelularIgnoreCaseContaining(String busqueda, String busqueda2, String busqueda3);
+   List<ClienteEntity> findByBloqueadoFalseAndEmailIgnoreCaseContainingOrBloqueadoFalseAndNombreIgnoreCaseContainingOrBloqueadoFalseAndCelularIgnoreCaseContaining(String busqueda,String busqueda2,String busqueda3);
    @Query("select c from CalificacionEntity c where c.isCliente=false and   c.cliente_id = :cliente")
    List<CalificacionEntity> obtenerMisCalificaciones(@Param("cliente")String cliente);
    Boolean existsByEmailAndRestaurantes(String email, RestauranteEntity restaurante);
