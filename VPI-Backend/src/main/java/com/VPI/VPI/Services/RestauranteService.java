@@ -463,5 +463,23 @@ public class RestauranteService implements IRestauranteService {
 
     }
 
+    public void eliminarAgregado(Integer id){
+
+        Optional<AgregadoEntity> agregado = agregadoRepository.findById(id);
+
+        agregadoRepository.delete(agregado.get());
+
+    }
+
+    public  void modificarAgregado(ModificacionAgregadoDto modificacionAgregadoDto){
+
+        Optional<AgregadoEntity> agregado = agregadoRepository.findById(modificacionAgregadoDto.getId());
+
+        agregado.get().setCosto(modificacionAgregadoDto.getCosto());
+
+        agregadoRepository.save(agregado.get());
+
+    }
+
 
 }

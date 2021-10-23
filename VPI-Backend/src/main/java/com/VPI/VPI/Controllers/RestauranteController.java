@@ -123,4 +123,18 @@ public class RestauranteController{
         return restauranteService.obtenerCalificacionGlobal(id);
 
     }
+
+    @PostMapping("eliminarAgregado/{id}")
+    public ResponseEntity<?> eliminarAgregado (@PathVariable("id") Integer id){
+
+        restauranteService.eliminarAgregado(id);
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
+    @PostMapping("modificarAgregado")
+    public ResponseEntity<?> modificarAgregado ( @RequestBody ModificacionAgregadoDto modificarAgregadoDto){
+
+        restauranteService.modificarAgregado(modificarAgregadoDto);
+        return new ResponseEntity(HttpStatus.OK);
+    }
 }
