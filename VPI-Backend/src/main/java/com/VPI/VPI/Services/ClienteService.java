@@ -358,5 +358,13 @@ public class ClienteService implements IClienteService {
         return  direccionRepository.cantDirecciones(cliente);
     }
 
+    public void eliminarCalificacionRestaurante(CalificacionDto calificacionDto){
+
+        List<CalificacionEntity> cal = calificacionRepository.obtenerCalificacionCliente(calificacionDto.getIdCliente(),calificacionDto.getIdRestaurante());
+
+        calificacionRepository.delete(cal.get(0));
+
+    }
+
 
 }
