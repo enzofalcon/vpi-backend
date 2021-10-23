@@ -6,6 +6,7 @@ import com.VPI.VPI.Entities.*;
 import com.VPI.VPI.Repositories.*;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.expression.spel.ast.OpInc;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -364,6 +365,13 @@ public class ClienteService implements IClienteService {
 
         calificacionRepository.delete(cal.get(0));
 
+    }
+
+    public void eliminarDireccion(Integer id){
+
+        Optional <DireccionEntity> dir = direccionRepository.findById(id);
+
+        direccionRepository.delete(dir.get());
     }
 
 

@@ -27,6 +27,7 @@ public interface IClienteService {
     boolean isFavorito(FavoritoDto favoritoDto);
     Integer cantDirecciones(String email);
     void eliminarCalificacionRestaurante(CalificacionDto calificacionDto);
+    void eliminarDireccion(Integer id);
 
 
 

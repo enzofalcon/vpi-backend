@@ -125,4 +125,11 @@ public class ClienteController {
 
     }
 
+    @PostMapping("eliminarDireccion/{id}")
+    public ResponseEntity<?> eliminarDireccion (@PathVariable("id") Integer id){
+
+        clienteService.eliminarDireccion(id);
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
 }
