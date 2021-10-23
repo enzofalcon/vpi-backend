@@ -260,11 +260,11 @@ public class ClienteService implements IClienteService {
         List<ClienteEntity> clientes = new ArrayList<>();
         if(bloqueado){
 
-            clientes = clienteRepository.findByBloqueadoTrue();
+            clientes = clienteRepository.findByBloqueadoTrueAndEmailIgnoreCaseContainingOrNombreIgnoreCaseContainingOrCelularIgnoreCaseContaining(busqueda,busqueda,busqueda);
 
         }
         if(!bloqueado){
-            clientes = clienteRepository.findByBloqueadoFalse();
+            clientes = clienteRepository.findByBloqueadoFalseAndEmailIgnoreCaseContainingOrNombreIgnoreCaseContainingOrCelularIgnoreCaseContaining(busqueda,busqueda,busqueda);
         }
 
         for(ClienteEntity c: clientes){
