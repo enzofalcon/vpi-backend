@@ -486,10 +486,33 @@ public class RestauranteService implements IRestauranteService {
 
     }
 
+<<<<<<< HEAD
     @Override
     public List<MenuDto> listMenus(String email) {
         List<MenuDto> menusDto = mapMenuToDtos(menuRepository.menusRestauranteEmail(email));
         return menusDto;
+=======
+    public List<AltaAgregadoDto> listarAgregados(String idRestaurante){
+
+        Optional<RestauranteEntity> restaurante = restauranteRepository.findByEmail(idRestaurante);
+        List<AgregadoEntity> agregadosEntity = agregadoRepository.findByRestaurante(restaurante.get());
+
+        List<AltaAgregadoDto> agregadosDtos = new ArrayList<>();
+
+        for(AgregadoEntity a : agregadosEntity){
+
+            AltaAgregadoDto agregadoDto = new AltaAgregadoDto();
+            agregadoDto.setRestaurante(a.getRestaurante().getEmail());
+            agregadoDto.setCosto(a.getCosto());
+            agregadoDto.setNombre(a.getNombre());
+            agregadoDto.setId(a.getId());
+
+            agregadosDtos.add(agregadoDto);
+
+        }
+
+        return  agregadosDtos;
+>>>>>>> dbaebbd495346896af2b466ec2b24507acbe2bc7
     }
 
 
