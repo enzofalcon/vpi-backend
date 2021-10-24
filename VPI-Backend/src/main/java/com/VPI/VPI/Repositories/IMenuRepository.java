@@ -17,6 +17,8 @@ public interface IMenuRepository extends JpaRepository<MenuEntity, Integer> {
 
    @Query("select m FROM MenuEntity m JOIN RestauranteEntity r on m.restaurante=r.email where  r.nombreRestaurante=:restaurante")
    List<MenuEntity> menusRestaurante(@Param("restaurante")String restaurante);
+   @Query("select m FROM MenuEntity m JOIN RestauranteEntity r on m.restaurante=r.email where  r.email=:restaurante")
+   List<MenuEntity> menusRestauranteEmail(@Param("restaurante")String idRestaurante);
 
    Optional<MenuEntity> findByIdMenu(Integer idMenu);
 

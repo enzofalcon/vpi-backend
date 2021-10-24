@@ -6,7 +6,7 @@
                 <span>Menús y promociones</span>
             </div>
             <div>
-                <nav class="navbar">
+                <!--<nav class="navbar">
 
                     <div class="container-fluid">
                         <button type="button" class="btn btn-warning btn-rounded">Costo</button>
@@ -17,19 +17,19 @@
                             <input type="submit" id="search-submit" />
                         </form>
                     </div>
-                </nav>
+                </nav>-->
                 <!-- SECCIÓN DE MENUS-->
                 <button type="button" class="btn btn-outline-warning btn-rounded btn-title" data-mdb-ripple-color="dark">
             Menús
           </button>
-                <table class="table">
+                <table class="table" *ngFor="let menu of menus">
                     <!-- <ng-container *ngFor="let group of groups"> -->
                     <tbody>
                         <tr>
-                            <td><img class="img-table" src="https://thebrandsoup.com/wp-content/uploads/2021/01/Triple-cuarto-de-libra.png"></td>
-                            <td><b>Cuarto de libra</b></td>
-                            <td class="td-description">Descripcion. Lorem ipsum dolor sit amet consectetur adipisicing amet consectetur adipisicing</td>
-                            <td>$360</td>
+                            <td><img class="img-table" src="{{this.s3Url}}/{{menu.imagen}}"></td>
+                            <td><b>{{menu.nombre}}</b></td>
+                            <td class="td-description">{{menu.descripcion}}</td>
+                            <td>$ {{menu.costo-(menu.costo*menu.descuento)/100}}</td>
                             <td>
                                 <a routerLink="/modificarMenu"><i class="fas fa-pen"></i></a>
 
@@ -66,14 +66,14 @@
                 <button type="button" class="btn btn-outline-warning btn-rounded btn-title" data-mdb-ripple-color="dark">
           Promociones
         </button>
-                <table class="table">
+                <table class="table" *ngFor="let promo of promos">
                     <!-- <ng-container *ngFor="let group of groups"> -->
                     <tbody>
                         <tr>
-                            <td><img class="img-table" src="https://thebrandsoup.com/wp-content/uploads/2021/01/Triple-cuarto-de-libra.png"></td>
-                            <td><b>Cuarto de libra</b></td>
-                            <td class="td-description">Descripcion. Lorem ipsum dolor sit amet consectetur adipisicing amet consectetur adipisicing</td>
-                            <td>$360</td>
+                            <td><img class="img-table" src="{{this.s3Url}}/{{promo.imagen}}"></td>
+                            <td><b>{{promo.nombre}}</b></td>
+                            <td class="td-description">{{promo.descripcion}}</td>
+                            <td>$ {{promo.costo-(promo.costo*promo.descuento)/100}}</td>
                             <td>
                                 <a routerLink="/modificarMenu"><i class="fas fa-pen"></i></a>
 

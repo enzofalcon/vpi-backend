@@ -3,6 +3,8 @@ import { Agregado } from '../../models/Restaurante/Agregado';
 import { ToastrService } from 'ngx-toastr';
 import { TokenService } from '../../service/token.service';
 import { RestauranteService } from '../../service/Restaurante/restaurante.service';
+import { Menu } from 'src/app/models/Restaurante/Menu';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-restauranteMenusYPromociones',
@@ -17,20 +19,25 @@ export class RestauranteMenusYPromocionesComponent implements OnInit {
   idRestaurante: string;
   idAgregado: number;
   errMsj: any;
+  menusYPromos: Menu[] = [];
+  promos: Menu[] = [];
+  menus: Menu[] = [];
+  s3Url: string = environment.s3url;
 
   constructor(
     private tokenService: TokenService,
-    private reatauranteService: RestauranteService,
+    private restauranteService: RestauranteService,
     private toastr: ToastrService 
   ) { }
 
   ngOnInit() {
+    this.cargarMenus();
   }
 
   altaAgregado(){
     this.idRestaurante = this.tokenService.getUsername();
     this.agregado = new Agregado(this.idRestaurante, this.idAgregado, this.nombre, this.precio);
-    this.reatauranteService.crearAgregado(this.agregado).subscribe(
+    this.restauranteService.crearAgregado(this.agregado).subscribe(
       data=> {
       this.toastr.success('Agregado creado con exito', '',{
         timeOut: 3000, positionClass: 'toast-top-center'
@@ -51,6 +58,30 @@ export class RestauranteMenusYPromocionesComponent implements OnInit {
 limpiarForm(){
   this.nombre = '';
   this.precio = 0;
+}
+
+cargarMenus() {
+  this.idRestaurante = this.tokenService.getUsername();
+  this.restauranteService.getMenus(this.idRestaurante).subscribe(
+    data => {
+      this.menusYPromos = data;
+
+      for(let i in this.menusYPromos){
+        if(this.menusYPromos[i].promocion)
+          this.promos.push(this.menusYPromos[i]);   
+      }
+
+      for(let i in this.menusYPromos){
+        if(!this.menusYPromos[i].promocion)
+          this.menus.push(this.menusYPromos[i]);   
+      }
+
+      
+    },
+    err => {
+      console.log(err);
+    }
+  );
 }
 
 }

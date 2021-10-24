@@ -96,8 +96,8 @@ public class RestauranteController{
     }
 
     @GetMapping("/getMenus")
-    public List<MenuDto> getMenus(String nombreRestaurante) {
-        return clienteService.getMenusResturante(nombreRestaurante);
+    public List<MenuDto> getMenus(String idRestauarante) {
+        return restauranteService.listMenus(idRestauarante);
     }
 
     @PostMapping("/calificarCliente")
