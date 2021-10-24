@@ -137,4 +137,10 @@ public class RestauranteController{
         restauranteService.modificarAgregado(modificarAgregadoDto);
         return new ResponseEntity(HttpStatus.OK);
     }
+
+    @GetMapping("listarAgregados/{id}")
+    public List<AltaAgregadoDto> listarAgregados(@PathVariable("id") String id){
+
+        return restauranteService.listarAgregados(id);
+    }
 }
