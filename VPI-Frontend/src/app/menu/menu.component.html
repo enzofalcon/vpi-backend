@@ -1,7 +1,6 @@
 <nav class="navbar navbar-expand-lg navbar-dark  mb-4">
     <div class="container-fluid">
-        <a class="navbar-brand" href="#"><i class="fas fa-bars"></i> </a>
-        <a class="navbar-brand" href="#"><img src="./assets/VPI-icon.png" height="50" loading="lazy" />VPI</a>
+        <a class="navbar-brand" routerLink="/clienteRestaurante" ><img src="./assets/VPI-icon.png" height="50" loading="lazy" />VPI</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
   </button>
@@ -14,18 +13,18 @@
                 <!-- Right elements -->
                 <div class="d-flex align-items-center" *ngIf="isCliente">
                     <!-- Icon -->
-                    <a class="text-reset me-3" href="/miPedidoActual">
+                    <a class="text-reset me-3" routerLink="/miPedidoActual">
                         <i class="fas fa-shopping-cart fa-lg"></i>
                         <span class="badge rounded-pill badge-notification bg-danger">2</span>
                     </a>
 
                     <!-- Avatar -->
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdownMenuLink" role="button" data-mdb-toggle="dropdown" aria-expanded="false"><img src="https://mdbootstrap.com/img/new/avatars/2.jpg" class="rounded-circle" height="40" alt="" loading="lazy" />
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdownMenuLink" role="button" data-mdb-toggle="dropdown" aria-expanded="false"><img src="{{this.s3Url}}/{{this.fotostring}}" class="rounded-circle" height="40" alt="" loading="lazy" />
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuLink">
                             <li>
-                                <a class="dropdown-item" href="#">Mi Perfil</a>
+                                <a class="dropdown-item" routerLink="/clienteRestaurante">Mi Perfil</a>
                             </li>
                             <li>
                                 <a class="dropdown-item" routerLink="/misDirecciones">Mis Direcciones</a>
@@ -72,7 +71,7 @@
                         </ul>
                         <!-- Avatar -->
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdownMenuLink" role="button" data-mdb-toggle="dropdown" aria-expanded="false"><img src="https://mdbootstrap.com/img/new/avatars/2.jpg" class="rounded-circle" height="40" alt="" loading="lazy" />
+                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdownMenuLink" role="button" data-mdb-toggle="dropdown" aria-expanded="false"><img src="{{this.s3Url}}/{{this.fotostring}}" class="rounded-circle" height="40" alt="" loading="lazy" />
                             </a>
                                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuLink">
                                     <li>

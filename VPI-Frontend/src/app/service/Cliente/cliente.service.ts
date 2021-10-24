@@ -1,5 +1,5 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, Optional } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Restaurante } from 'src/app/models/Restaurante/Restaurante';
 import { Menu } from '../../models/Restaurante/Menu';
@@ -11,6 +11,7 @@ import { PedidoDetalle } from 'src/app/models/Pedido/PedidoDetalle';
 import { Favorito } from '../../models/Cliente/Favorito';
 import { PedidoConfirmar } from '../../models/Pedido/PedidoConfirmar';
 import { Reclamo } from 'src/app/models/Reclamo/Reclamo';
+import { Cliente } from 'src/app/models/Cliente/Cliente';
 
 
 @Injectable({
@@ -72,6 +73,10 @@ public registrarDireccion(direccion: Direccion): Observable<Direccion> {
 
 public getCantDirecciones(email: string): Observable<number> {
   return this.httpClient.get<number>( `${this.Base+'cliente/getCantDirecciones?email='}${email}`);
+}
+
+public obtenerMisDatos(email : string):Observable<Cliente>{
+  return this.httpClient.get<Cliente>(`${this.Base}cliente/obtenerMisDatos/${email}`);
 }
 
 }

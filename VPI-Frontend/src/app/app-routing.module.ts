@@ -19,6 +19,7 @@ import { CrearMasMenusComponent } from './Restaurante/Menus/crearMasMenus/crearM
 import { ModificarMenuComponent } from './Restaurante/Menus/modificarMenu/modificarMenu.component';
 import { ObtenerBalanceComponent } from './Restaurante/obtenerBalance/obtenerBalance.component';
 import { ClienteMisDireccionesComponent } from './Cliente/clienteMisDirecciones/clienteMisDirecciones.component'; 
+import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 
 
 
@@ -31,7 +32,7 @@ const routes: Routes = [
   {path: 'login', component: LoginComponent},
   {path: 'registro', component: RegistroComponent},
   //{path: 'misPedidos', component: ClienteMisPedidosComponent},
-  //{path: 'miPedidoActual', component: ClientePedidoResumenComponent},
+  {path: 'miPedidoActual', component: ClientePedidoResumenComponent},
   {path: 'misDirecciones', component: ClienteMisDireccionesComponent},
   {path: 'menusYPromociones', component: RestauranteMenusYPromocionesComponent},
   {path: 'changePassword/:tokenPassword', component: ChangePasswordComponent},
@@ -48,7 +49,7 @@ const routes: Routes = [
   /**Restaurante**/
   {path: 'historicoPedidos', component: RestauranteHistoricoPedidosComponent, canActivate: [guard], data:{expectedRol: ['Restaurante']}},
   {path: 'homeRest', component: IndexComponent, canActivate: [guard], data:{expectedRol: ['Restaurante']}},
-  {path: '**', redirectTo: '', pathMatch: 'full'},
+  {path: '**', component: PageNotFoundComponent},
   
 ];
 

@@ -29,6 +29,7 @@ public interface IClienteService {
     void eliminarCalificacionRestaurante(CalificacionDto calificacionDto);
     void eliminarDireccion(Integer id);
     void modificarDireccion(ModificarDireccionDto modificarDireccionDto);
+    ClienteDto obtenerMisDatos(String email);
 
 
 

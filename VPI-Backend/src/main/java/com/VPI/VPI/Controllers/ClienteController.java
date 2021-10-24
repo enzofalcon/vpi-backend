@@ -139,4 +139,13 @@ public class ClienteController {
         return new ResponseEntity(HttpStatus.OK);
     }
 
+    @GetMapping("obtenerMisDatos/{email}")
+    public ClienteDto obtenerMisDatos(@PathVariable("email") String email ){
+
+        return clienteService.obtenerMisDatos(email);
+
+    }
+
+
+
 }

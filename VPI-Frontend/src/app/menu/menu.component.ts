@@ -4,6 +4,7 @@ import { TokenService } from '../service/token.service';
 import { Restaurante } from 'src/app/models/Restaurante/Restaurante';
 import { RestauranteService } from '../service/Restaurante/restaurante.service';
 import { AbrirCerrar } from '../models/Restaurante/AbrirCerrar';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-menu',
@@ -12,13 +13,18 @@ import { AbrirCerrar } from '../models/Restaurante/AbrirCerrar';
 })
 export class MenuComponent implements OnInit {
 
+  s3Url: string = environment.s3url;
+  fotostring: string = sessionStorage.getItem('fotoPerfil')
+
   isLogged = false;
   isCliente = false;
   roles : string[];
   abierto : boolean;
   email : string;
   abrirCerrar: AbrirCerrar;
+  
 
+  foto: string;
 
   constructor(
     private tokenService: TokenService,
@@ -44,7 +50,7 @@ export class MenuComponent implements OnInit {
     if(!this.isCliente){
       this.isAbierto();
     }
-
+    
     
   }
 
