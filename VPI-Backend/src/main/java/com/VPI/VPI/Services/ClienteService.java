@@ -216,6 +216,18 @@ public class ClienteService implements IClienteService {
         dire.setNumero(direccion.getNumero());
         dire.setPrincipal(direccion.getPrincipal());
         dire.setCliente(cliente.get());
+        if(direccion.getPrincipal()){
+            Optional<ClienteEntity> clienteOPt = clienteRepository.findByEmail(direccion.getIdCliente());
+            ClienteEntity clienteEntity = clienteOPt.get();
+            List<DireccionEntity> direccionEntities = direccionRepository.findByCliente(clienteEntity);
+            for (int i=0;i<direccionEntities.size();i++) {
+                DireccionEntity direccionEntity = new DireccionEntity();
+                if(direccionEntities.get(i).getPrincipal()){
+                    direccionEntities.get(i).setPrincipal(false);
+                }
+            }
+            
+        }
 
         direccionRepository.save(dire);
 
@@ -253,6 +265,7 @@ public class ClienteService implements IClienteService {
         List<DireccionDto> direccioDtos = mapDireccionToDtos(direccionRepository.findByCliente(clienteEntity));
         return direccioDtos;
     }
+
     public List<UsuarioDto> buscarClientes(Boolean bloqueado, String busqueda){
 
         List<UsuarioDto> clienteBusquedaDtoList = new ArrayList<>();
