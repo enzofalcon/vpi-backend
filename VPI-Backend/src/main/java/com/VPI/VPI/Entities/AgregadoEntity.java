@@ -65,14 +65,14 @@ public class AgregadoEntity {
     }
 
     /*Relaciones*/
-    @ManyToMany(cascade = {CascadeType.PERSIST,CascadeType.MERGE})
+    @ManyToMany
     @JoinTable(
             name = "menu_agregados",
             joinColumns = { @JoinColumn(name = "agregado_id") },
             inverseJoinColumns = { @JoinColumn(name = "menu_id") })
     private Set<MenuEntity> menu = new HashSet<>();
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne
     @JoinColumn(name = "Restaurante_id", referencedColumnName = "email")
     private RestauranteEntity restaurante;
 }

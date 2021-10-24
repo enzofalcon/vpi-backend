@@ -34,5 +34,6 @@ public interface IRestauranteService {
     List<PedidoDto> pedidosSinPendienteRestaurante(String idRestaurante);
     void calificarCliente(CalificacionDto calificacionDto);
     void eliminarCalificacionCliente(CalificacionDto calificacionDto);
-
+    void eliminarAgregado(Integer id);
+    void modificarAgregado(ModificacionAgregadoDto modificacionAgregadoDto);
 }
