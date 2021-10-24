@@ -14,6 +14,7 @@ import { environment } from 'src/environments/environment';
 export class MenuComponent implements OnInit {
 
   s3Url: string = environment.s3url;
+  fotostring: string = sessionStorage.getItem('fotoPerfil')
 
   isLogged = false;
   isCliente = false;
@@ -21,6 +22,7 @@ export class MenuComponent implements OnInit {
   abierto : boolean;
   email : string;
   abrirCerrar: AbrirCerrar;
+  
 
   foto: string;
 
@@ -48,7 +50,7 @@ export class MenuComponent implements OnInit {
     if(!this.isCliente){
       this.isAbierto();
     }
-
+    
     
   }
 

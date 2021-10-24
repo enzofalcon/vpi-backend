@@ -27,6 +27,7 @@ export class ClienteMisDireccionesComponent implements OnInit {
   marked: boolean = false;
   cantDir: number;
   onlyRead: boolean = false;
+  fotostring: string;
    
 
   constructor(
@@ -40,6 +41,7 @@ export class ClienteMisDireccionesComponent implements OnInit {
     this.cargarDirecciones();
     this.principal = false;
     this.cantDirecciones();
+    this.obtenerFoto(this.tokenService.getUsername());
    
     
 
@@ -121,6 +123,17 @@ export class ClienteMisDireccionesComponent implements OnInit {
       );
       
 
+    }
+
+    obtenerFoto(email : string){
+      this.clienteService.obtenerMisDatos(email).subscribe(data =>{
+          sessionStorage.setItem('fotoPerfil', data.foto)
+  
+          this.fotostring = sessionStorage.getItem('fotoPerfil')
+          console.log(this.fotostring);
+          
+      });
+  
     }
     
 }

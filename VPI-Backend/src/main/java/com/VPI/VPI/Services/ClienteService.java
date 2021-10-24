@@ -1,6 +1,7 @@
 package com.VPI.VPI.Services;
 
 
+import ch.qos.logback.core.net.server.Client;
 import com.VPI.VPI.Dtos.*;
 import com.VPI.VPI.Entities.*;
 import com.VPI.VPI.Repositories.*;
@@ -418,6 +419,19 @@ public class ClienteService implements IClienteService {
 
         direccionRepository.save(dir.get());
 
+    }
+
+    public ClienteDto obtenerMisDatos(String email){
+
+        Optional<ClienteEntity> clienteEntity = clienteRepository.findByEmail(email);
+
+        ClienteDto clienteDto = new ClienteDto();
+        clienteDto.setFoto(clienteEntity.get().getFoto());
+        clienteDto.setNombre(clienteEntity.get().getNombre());
+        clienteDto.setCelular(clienteEntity.get().getCelular());
+        clienteDto.setApellido(clienteEntity.get().getApellido());
+
+        return  clienteDto;
     }
 
 

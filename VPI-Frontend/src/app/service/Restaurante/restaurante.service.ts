@@ -10,6 +10,7 @@ import { Reclamo } from '../../models/Reclamo/Reclamo';
 import { AceptaReclamo } from 'src/app/models/Reclamo/AceptaReclamo';
 import { RechazaReclamo } from '../../models/Reclamo/RechazaReclamo copy';
 import { Menu } from '../../models/Restaurante/Menu';
+import { Restaurante } from 'src/app/models/Restaurante/Restaurante';
 
 @Injectable({
   providedIn: 'root'
@@ -63,5 +64,12 @@ public registrarPago(pago: number): Observable<number> {
 public getMenus(idRestaurante: string): Observable<Menu[]> {
   return this.httpClient.get<Menu[]>( `${this.Base+'restaurante/getMenus?idRestauarante='}${idRestaurante}`);
 }
+
+public obtenerMisDatos(email : string):Observable<Restaurante>{
+  return this.httpClient.get<Restaurante>(`${this.Base}restaurante/obtenerMisDatos/${email}`);
+}
+
+
+
 
 }

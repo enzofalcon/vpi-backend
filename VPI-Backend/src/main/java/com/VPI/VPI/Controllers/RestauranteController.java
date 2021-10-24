@@ -151,4 +151,11 @@ public class RestauranteController{
 
         return  new ResponseEntity<>(HttpStatus.OK);
     }
+
+    @GetMapping("obtenerMisDatos/{email}")
+    public RestauranteDto obtenerMisDatos(@PathVariable("email") String email ){
+
+        return restauranteService.obtenerMisDatos(email);
+
+    }
 }

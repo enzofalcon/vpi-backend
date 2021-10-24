@@ -46,7 +46,7 @@ export class IndexComponent implements OnInit {
         this.isCliente = true; 
       }
     })
-
+    this.obtenerFoto(this.tokenService.getUsername())
     this.cargarPedidosPendientes();
   }
 
@@ -89,6 +89,13 @@ export class IndexComponent implements OnInit {
          console.log(err);
         }
       );
+    }
+
+    obtenerFoto(email : string){
+      this.restauranteService.obtenerMisDatos(email).subscribe(data =>{
+          sessionStorage.setItem('fotoPerfil', data.foto)
+      });
+  
     }
 
     

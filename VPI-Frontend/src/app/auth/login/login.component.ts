@@ -8,6 +8,7 @@ import { Email } from 'src/app/models/usuario/email';
 import { EmailPasswordService } from 'src/app/service/email-password.service';
 import { ClienteService } from '../../service/Cliente/cliente.service';
 import { equal } from 'assert';
+import { stringify } from 'querystring';
 
 
 
@@ -102,12 +103,15 @@ export class LoginComponent implements OnInit {
             }
           })
           
-          if(this.isCliente){      
+          if(this.isCliente){
+
           this.router.navigate(['/clienteRestaurante']);
           }
           else{
             this.router.navigate(['/homeRest'])
           }
+
+
         }else{
           this.isLogged = false;   
           this.toastr.error('Usuario con credenciales invalidas para el tipo de aplicacion', '',{
@@ -152,6 +156,8 @@ export class LoginComponent implements OnInit {
     )
 
   }
+
+  
 
   
   
