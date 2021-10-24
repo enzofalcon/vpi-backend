@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
+import { Observable, of } from 'rxjs';
 import { Reclamo } from 'src/app/models/Reclamo/Reclamo';
 import { ClienteService } from 'src/app/service/Cliente/cliente.service';
 import { TokenService } from 'src/app/service/token.service';
 import { Pedido } from '../../models/Pedido/Pedido';
 import { PedidoDetalle } from '../../models/Pedido/PedidoDetalle';
+import { equal } from 'assert';
 
 @Component({
   selector: 'app-clienteMisPedidos',
@@ -23,7 +25,8 @@ export class ClienteMisPedidosComponent implements OnInit {
   ) { }
 
   email: string;
-  pedidos: PedidoDetalle[] = [];
+  pedidos: Observable<PedidoDetalle[]>;
+  ped: PedidoDetalle[] = [];
   pago: string;
   filtro: string;
   seleccionado: string = "";
@@ -31,20 +34,33 @@ export class ClienteMisPedidosComponent implements OnInit {
   comentario: string = "";
   reclamo: Reclamo;
   idPedidoSeleccionado: number;
+  pendientes: PedidoDetalle[] = [];
+  pedFiltro: PedidoDetalle[] = [];
+  textoBusqueda: string = '';
+  pedidoBusequeda: PedidoDetalle[] = [];
+  estado: string = '';
+  busqueda: boolean = false;
+  pedB: PedidoDetalle[] = [];
+  
+  
+   
 
 
   ngOnInit() {
     this.cargarPedidos();
-    this.filtro = 'none'
-    console.log(this.filtro)
+    this.filtro = 'none';
+     
+ 
+    
   }
 
   cargarPedidos() {
     this.email = this.tokenService.getUsername();
     this.clienteService.getPedidos(this.email).subscribe(
       data => {
-        this.pedidos = data;
-        
+        this.ped = data;
+        this.pedFiltro = data;  
+        this.pedidos = of(this.ped);        
       },
       err => {
         console.log(err);
@@ -54,13 +70,41 @@ export class ClienteMisPedidosComponent implements OnInit {
 
   setFiltro(filtro: string){
     this.filtro = filtro;
-    console.log('set' + this.filtro)
-  }
+    this.pedFiltro = [];
+    if(filtro === 'Confirmado'){
+      for(let i in this.ped){
+        if(this.ped[i].estado === 'Confirmado'){
+          this.pedFiltro.push(this.ped[i]);   
+        }  
+      }
+      this.pedidos = of(this.pedFiltro);
+    }
+    if(filtro === 'Pendiente'){
+      for(let i in this.ped){
+        if(this.ped[i].estado === 'Pendiente'){
+          this.pedFiltro.push(this.ped[i]);   
+        }  
+      }
+      this.pedidos = of(this.pedFiltro);
+    }
+    if(filtro === 'Rechazado'){
+      for(let i in this.ped){
+        if(this.ped[i].estado === 'Rechazado'){
+          this.pedFiltro.push(this.ped[i]);   
+        }  
+      }
+      this.pedidos = of(this.pedFiltro);
+      
+    }if(filtro === 'none'){
+      for(let i in this.ped){
+        this.pedFiltro.push(this.ped[i]);   
+      }   
+      this.pedidos = of(this.ped);
+      }
+  
+}
 
-  getFiltro(){
-    console.log('get' + this.filtro)
-    return this.filtro;
-  }
+
 
   realizarReclamo(){
     console.log(this.seleccionado);
@@ -85,6 +129,32 @@ export class ClienteMisPedidosComponent implements OnInit {
       this.idPedidoSeleccionado = pedido.idPedido;
     }
 
+
+    onKey(event: any) {
+      this.pedidos = of(this.pedFiltro);
+      this.pedidoBusequeda = [];
+      this.pedidos.subscribe(
+        data => {
+          this.pedB = data;           
+        }
+      );
+      this.textoBusqueda = event.target.value;
+      this.textoBusqueda = this.textoBusqueda.toLocaleLowerCase();
+      
+      for(let i in this.pedB){
+        this.estado = String(this.pedB[i].estado).toLocaleLowerCase();
+        if(this.estado.search(this.textoBusqueda) != -1){
+          this.pedidoBusequeda.push(this.pedB[i]);
+          this.busqueda = true;
+
+        }  
+      }
+      if(this.busqueda){
+      this.pedidos = of(this.pedidoBusequeda);
+    }else{
+      this.pedidos = of(this.pedFiltro);
+    }
+  }
 
 
 }

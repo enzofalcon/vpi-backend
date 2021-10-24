@@ -27,6 +27,7 @@
     color: #ffff;
     font-size: 15px;
 }
+
 .title_col_4 {
     background-color: #fdcc46;
     height: 50px;
@@ -98,14 +99,17 @@
 .container {
     margin-bottom: 40px;
 }
-.modal-content{
+
+.modal-content {
     margin-top: 30vh;
     border-radius: 30px;
 }
-.form-outline{
+
+.form-outline {
     margin: 20px 15px;
 }
-.modal-header{
+
+.modal-header {
     background-color: #ecb725;
     color: #ffff;
     border-radius: 30px;
@@ -113,20 +117,25 @@
     width: 350px;
     height: 55px;
 }
-.modal-body{
+
+.modal-body {
     margin: 30px 50px 0 50px;
 }
-.modal-title{
+
+.modal-title {
     margin-left: 20px;
 }
-td{
+
+td {
     font-size: 18px;
 }
-.row{
+
+.row {
     display: flex;
     justify-content: center;
 }
-.navbar{
+
+.navbar {
     background-color: rgba(34, 51, 34, 0);
     box-shadow: none;
 }

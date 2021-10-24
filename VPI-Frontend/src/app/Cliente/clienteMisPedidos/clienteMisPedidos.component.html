@@ -9,12 +9,21 @@
             <nav class="navbar">
 
                 <div class="container-fluid">
-                    <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('Entregado')"> Entregados </button>
+                    <!--<button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('Entregado')"> Entregados </button>-->
                     <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('Pendiente')"> Pendientes </button>
                     <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('Confirmado')"> Confirmados </button>
                     <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('Rechazado')"> Rechazados </button>
                     <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('none')"> Todos </button>
+
                 </div>
+                <form class="search-container" action="//llamaswill.tumblr.com/search">
+                    <input id="search-box" type="text" class="search-box" (keyup)="onKey($event)" />
+                    <p>{{textoBusqueda}}</p>
+                    <label for="search-box"><span class="fas fa-search"></span></label>
+                    <input type="submit" id="search-submit" />
+                </form>
+
+
             </nav>
             <table class="table table-hover">
                 <thead>
@@ -26,9 +35,9 @@
                         <th> </th>
                     </tr>
                 </thead>
-                <tbody *ngFor="let pedido of pedidos">
+                <tbody *ngFor="let pedido of pedidos | async">
                     <!-- <ng-container *ngFor="let group of groups"> -->
-                    <tr *ngIf= "getFiltro() === 'none'">
+                    <tr>
                         <td>{{pedido.idPedido}}</td>
                         <td>{{pedido.estado}}</td>
                         <td>$ {{pedido.precioTotal}}</td>
@@ -62,9 +71,14 @@
                                                         </td>
                                                     </tr>
                                                 </table>
-                    
+
                                             </ul>
                                         </div>
+
+
+
+
+
                                         <div class="modal-footer">
                                             <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" data-mdb-dismiss="modal"> Cerrar</button>
                                         </div>
@@ -86,27 +100,27 @@
                                                 <option value="Compensacion">Compensación</option>
                                           </select>
 
-                                          <br>
-                                          <div class="poll-options">
-                                              <span>Comentario</span>
-                                            <textarea type="text" class="form-control"  style="height: 100px;" minlength=2 [(ngModel)]="comentario"></textarea>
-                                        </div>
-                                        <br>
-                                        <button type="button" class="btn btn-secondary" (click)="realizarReclamo()" data-mdb-dismiss="modal">Realizar reclamo</button>
+                                            <br>
+                                            <div class="poll-options">
+                                                <span>Comentario</span>
+                                                <textarea type="text" class="form-control" style="height: 100px;" minlength=2 [(ngModel)]="comentario"></textarea>
+                                            </div>
+                                            <br>
+                                            <button type="button" class="btn btn-secondary" (click)="realizarReclamo()" data-mdb-dismiss="modal">Realizar reclamo</button>
 
-                                        
+
                                         </div>
                                         <div class="modal-footer">
                                             <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" data-mdb-dismiss="modal"> Cerrar</button>
                                         </div>
-                                        
+
                                     </div>
                                 </div>
                             </div>
                         </td>
                     </tr>
-                    
-                    <tr class="collapse" >
+
+                    <tr class="collapse">
 
                     </tr>
                 </tbody>
