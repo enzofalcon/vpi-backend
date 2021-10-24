@@ -486,12 +486,13 @@ public class RestauranteService implements IRestauranteService {
 
     }
 
-<<<<<<< HEAD
+
     @Override
     public List<MenuDto> listMenus(String email) {
         List<MenuDto> menusDto = mapMenuToDtos(menuRepository.menusRestauranteEmail(email));
         return menusDto;
-=======
+    }
+
     public List<AltaAgregadoDto> listarAgregados(String idRestaurante){
 
         Optional<RestauranteEntity> restaurante = restauranteRepository.findByEmail(idRestaurante);
@@ -511,8 +512,8 @@ public class RestauranteService implements IRestauranteService {
 
         }
 
-        return  agregadosDtos;
->>>>>>> dbaebbd495346896af2b466ec2b24507acbe2bc7
+        return agregadosDtos;
+
     }
 
 
