@@ -102,7 +102,7 @@ export class LoginComponent implements OnInit {
               this.isCliente = true; 
             }
           })
-          
+         
           if(this.isCliente){
 
           this.router.navigate(['/clienteRestaurante']);
@@ -110,6 +110,7 @@ export class LoginComponent implements OnInit {
           else{
             this.router.navigate(['/homeRest'])
           }
+          
 
 
         }else{
@@ -119,6 +120,7 @@ export class LoginComponent implements OnInit {
           });
           sessionStorage.clear();
         }
+        
         
       },
       err=>{
@@ -156,6 +158,8 @@ export class LoginComponent implements OnInit {
     )
 
   }
+
+  
 
   
 

@@ -5,6 +5,7 @@ import { Restaurante } from 'src/app/models/Restaurante/Restaurante';
 import { RestauranteService } from '../service/Restaurante/restaurante.service';
 import { AbrirCerrar } from '../models/Restaurante/AbrirCerrar';
 import { environment } from 'src/environments/environment';
+import { ClienteService } from '../service/Cliente/cliente.service';
 
 @Component({
   selector: 'app-menu',
@@ -14,8 +15,8 @@ import { environment } from 'src/environments/environment';
 export class MenuComponent implements OnInit {
 
   s3Url: string = environment.s3url;
-  fotostring: string = sessionStorage.getItem('fotoPerfil')
-
+  
+  fotostring: string;
   isLogged = false;
   isCliente = false;
   roles : string[];
@@ -30,10 +31,13 @@ export class MenuComponent implements OnInit {
     private tokenService: TokenService,
     private restauranteService: RestauranteService,
     private toastr : ToastrService,
+    private clienteService: ClienteService
 
     ) { }
 
   ngOnInit() {
+    
+    
     if(this.tokenService.getToken()){
       this.isLogged = true;
     }else{
@@ -50,7 +54,7 @@ export class MenuComponent implements OnInit {
     if(!this.isCliente){
       this.isAbierto();
     }
-    
+    this.obtenerFoto(this.tokenService.getUsername())
     
   }
 
@@ -114,6 +118,24 @@ export class MenuComponent implements OnInit {
         }
       );
     }
+
+    obtenerFoto(email : string){
+
+      if(this.isCliente){
+      this.clienteService.obtenerMisDatos(email).subscribe(data =>{
+        this.fotostring = data.foto
+          
+      });
+    }else{
+      this.restauranteService.obtenerMisDatos(email).subscribe(data =>{
+        this.fotostring = data.foto
+          
+      });
+    }
+  
+    }
+
+    
 
   
 

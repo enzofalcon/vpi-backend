@@ -30,6 +30,7 @@ export class ClienteRestaurantesComponent implements OnInit {
 
     this.cantDirecciones();
     this.cargarRestaurantes();
+    
 
   }
 
@@ -67,5 +68,7 @@ export class ClienteRestaurantesComponent implements OnInit {
      
 
     }
+
+    
 
 }
