@@ -41,4 +41,6 @@ public interface IRestauranteService {
 
     List<AltaAgregadoDto> listarAgregados(String idRestaurante);
 
+    void eliminarMenu(Integer idMenu);
+
 }

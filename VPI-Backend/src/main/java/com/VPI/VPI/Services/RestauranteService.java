@@ -516,5 +516,12 @@ public class RestauranteService implements IRestauranteService {
 
     }
 
+    public  void eliminarMenu(Integer idMenu){
+
+        Optional <MenuEntity> menu = menuRepository.findByIdMenu(idMenu);
+
+        menuRepository.delete(menu.get());
+    }
+
 
 }

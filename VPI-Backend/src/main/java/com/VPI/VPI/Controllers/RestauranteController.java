@@ -143,4 +143,12 @@ public class RestauranteController{
 
         return restauranteService.listarAgregados(id);
     }
+
+    @PostMapping("eliminarMenu/{id}")
+    public  ResponseEntity<?> eliminarMenu (@PathVariable("id") Integer id){
+
+        restauranteService.eliminarMenu(id);
+
+        return  new ResponseEntity<>(HttpStatus.OK);
+    }
 }
