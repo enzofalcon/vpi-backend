@@ -481,5 +481,27 @@ public class RestauranteService implements IRestauranteService {
 
     }
 
+    public List<AltaAgregadoDto> listarAgregados(String idRestaurante){
+
+        Optional<RestauranteEntity> restaurante = restauranteRepository.findByEmail(idRestaurante);
+        List<AgregadoEntity> agregadosEntity = agregadoRepository.findByRestaurante(restaurante.get());
+
+        List<AltaAgregadoDto> agregadosDtos = new ArrayList<>();
+
+        for(AgregadoEntity a : agregadosEntity){
+
+            AltaAgregadoDto agregadoDto = new AltaAgregadoDto();
+            agregadoDto.setRestaurante(a.getRestaurante().getEmail());
+            agregadoDto.setCosto(a.getCosto());
+            agregadoDto.setNombre(a.getNombre());
+            agregadoDto.setId(a.getId());
+
+            agregadosDtos.add(agregadoDto);
+
+        }
+
+        return  agregadosDtos;
+    }
+
 
 }

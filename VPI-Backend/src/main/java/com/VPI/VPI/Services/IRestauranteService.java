@@ -36,4 +36,5 @@ public interface IRestauranteService {
     void eliminarCalificacionCliente(CalificacionDto calificacionDto);
     void eliminarAgregado(Integer id);
     void modificarAgregado(ModificacionAgregadoDto modificacionAgregadoDto);
+    List<AltaAgregadoDto> listarAgregados(String idRestaurante);
 }
