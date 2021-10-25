@@ -80,6 +80,7 @@ export class ClienteMisDireccionesComponent implements OnInit {
   }
 
   registrarDireccion(){
+   
     this.email = this.tokenService.getUsername();
     if(!this.onlyRead){
       this.principal = true;
@@ -96,6 +97,7 @@ export class ClienteMisDireccionesComponent implements OnInit {
             if(this.cantDir == 0 ){
               this.router.navigate(['/clienteRestaurante']);
             } 
+            this.limpiarForm();
            
             
           },
@@ -179,9 +181,7 @@ export class ClienteMisDireccionesComponent implements OnInit {
               this.cargarDirecciones();
               if(this.cantDir == 0 ){
                 this.router.navigate(['/clienteRestaurante']);
-              } 
-             
-              
+              }         
             },
             err=>{
                 this.toastr.error( 'error', '',{
@@ -191,8 +191,35 @@ export class ClienteMisDireccionesComponent implements OnInit {
             }
           );
           this.cargarDirecciones();
-          
-         
     }
-    
+
+    eliminarDireccion(id: number){
+      if(this.direccionSeleccionada.principal){
+        this.toastr.error( 'No puedes eliminar la direccion principal', '',{
+          timeOut: 3000, positionClass: 'toast-top-center',
+        });
+
+      }
+      else{
+      this.clienteService.eliminarDireccion(id).subscribe(
+        data=> {
+          this.toastr.success('Dirreccion elimanda con exito', '',{
+            timeOut: 3000, positionClass: 'toast-top-center'
+          });
+          console.log(data);
+            this.cargarDirecciones();
+            if(this.cantDir == 0 ){
+              this.router.navigate(['/clienteRestaurante']);
+            }             
+          },
+          err=>{
+              this.toastr.error( 'error', '',{
+              timeOut: 3000, positionClass: 'toast-top-center',
+            });
+           console.log(err);
+          }
+        );
+        this.cargarDirecciones();
+    }
+  }
 }

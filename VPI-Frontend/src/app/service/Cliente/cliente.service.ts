@@ -93,8 +93,13 @@ public puedeCalificar(calificacion: Calificacion):Observable<boolean>{
 public obtenerCalificacionRestaurante(calificacion: Calificacion):Observable<number>{
   return this.httpClient.post<number>(this.Base + 'cliente/obtenerCalificacionRestaurante', calificacion);
 }
+
 public eliminarCalificacion(calificacion: Calificacion):Observable<any>{
   return this.httpClient.post<any>(this.Base + 'cliente/eliminarCalificacion', calificacion);
+}
+
+public eliminarDireccion(idDireccion: number):Observable<any>{
+  return this.httpClient.post<any>(this.Base + 'cliente/eliminarDireccion', idDireccion);
 }
 
 }

@@ -47,7 +47,7 @@
                                                 <h5 class="modal-title" id="exampleModalLabel">Modificar dirección</h5>
                                                 <i class="fas fa-times" data-mdb-dismiss="modal"></i>
                                             </div>
-                                            <div class="modal-body">
+                                            <div class="modal-body" *ngIf="abrirModal">
                                                 <div class="row">
                                                     <div class="col">
                                                         <ul class="d-flex justify-content-center list-unstyled">
@@ -59,7 +59,7 @@
                                                     <div class="col">
                                                         <div class="form-outline">
                                                             <label>Nombre</label>
-                                                            <input type="text" name="nombre" id="nombre" class="form-control" value="{{direccion.nombre}}" disabled />
+                                                            <input type="text" name="nombre" id="nombre" class="form-control" value="{{direccionSeleccionada.nombre}}" disabled />
                                                         </div>
                                                     </div>
                                                 </div>
@@ -67,20 +67,20 @@
                                                     <div class="col-sm-3">
                                                         <div class="form-outline">
                                                             <label>Numero</label>
-                                                            <input type="text" id="numero" name="numero" class="form-control form-control-lg" [(ngModel)]="numero" value="{{direccion.numero}}" />
+                                                            <input type="text" id="numero" name="numero" class="form-control form-control-lg" [(ngModel)]="numero" value="{{direccionSeleccionada.numero}}" />
 
                                                         </div>
                                                     </div>
                                                     <div class="col-sm-3">
                                                         <div class="form-outline">
                                                             <label>Apto</label>
-                                                            <input type="text" id="formControlLg" name="apto" class="form-control form-control-lg" [(ngModel)]="apto" value="{{direccion.apto}}" />
+                                                            <input type="text" id="formControlLg" name="apto" class="form-control form-control-lg" [(ngModel)]="apto" value="{{direccionSeleccionada.apto}}" />
                                                         </div>
                                                     </div>
                                                     <div class="col">
                                                         <div class="form-outline">
                                                             <label>Calle</label>
-                                                            <input type="text" id="formControlLg" name="calle" class="form-control form-control-lg" [(ngModel)]="calle" value="{{direccion.calle}}" />
+                                                            <input type="text" id="formControlLg" name="calle" class="form-control form-control-lg" [(ngModel)]="calle" value="{{direccionSeleccionada.calle}}" />
                                                         </div>
                                                     </div>
                                                 </div>
@@ -88,13 +88,13 @@
                                                     <div class="col">
                                                         <div class="form-outline">
                                                             <label>Esquina</label>
-                                                            <input type="text" id="formControlLg" name="esquina" class="form-control form-control-lg" [(ngModel)]="esquina" value="{{direccion.esquina}}" />
+                                                            <input type="text" id="formControlLg" name="esquina" class="form-control form-control-lg" [(ngModel)]="esquina" value="{{direccionSeleccionada.esquina}}" />
                                                         </div>
                                                     </div>
                                                     <div class="col">
                                                         <div class="form-outline">
                                                             <label>Barrio</label>
-                                                            <input type="text" id="formControlLg" name="barrio" class="form-control form-control-lg" [(ngModel)]="barrio" value="{{direccion.barrio}}" />
+                                                            <input type="text" id="formControlLg" name="barrio" class="form-control form-control-lg" [(ngModel)]="barrio" value="{{direccionSeleccionada.barrio}}" />
                                                         </div>
                                                     </div>
                                                 </div>
@@ -106,7 +106,7 @@
                                     </form>
                                 </div>
                             </div>
-                            <a data-mdb-toggle="modal" data-mdb-target="#eliminarDirModal"><i class="fas fa-backspace expanded" ></i></a>
+                            <a data-mdb-toggle="modal" data-mdb-target="#eliminarDirModal" (click)="seleccionar(direccion)"><i class="fas fa-backspace expanded" ></i></a>
                             <div class="modal fade" id="eliminarDirModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                                 <div class="modal-dialog">
                                     <div class="modal-content">
@@ -114,11 +114,11 @@
                                             <h5 class="modal-title" id="exampleModalLabel">Eliminar dirección</h5>
                                             <i class="fas fa-times " data-mdb-dismiss="modal"></i>
                                         </div>
-                                        <div class="modal-body text-center">
-                                            <h6 class="delete-h6">Se eliminará la dirección ..Nombre de dir..</h6>
+                                        <div class="modal-body text-center" *ngIf="abrirModal">
+                                            <h6 class="delete-h6">Se eliminará la dirección {{direccionSeleccionada.nombre}}</h6>
                                         </div>
                                         <div class="modal-footer text-center">
-                                            <button type="button" class="centrado btn btn-warning btn-rounded">Confirmar Eliminación</button>
+                                            <button type="button" class="centrado btn btn-warning btn-rounded" (click)="eliminarDireccion(direccionSeleccionada.id)" data-mdb-dismiss="modal">Confirmar Eliminación</button>
                                         </div>
                                     </div>
                                 </div>
