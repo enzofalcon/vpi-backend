@@ -10,6 +10,7 @@ import { ToastrService } from 'ngx-toastr';
 import { Favorito } from '../../../models/Cliente/Favorito';
 import { Restaurante } from '../../../models/Restaurante/Restaurante';
 import { environment } from 'src/environments/environment';
+import { Calificacion } from 'src/app/models/Cliente/Calificacion';
 
 @Component({
   selector: 'app-MenusRestaurante',
@@ -55,6 +56,9 @@ export class MenusRestauranteComponent implements OnInit {
   rating = 0;
   hoverState = 0;
   fotoMenu: string;
+  calificacion : Calificacion;
+  puedeCalificarVar: boolean = false;
+  micalificacion: number = 0;
   
   
   
@@ -82,10 +86,8 @@ export class MenusRestauranteComponent implements OnInit {
     this.cantidad = 1;
     this.sinItems = true;
     this.cargarDatosRest();
+    
      
-    
-    
-
 }
 
 
@@ -99,6 +101,17 @@ export class MenusRestauranteComponent implements OnInit {
 
   updateRating(i) {
     this.rating = i;
+    this.calificacion = new Calificacion(this.restaurante.email,this.tokenServie.getUsername(),true,this.rating);
+    console.log(this.calificacion);
+    this.clienteService.calificarRestaurante(this.calificacion).subscribe(
+      data=>{
+        this.toastr.success('Gracias por su califiacion', '',{
+          timeOut: 3000, positionClass: 'toast-top-center'
+        });
+        this.micalificacion = this.rating;
+      }
+    )
+    console.log(this.rating);
   }
 
 cargarMenus(): void {
@@ -263,6 +276,7 @@ agregarFavorito(){
         data => {
           this.restaurante = data;
           this.buscarFavorito();
+          this.puedeCalificar();
         },
         err => {
           console.log(err);
@@ -282,6 +296,52 @@ agregarFavorito(){
           }
         );
       }
+
+    puedeCalificar(){
+      this.idCliente = this.tokenServie.getUsername();
+      
+      this.calificacion = new Calificacion(this.restaurante.email,this.idCliente,true,0);
+      
+      this.clienteService.puedeCalificar(this.calificacion).subscribe(
+        data=>{
+          this.puedeCalificarVar = data
+          if(this.puedeCalificarVar){
+              this.clienteService.obtenerCalificacionRestaurante(this.calificacion).subscribe(
+                data=>{
+                  this.micalificacion = data;
+                  
+                  if(this.micalificacion > 0){
+                    this.hoverState = this.micalificacion;
+                    this.rating = this.micalificacion;
+                  }
+                }
+              )
+          }
+        }
+      )
+    }
+
+    eliminarCalificacion(){
+
+      this.idCliente = this.tokenServie.getUsername();
+      
+      this.calificacion = new Calificacion(this.restaurante.email,this.idCliente,true,0);
+
+      this.clienteService.eliminarCalificacion(this.calificacion).subscribe(
+        data=>{
+
+          this.toastr.success('Calificacion eliminada con exito', '',{
+            timeOut: 3000, positionClass: 'toast-top-center'
+          });
+
+          this.micalificacion = 0;
+          this.hoverState = 0;
+          this.rating = 0;
+
+        }
+      )
+
+    }
 
     
 

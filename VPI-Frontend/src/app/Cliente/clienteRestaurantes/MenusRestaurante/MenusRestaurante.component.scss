@@ -1,3 +1,15 @@
 .flex-container {
-    display: flex;
+  display: inline;
+  float: right;
   }
+
+
+  .card-text{
+    display: inline;
+  }
+
+  .fa-backspace{
+    font-size: 20px;
+    color: rgb(214, 70, 99);
+    margin-top: 10px;
+}

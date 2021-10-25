@@ -4,8 +4,19 @@ public class CalificacionDto {
 
     private String idRestaurante;
     private String idCliente;
-    private Boolean isCliente;
+    private Boolean cliente;
     private Integer puntuacion;
+
+
+    public Boolean getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Boolean cliente) {
+        this.cliente = cliente;
+    }
+
+
 
     public String getIdRestaurante() {
         return idRestaurante;
@@ -23,13 +34,6 @@ public class CalificacionDto {
         this.idCliente = idCliente;
     }
 
-    public Boolean getCliente() {
-        return isCliente;
-    }
-
-    public void setCliente(Boolean cliente) {
-        isCliente = cliente;
-    }
 
     public Integer getPuntuacion() {
         return puntuacion;

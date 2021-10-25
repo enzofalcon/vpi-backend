@@ -12,6 +12,7 @@ import { Favorito } from '../../models/Cliente/Favorito';
 import { PedidoConfirmar } from '../../models/Pedido/PedidoConfirmar';
 import { Reclamo } from 'src/app/models/Reclamo/Reclamo';
 import { Cliente } from 'src/app/models/Cliente/Cliente';
+import { Calificacion } from 'src/app/models/Cliente/Calificacion';
 
 
 @Injectable({
@@ -81,6 +82,19 @@ public obtenerMisDatos(email : string):Observable<Cliente>{
 
 public modificarDireccion(direccion: Direccion): Observable<Direccion> {
   return this.httpClient.post<Direccion>(this.Base + 'cliente/modificarDireccion', direccion);
+}
+public calificarRestaurante(calificacion: Calificacion):Observable<any>{
+  return this.httpClient.post<any>(this.Base + 'cliente/calificarRestaurante', calificacion);
+}
+
+public puedeCalificar(calificacion: Calificacion):Observable<boolean>{
+  return this.httpClient.post<boolean>(this.Base + 'cliente/puedeCalificar', calificacion);
+}
+public obtenerCalificacionRestaurante(calificacion: Calificacion):Observable<number>{
+  return this.httpClient.post<number>(this.Base + 'cliente/obtenerCalificacionRestaurante', calificacion);
+}
+public eliminarCalificacion(calificacion: Calificacion):Observable<any>{
+  return this.httpClient.post<any>(this.Base + 'cliente/eliminarCalificacion', calificacion);
 }
 
 }

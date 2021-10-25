@@ -146,6 +146,20 @@ public class ClienteController {
 
     }
 
+    @PostMapping("puedeCalificar")
+    public Boolean puedeCalificar(@Valid @RequestBody CalificacionDto calificacionDto) {
+
+        return clienteService.puedeCalificar(calificacionDto);
+    }
+    @PostMapping("obtenerCalificacionRestaurante")
+    public Integer obtenerCalificacionRestaurante(@Valid @RequestBody CalificacionDto calificacionDto) {
+
+        return clienteService.obtenerCalificacionRestaurante(calificacionDto);
+    }
+
+
+
+
 
 
 }

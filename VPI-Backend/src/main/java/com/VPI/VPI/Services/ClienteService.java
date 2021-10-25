@@ -434,5 +434,29 @@ public class ClienteService implements IClienteService {
         return  clienteDto;
     }
 
+    public Boolean puedeCalificar(CalificacionDto calificacionDto){
+
+        Optional<RestauranteEntity> restaurante = restauranteRepository.findByEmail(calificacionDto.getIdRestaurante());
+        Optional<ClienteEntity> cliente = clienteRepository.findByEmail(calificacionDto.getIdCliente());
+        List<PedidoEntity> pedidos = pedidoRepository.findByRestauranteAndCliente(restaurante.get(),cliente.get());
+
+        if (pedidos.stream().count() > 0){
+            return true;
+        }else
+            return  false;
+    }
+
+    public  Integer obtenerCalificacionRestaurante(CalificacionDto calificacionDto){
+
+        Integer calificacion = 0;
+        List<CalificacionEntity> cal = calificacionRepository.obtenerCalificacionCliente(calificacionDto.getIdCliente(),calificacionDto.getIdRestaurante());
+
+        if(cal.stream().count() > 0) {
+            calificacion = cal.get(0).getPuntuacion();
+        }
+
+        return  calificacion;
+    }
+
 
 }

@@ -30,7 +30,8 @@ public interface IClienteService {
     void eliminarDireccion(Integer id);
     void modificarDireccion(ModificarDireccionDto modificarDireccionDto);
     ClienteDto obtenerMisDatos(String email);
-
+    Boolean puedeCalificar(CalificacionDto calificacionDto);
+    Integer obtenerCalificacionRestaurante(CalificacionDto calificacionDto);
 
 
 
