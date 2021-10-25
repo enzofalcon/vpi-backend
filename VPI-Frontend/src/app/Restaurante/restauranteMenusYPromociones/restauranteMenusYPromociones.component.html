@@ -174,34 +174,36 @@
                                 <td><b>{{agregado.nombre}}</b></td>
                                 <td>${{agregado.costo}}</td>
                                 <td>
-                                    <a href="#" data-mdb-toggle="modal" data-mdb-target="#modificarAgregado"><i class="fas fa-pen"></i></a>
+                                    <a href="#" data-mdb-toggle="modal" data-mdb-target="#modificarAgregado" (click)="seleccionar(agregado)"><i class="fas fa-pen"></i></a>
                                     <!-- Modal -->
                                     <div class="modal fade" id="modificarAgregado" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                                         <div class="modal-dialog">
-                                            <div class="modal-content">
-                                                <div class="modal-header">
-                                                    <h5 class="modal-title" id="exampleModalLabel">Modificar agregado</h5>
-                                                    <i class="fas fa-times" data-mdb-dismiss="modal"></i>
-                                                </div>
-                                                <div class="modal-body">
-                                                    <form>
-                                                        <div class="form-outline mb-4">
-                                                            <input class="form-control" id="formControlDisabled" type="text" placeholder="Nombre" aria-label="disabled input example" disabled />
-                                                        </div>
+                                            <form #f="ngForm" (ngSubmit)="modificarAgregado(agregadoSeleccionado.id)" novalidate>
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title" id="exampleModalLabel">Modificar agregado</h5>
+                                                        <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+                                                    </div>
+                                                    <div class="modal-body" *ngIf="abrirModal">
+                                                        <form>
+                                                            <div class="form-outline mb-4">
+                                                                <input class="form-control" id="formControlDisabled" type="text" placeholder="Nombre" aria-label="disabled input example" value="{{agregadoSeleccionado.nombre}}" disabled />
+                                                            </div>
 
-                                                        <div class="form-outline mb-4">
-                                                            <input type="number" id="form5Example2" class="form-control" />
-                                                            <label class="form-label" for="form5Example2">Precio</label>
-                                                        </div>
-                                                    </form>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" data-mdb-dismiss="modal">
+                                                            <div class="form-outline mb-4">
+                                                                <input type="number" id="formControlLg" name="costo" class="form-control form-control-lg" [(ngModel)]="costo" />
+                                                                <label class="form-label" for="form5Example2">Precio</label>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" data-mdb-dismiss="modal">
                             Cancelar
                           </button>
-                                                    <button type="submit" class="btn btn-warning btn-rounded">Confirmar</button>
+                                                        <button type="submit" class="btn btn-warning btn-rounded" (click)="modificarAgregado(agregadoSeleccionado.id)" data-mdb-dismiss="modal">Confirmar</button>
+                                                    </div>
                                                 </div>
-                                            </div>
+                                            </form>
                                         </div>
                                     </div>
 

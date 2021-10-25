@@ -22,58 +22,60 @@ Base = environment.base;
    
 constructor( private httpClient:HttpClient) { }
 
-public getPedidosSinPendientes(email: string): Observable<PedidoDetalle[]> {
-  return this.httpClient.get<PedidoDetalle[]>( `${this.Base+'restaurante/getPedidosSinPendientes?idRestaurante='}${email}`);
-}
-
-public getPedidosPendientes(email: string): Observable<PedidoDetalle[]> {
-  return this.httpClient.get<PedidoDetalle[]>( `${this.Base+'restaurante/getPedidosPendientes?idRestaurante='}${email}`);
-}
-public confirmPedido(pedidoConfirm: PedidoConfirmar): Observable<PedidoConfirmar> {
-  return this.httpClient.post<PedidoConfirmar>(this.Base + 'restaurante/confirmarPedido/', pedidoConfirm);
-}
-
-public crearAgregado(agregado: Agregado): Observable<Agregado> {
-  return this.httpClient.post<Agregado>(this.Base + 'restaurante/altaAgregado/', agregado);
-}
-
-public idAbierto(email: string): Observable<boolean> {
-  return this.httpClient.get<boolean>( `${this.Base+'restaurante/isAbierto?idRestaurante='}${email}`);
-}
-
-public abrirCerrarRest(abierto: AbrirCerrar): Observable<AbrirCerrar> {
-  return this.httpClient.post<AbrirCerrar>(this.Base + 'restaurante/abrirCerrar/', abierto);
-}
-
-public getReclamos(idRestaurante: string): Observable<Reclamo[]> {
-  return this.httpClient.get<Reclamo[]>( `${this.Base+'restaurante/getAllReclamos?idRestaurante='}${idRestaurante}`);
-}
-
-public aceptarReclamo(reclamo: AceptaReclamo): Observable<AceptaReclamo> {
-  return this.httpClient.post<AceptaReclamo>(this.Base + 'restaurante/aceptarReclamo/', reclamo);
-}
-
-public rechazarReclamo(reclamo: RechazaReclamo): Observable<RechazaReclamo> {
-  return this.httpClient.post<RechazaReclamo>(this.Base + 'restaurante/rechazarReclamo/', reclamo);
-}
-
-public registrarPago(pago: number): Observable<number> {
-  return this.httpClient.post<number>(this.Base + 'restaurante/pagoEnEfectivo/', pago);
-}
-
-public getMenus(idRestaurante: string): Observable<Menu[]> {
-  return this.httpClient.get<Menu[]>( `${this.Base+'restaurante/getMenus?idRestauarante='}${idRestaurante}`);
-}
-
-public obtenerMisDatos(email : string):Observable<Restaurante>{
-  return this.httpClient.get<Restaurante>(`${this.Base}restaurante/obtenerMisDatos/${email}`);
-}
-
-public getAgregados(idRestaurante: string): Observable<Agregado[]> {
-  return this.httpClient.get<Agregado[]>( `${this.Base+'restaurante/listarAgregados/'}${idRestaurante}`);
-}
-
-
+  public getPedidosSinPendientes(email: string): Observable<PedidoDetalle[]> {
+    return this.httpClient.get<PedidoDetalle[]>( `${this.Base+'restaurante/getPedidosSinPendientes?idRestaurante='}${email}`);
+  }
+  
+  public getPedidosPendientes(email: string): Observable<PedidoDetalle[]> {
+    return this.httpClient.get<PedidoDetalle[]>( `${this.Base+'restaurante/getPedidosPendientes?idRestaurante='}${email}`);
+  }
+  public confirmPedido(pedidoConfirm: PedidoConfirmar): Observable<PedidoConfirmar> {
+    return this.httpClient.post<PedidoConfirmar>(this.Base + 'restaurante/confirmarPedido/', pedidoConfirm);
+  }
+  
+  public crearAgregado(agregado: Agregado): Observable<Agregado> {
+    return this.httpClient.post<Agregado>(this.Base + 'restaurante/altaAgregado/', agregado);
+  }
+  
+  public idAbierto(email: string): Observable<boolean> {
+    return this.httpClient.get<boolean>( `${this.Base+'restaurante/isAbierto?idRestaurante='}${email}`);
+  }
+  
+  public abrirCerrarRest(abierto: AbrirCerrar): Observable<AbrirCerrar> {
+    return this.httpClient.post<AbrirCerrar>(this.Base + 'restaurante/abrirCerrar/', abierto);
+  }
+  
+  public getReclamos(idRestaurante: string): Observable<Reclamo[]> {
+    return this.httpClient.get<Reclamo[]>( `${this.Base+'restaurante/getAllReclamos?idRestaurante='}${idRestaurante}`);
+  }
+  
+  public aceptarReclamo(reclamo: AceptaReclamo): Observable<AceptaReclamo> {
+    return this.httpClient.post<AceptaReclamo>(this.Base + 'restaurante/aceptarReclamo/', reclamo);
+  }
+  
+  public rechazarReclamo(reclamo: RechazaReclamo): Observable<RechazaReclamo> {
+    return this.httpClient.post<RechazaReclamo>(this.Base + 'restaurante/rechazarReclamo/', reclamo);
+  }
+  
+  public registrarPago(pago: number): Observable<number> {
+    return this.httpClient.post<number>(this.Base + 'restaurante/pagoEnEfectivo/', pago);
+  }
+  
+  public getMenus(idRestaurante: string): Observable<Menu[]> {
+    return this.httpClient.get<Menu[]>( `${this.Base+'restaurante/getMenus?idRestauarante='}${idRestaurante}`);
+  }
+  
+  public obtenerMisDatos(email : string):Observable<Restaurante>{
+    return this.httpClient.get<Restaurante>(`${this.Base}restaurante/obtenerMisDatos/${email}`);
+  }
+  
+  public getAgregados(idRestaurante: string): Observable<Agregado[]> {
+    return this.httpClient.get<Agregado[]>( `${this.Base+'restaurante/listarAgregados/'}${idRestaurante}`);
+  }
+  
+  public modificarAgregado(agregado: Agregado): Observable<any> {
+    return this.httpClient.post<any>(this.Base + 'restaurante/modificarAgregado/', agregado);
+  }
 
 
 }

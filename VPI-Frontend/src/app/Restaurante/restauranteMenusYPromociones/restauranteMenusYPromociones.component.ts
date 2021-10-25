@@ -24,6 +24,9 @@ export class RestauranteMenusYPromocionesComponent implements OnInit {
   menus: Menu[] = [];
   s3Url: string = environment.s3url;
   agregados: Agregado[]= [];
+  agregadoSeleccionado: Agregado;
+  abrirModal: boolean = false;
+  costo: number;
 
   constructor(
     private tokenService: TokenService,
@@ -84,16 +87,53 @@ export class RestauranteMenusYPromocionesComponent implements OnInit {
     );
   }
 
-cargarAgregados() {
-  this.idRestaurante = this.tokenService.getUsername();
-  this.restauranteService.getAgregados(this.idRestaurante).subscribe(
-    data => {
-      this.agregados = data;
-    },
-    err => {
-      console.log(err);
+  cargarAgregados() {
+    this.idRestaurante = this.tokenService.getUsername();
+    this.restauranteService.getAgregados(this.idRestaurante).subscribe(
+      data => {
+        this.agregados = data;
+      },
+      err => {
+        console.log(err);
+      }
+    );
+  }
+  
+  seleccionar(agre: Agregado){
+    this.agregadoSeleccionado = agre;
+    this.abrirModal = true;
+  
+  }
+  
+  modificarAgregado(id: number){
+    if(this.costo === undefined ){
+      this.toastr.error( 'Debes ingresar el costo', '',{
+        timeOut: 3000, positionClass: 'toast-top-center',
+      });
+
     }
-  );
-}
+    else{
+    this.agregado = new Agregado(null,id,null,this.costo)
+    this.restauranteService.modificarAgregado(this.agregado).subscribe(
+      data=> {
+      this.toastr.success('Agregado modificado con exito', '',{
+        timeOut: 3000, positionClass: 'toast-top-center'
+      });
+      console.log(data);
+      this.costo = undefined;
+      this.cargarAgregados();        
+      },
+      err=>{
+        this.errMsj = err.error;
+        this.toastr.error(this.errMsj, '',{
+          timeOut: 3000, positionClass: 'toast-top-center',
+        });
+        console.log(err);
+      }
+    );
+    }
+  }
+  
+  
 
 }
