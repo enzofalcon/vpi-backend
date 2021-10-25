@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Cliente } from 'src/app/models/Cliente/Cliente';
 import { ClienteService } from 'src/app/service/Cliente/cliente.service';
 import { TokenService } from 'src/app/service/token.service';
 
@@ -10,12 +11,17 @@ import { TokenService } from 'src/app/service/token.service';
 export class ClienteMiPerfilComponent implements OnInit {
 
   miCalificacion: number = 0.0;
+  email: string;
+  nombre: string;
+  apellido: string;
+  telefono: string;
   constructor(
     private clienteService: ClienteService,
     private tokenService: TokenService,
   ) { }
 
   ngOnInit() {
+    this.obtenerMisDatos(this.tokenService.getUsername());
     this.obtenerMiCalificacion();
   }
 
@@ -26,6 +32,17 @@ export class ClienteMiPerfilComponent implements OnInit {
       }
     )
   }
+  obtenerMisDatos(email : string){
+
+    this.clienteService.obtenerMisDatos(email).subscribe(data =>{
+      this.email = email;
+      this.nombre = data.nombre;
+      this.apellido = data.apellido;
+      this.telefono = data.celular;
+        
+    });
+  }
+
 
   eliminarMiCuenta(){
 
