@@ -82,7 +82,7 @@ public class ClienteEntity extends UsuarioEntity{
     /*Relaciones*/
     @ManyToMany(cascade = {
             CascadeType.PERSIST,
-            CascadeType.MERGE
+            CascadeType.MERGE,
     })
     @JoinTable(
             name = "favoritos",
@@ -93,6 +93,6 @@ public class ClienteEntity extends UsuarioEntity{
     @OneToMany(mappedBy = "cliente")
     private Set<PedidoEntity> pedido;
 
-    @OneToMany(mappedBy = "cliente")
+    @OneToMany(cascade=CascadeType.REMOVE, mappedBy = "cliente")
     private Set<DireccionEntity> direccion;
 }

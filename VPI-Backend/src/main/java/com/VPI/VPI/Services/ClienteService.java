@@ -39,6 +39,9 @@ public class ClienteService implements IClienteService {
     private  ICalificacionRepository calificacionRepository;
 
     @Autowired
+    private  IClienteService clienteService;
+
+    @Autowired
     private IDireccionRepository direccionRepository;
     @Autowired
     private IReclamoRepository reclamoRepository;
@@ -456,6 +459,30 @@ public class ClienteService implements IClienteService {
         }
 
         return  calificacion;
+    }
+
+    public  void eliminarMiCuenta(String idCliente){
+
+        Optional<ClienteEntity> deleteUser = clienteRepository.findByEmail("deleteUser");
+        Optional<ClienteEntity> clienteEntity = clienteRepository.findByEmail(idCliente);
+
+        List<PedidoEntity> pedidoEntityList = pedidoRepository.findByClienteOrderByIdPedidoDesc(clienteEntity.get());
+
+        if(pedidoEntityList.stream().count() >0 ){
+
+            for(PedidoEntity p: pedidoEntityList){
+
+                p.setCliente(deleteUser.get());
+
+                pedidoRepository.save(p);
+            }
+
+        }
+
+        calificacionRepository.borrarCalificacionesHaciaCliente(idCliente);
+
+        clienteRepository.delete(clienteEntity.get());
+
     }
 
 

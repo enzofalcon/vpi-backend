@@ -156,6 +156,17 @@ public class ClienteController {
         return clienteService.obtenerCalificacionRestaurante(calificacionDto);
     }
 
+    @PostMapping("eliminarMiCuenta/{email}")
+    public ResponseEntity<?> eliminarMiCuenta(@PathVariable("email") String email ){
+
+         clienteService.eliminarMiCuenta(email);
+
+         return new ResponseEntity<>(HttpStatus.OK);
+
+    }
+
+
+
 
 
 

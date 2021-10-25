@@ -32,6 +32,7 @@ public interface IClienteService {
     ClienteDto obtenerMisDatos(String email);
     Boolean puedeCalificar(CalificacionDto calificacionDto);
     Integer obtenerCalificacionRestaurante(CalificacionDto calificacionDto);
+    void eliminarMiCuenta(String idCliente);
 
 
 

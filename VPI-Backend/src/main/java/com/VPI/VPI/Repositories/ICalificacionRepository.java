@@ -17,4 +17,8 @@ public interface ICalificacionRepository extends JpaRepository<CalificacionEntit
 
     @Query("select c from CalificacionEntity c where c.isCliente=false and   c.cliente_id = :cliente and c.restaurante_id = :restaurante")
     List<CalificacionEntity> obtenerCalificacionRestaurante(@Param("cliente")String cliente,@Param("restaurante") String restaurante);
+
+    @Query("delete from CalificacionEntity c where c.isCliente = false and c.cliente_id = :cliente")
+    void borrarCalificacionesHaciaCliente(@Param("cliente")String cliente);
+
 }

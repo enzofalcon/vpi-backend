@@ -174,6 +174,7 @@ public class PedidoEntity {
     private Set<ReclamoEntity> reclamo = new HashSet<>();
 
     @ManyToOne
+
     @JoinColumn(name = "idCliente",referencedColumnName = "email")
     private ClienteEntity cliente;
 
