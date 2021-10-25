@@ -41,7 +41,7 @@ export class ClienteMisPedidosComponent implements OnInit {
   estado: string = '';
   busqueda: boolean = false;
   pedB: PedidoDetalle[] = [];
-  
+  fecha: string = '';
   
    
 
@@ -143,7 +143,8 @@ export class ClienteMisPedidosComponent implements OnInit {
       
       for(let i in this.pedB){
         this.estado = String(this.pedB[i].estado).toLocaleLowerCase();
-        if(this.estado.search(this.textoBusqueda) != -1){
+        this.fecha = String(this.pedB[i].fecha).toLocaleLowerCase();
+        if((this.estado.search(this.textoBusqueda) != -1) || ( this.fecha.search(this.textoBusqueda) != -1 ) ){
           this.pedidoBusequeda.push(this.pedB[i]);
           this.busqueda = true;
 
