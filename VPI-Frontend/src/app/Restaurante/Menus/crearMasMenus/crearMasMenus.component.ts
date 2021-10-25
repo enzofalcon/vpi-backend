@@ -71,12 +71,14 @@ export class CrearMasMenusComponent implements OnInit {
       const formData = new FormData();
       formData.append('menuDto', JSON.stringify(this.nuevoMenu));
       formData.append('file',this.foto);
+      sessionStorage.setItem('altaMenu', "true");
     this.authService.altaMenu(formData).subscribe(
       data=> {
       this.toastr.success('Menu creado con exito', '',{
         timeOut: 3000, positionClass: 'toast-top-center'
       });
       console.log(data);
+      sessionStorage.setItem('altaMenu', "false");
       this.limpiarForm();
         
       },
@@ -116,6 +118,7 @@ export class CrearMasMenusComponent implements OnInit {
 
     let icono = <File>files[0];
     this.foto = icono;
+    
   }
   
 
