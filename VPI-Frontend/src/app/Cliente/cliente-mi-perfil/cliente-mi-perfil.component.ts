@@ -46,6 +46,13 @@ export class ClienteMiPerfilComponent implements OnInit {
 
   eliminarMiCuenta(){
 
+    this.clienteService.eliminarMiCuenta(this.tokenService.getUsername()).subscribe(
+      data=>{
+        this.tokenService.logOut();
+        window.location.reload();
+      }
+    )
+
   }
 
 }

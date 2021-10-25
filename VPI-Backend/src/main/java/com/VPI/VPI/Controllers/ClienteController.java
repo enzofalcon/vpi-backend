@@ -156,7 +156,7 @@ public class ClienteController {
         return clienteService.obtenerCalificacionRestaurante(calificacionDto);
     }
 
-    @PostMapping("eliminarMiCuenta/{email}")
+    @GetMapping("eliminarMiCuenta/{email}")
     public ResponseEntity<?> eliminarMiCuenta(@PathVariable("email") String email ){
 
          clienteService.eliminarMiCuenta(email);

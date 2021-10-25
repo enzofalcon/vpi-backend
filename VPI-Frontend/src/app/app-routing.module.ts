@@ -46,7 +46,7 @@ const routes: Routes = [
   {path: 'pedido/:nombreRestaurante', component: ClientePedidoResumenComponent, canActivate: [guard], data:{expectedRol: ['Cliente']}},
   {path: 'misPedidos', component: ClienteMisPedidosComponent, canActivate: [guard], data:{expectedRol: ['Cliente']}},
   {path: 'reclamos', component: RestauranteReclamosComponent},
-  {path: 'miPerfil', component: ClienteMiPerfilComponent},
+  {path: 'miPerfil', component: ClienteMiPerfilComponent,canActivate: [guard], data:{expectedRol: ['Cliente']}},
  
   /**Restaurante**/
   {path: 'historicoPedidos', component: RestauranteHistoricoPedidosComponent, canActivate: [guard], data:{expectedRol: ['Restaurante']}},

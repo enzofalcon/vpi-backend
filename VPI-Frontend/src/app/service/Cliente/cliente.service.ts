@@ -105,4 +105,8 @@ public eliminarDireccion(idDireccion: number):Observable<any>{
   return this.httpClient.post<any>(this.Base + 'cliente/eliminarDireccion', idDireccion);
 }
 
+public eliminarMiCuenta(email: string): Observable<any> {
+  return this.httpClient.get<any>( `${this.Base}cliente/eliminarMiCuenta/${email}`);
+}
+
 }
