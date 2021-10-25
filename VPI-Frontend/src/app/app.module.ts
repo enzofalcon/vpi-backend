@@ -36,6 +36,7 @@ import { ModificarMenuComponent } from './Restaurante/Menus/modificarMenu/modifi
 import { ObtenerBalanceComponent } from './Restaurante/obtenerBalance/obtenerBalance.component';
 import { ClienteMisDireccionesComponent } from './Cliente/clienteMisDirecciones/clienteMisDirecciones.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
+import { ClienteMiPerfilComponent } from './Cliente/cliente-mi-perfil/cliente-mi-perfil.component';
 
 
 
@@ -67,7 +68,8 @@ import { PageNotFoundComponent } from './page-not-found/page-not-found.component
       ObtenerBalanceComponent,
       ClienteMisDireccionesComponent,
       StarComponent,
-      PageNotFoundComponent
+      PageNotFoundComponent,
+      ClienteMiPerfilComponent
 
       
       

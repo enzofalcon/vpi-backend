@@ -97,6 +97,9 @@ public obtenerCalificacionRestaurante(calificacion: Calificacion):Observable<num
 public eliminarCalificacion(calificacion: Calificacion):Observable<any>{
   return this.httpClient.post<any>(this.Base + 'cliente/eliminarCalificacion', calificacion);
 }
+public obtenerMiCalificacion(email: string): Observable<number> {
+  return this.httpClient.get<number>( `${this.Base}cliente/obtenerMiCalificacion/${email}`);
+}
 
 public eliminarDireccion(idDireccion: number):Observable<any>{
   return this.httpClient.post<any>(this.Base + 'cliente/eliminarDireccion', idDireccion);
