@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300&family=Roboto:wght@100&display=swap');
-.col-md-7{
+.col-md-12{
     background-color: #ffff;
     margin-top: 35px;
     height: 600px;
@@ -191,4 +191,7 @@
 .modal-body h6{
     font-weight: 300;
     margin: 50px;
+}
+td{
+    font-size: 18px;
 }
