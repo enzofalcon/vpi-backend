@@ -167,7 +167,7 @@ export class RestauranteMenusYPromocionesComponent implements OnInit {
     this.toastr.success('Menu/promo eliminado con exito', '',{
       timeOut: 3000, positionClass: 'toast-top-center'
     });
-    this.cargarAgregados();        
+    this.cargarMenus();        
     },
     err=>{
       this.errMsj = err.error;
