@@ -68,6 +68,8 @@ export class RestauranteMenusYPromocionesComponent implements OnInit {
   }
 
   cargarMenus() {
+    this.promos = [];
+    this.menus = [];
     this.idRestaurante = this.tokenService.getUsername();
     this.restauranteService.getMenus(this.idRestaurante).subscribe(
       data => {
