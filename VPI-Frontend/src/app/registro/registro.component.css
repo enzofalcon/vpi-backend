@@ -1,0 +1,54 @@
+.container-fluid{
+    height: 100%;
+    background: linear-gradient(-45deg, #f18463, #55abca, #af7bc7, #76dfc6);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+}
+@keyframes gradient {
+0% {
+    background-position: 0% 50%;
+}
+50% {
+    background-position: 100% 50%;
+}
+100% {
+    background-position: 0% 50%;
+}
+}
+.card{
+    width: 950px;
+    margin: 30px;
+    opacity: 0.85;
+    border-radius: 30px;
+}
+.tab-pane{
+    margin: 0 200px;
+}
+.nav-link{
+    border-radius: 30px;
+    margin: 20px 100px;
+}
+select{
+    border-radius: 30px;
+}
+img{
+    border-radius: 30px;
+    width: 300px;
+}
+input{
+    border-radius: 30px;
+}
+.file{
+    border-radius: 0;
+    margin-bottom: 20px;
+}
+.mb-1{
+    margin-top: 10px;
+}
+.btn-primary{
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+ng-template{
+    height: 100vh;
+}

@@ -1,34 +1,33 @@
 <app-menu></app-menu>
 
 <div class="text-center" *ngIf="isLogged; else loggedOut">
-    <h2>Ya has iniciado sesion</h2>
+    <h2>Ya has iniciado sesión</h2>
 </div>
 
 <ng-template #loggedOut>
 
-
-    <body>
+      <div class="container-fluid">
         <div class="container d-flex justify-content-center">
             <div class="card">
 
                 <!-- Pills navs -->
                 <ul class="nav nav-pills nav-justified mb-3" id="ex1" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link " id="tab-login" data-mdb-toggle="pill" routerLink="/login" role="tab" aria-controls="pills-login" aria-selected="true">Iniciar sesion</a
-            >
-            </li>
-            <li class="nav-item" role="presentation">
-            <a
-                class="nav-link active" style="background-color: #FFA900;" routerLink="/registro" id="tab-register"
-                data-mdb-toggle="pill"
-                href="#pills-register"
-                role="tab" 
-                aria-controls="pills-register"
-                aria-selected="false"
-                >Registrarse</a
-            >
-            </li>
-        </ul>
+                        <a class="nav-link " id="tab-login" data-mdb-toggle="pill" routerLink="/login" role="tab" aria-controls="pills-login" aria-selected="true">Iniciar sesión</a
+                  >
+                  </li>
+                  <li class="nav-item" role="presentation">
+                  <a
+                      class="nav-link active" style="background-color: #FFA900;" routerLink="/registro" id="tab-register"
+                      data-mdb-toggle="pill"
+                      href="#pills-register"
+                      role="tab" 
+                      aria-controls="pills-register"
+                      aria-selected="false"
+                      >Registrarse</a
+                  >
+                  </li>
+              </ul>
 <!-- Pills navs -->
 
 <!-- Pills content -->
@@ -46,7 +45,7 @@
   </div>
 
   <div class="text-center mb-3">
-    <img src="./assets/fondoLogin.png" height="290" alt="..." />
+    <img src="./assets/fondoLogin.png" alt="..." />
   </div>
 
  
@@ -58,6 +57,7 @@
           <input type="text"  name="nombre" id="nombre" class="form-control" [(ngModel)]="nombre" required />
             
         </div>
+        
         <div class="mb-3">
           <label class="form-label" for="registerUsername">Apellido</label>
           <input type="text"  name="apellido" id="apellido" class="form-control" [(ngModel)]="apellido" required />
@@ -77,9 +77,8 @@
             
         </div>
         <div class="mb-1">
-          <label for="formFileLg" class="form-label">Foto de perfil</label>
-          <input type="file" #file placeholder="Subir foto" (change)="subirIcono(file.files)"/>
-          
+          <label for="formFileLg" class="form-label">Foto de perfil</label><br>
+          <input type="file" #file placeholder="Subir foto" (change)="subirIcono(file.files)" class="file"/>
         </div>
         <button type="submit" class="btn btn-primary btn-block mb-3" style="background-color: #FFA900;" >Registrarse</button>
     </form>
@@ -94,11 +93,11 @@
           <input type="text" name="nombreRestaurante" id="nombreRestaurante" class="form-control" [(ngModel)]="nombreRestaurante" required  /> 
         </div>
         <div class="mb-1">
-          <label class="form-label" for="registerUsername">Razon social</label>
+          <label class="form-label" for="registerUsername">Razón social</label>
           <input type="text" name="razonSocial" id="razonSocial" class="form-control" [(ngModel)]="razonSocial" required />
         </div>
         <div class="mb-1">
-          <label class="form-label" for="registerUsername">Descripcion</label>
+          <label class="form-label" for="registerUsername">Descripción</label>
           <input type="text" name="descripcionMenues" id="descripcionMenues" class="form-control" [(ngModel)]="descripcionMenues" required />
         </div>
         <div class="row mb-1">
@@ -120,13 +119,13 @@
         </div>
         <div class="row mb-1">
           <div class="col d-flex justify-content-center">
-            <label class="form-label" for="registerUsername">Numero de habilitacion</label>
+            <label class="form-label" for="registerUsername">Número de habilitación</label>
           </div>
           <div class="col d-flex justify-content-center">
-            <label class="form-label" for="registerUsername">Rut</label>
+            <label class="form-label" for="registerUsername">RUT</label>
           </div>
           <div class="col d-flex justify-content-center">
-            <label class="form-label" for="registerUsername">Precio de envio</label>
+            <label class="form-label" for="registerUsername">Precio de envío</label>
           </div>
         </div>
         <div class="row mb-1">
@@ -142,7 +141,7 @@
         </div>
        
         <div class="mb-1">
-        <label class="form-label" for="registerUsername">Direccion</label>
+        <label class="form-label" for="registerUsername">Dirección</label>
           <input type="text" name="direccion" id="direccion" class="form-control" [(ngModel)]="direccion" required />
         </div>
         <div class="row mb-1">
@@ -150,7 +149,7 @@
             <label class="form-label" for="registerUsername">Email</label>
           </div>
             <div class="col d-flex justify-content-center">
-              <label class="form-label" for="registerUsername">Passwoord</label>
+              <label class="form-label" for="registerUsername">Contraseña</label>
           
             </div>
         </div>
@@ -163,22 +162,17 @@
           </div>
         </div>
         <div class="mb-1">
-          <label for="formFileLg" class="form-label">Foto de perfil</label>
-          <input type="file" #file placeholder="Subir foto" (change)="subirIcono(file.files)"/>
+          <label for="formFileLg" class="form-label">Foto de perfil</label><br>
+          <input type="file" #file placeholder="Subir foto" (change)="subirIcono(file.files)" class="file"/>
           
         </div>
         <button type="submit" class="btn btn-primary btn-block mb-3" style="background-color: #FFA900;" >Registrarse</button>
-    </form>
-</div>
-
-</div>
-        </div>
+        <br>
+     </form>
+      </div>
     </div>
-
-    <footer>
+    </div>
+  </div>
+</div>
       <app-footer></app-footer>
-    </footer>
-
-</body>
-
 </ng-template>

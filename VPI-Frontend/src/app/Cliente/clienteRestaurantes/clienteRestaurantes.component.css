@@ -2,5 +2,6 @@
     overflow-x: auto;
 }
 .container-fluid{
-    height: 680px;
+    min-height: 100vh;
+    height: 100%;
 }
