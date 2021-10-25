@@ -38,69 +38,72 @@
                         </td>
 
                         <td>
-                            <a data-mdb-toggle="modal" data-mdb-target="#modificarDirModal"><i class="fas fa-pen expanded"></i></a>
+                            <a data-mdb-toggle="modal" data-mdb-target="#modificarDirModal"><i class="fas fa-pen expanded"  (click)="seleccionar(direccion)"></i></a>
                             <div class="modal fade" id="modificarDirModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                                 <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="exampleModalLabel">Modificar dirección</h5>
-                                            <i class="fas fa-times" data-mdb-dismiss="modal"></i>
-                                        </div>
-                                        <div class="modal-body">
-                                            <div class="row">
-                                                <div class="col">
-                                                    <ul class="d-flex justify-content-center list-unstyled">
-                                                        <li class="item-list">
-                                                            <input type="checkbox" class="form-check-input" value=""> Principal
-                                                        </li>
-                                                    </ul>
+                                    <form #f="ngForm" (ngSubmit)="modificar()" novalidate>
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="exampleModalLabel">Modificar dirección</h5>
+                                                <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <ul class="d-flex justify-content-center list-unstyled">
+                                                            <li class="item-list" *ngIf="cambiarPrincipal">
+                                                                <input type="checkbox" class="form-check-input" [(ngModel)]="principal" data-md-icheck (change)="capturarPrincipal($event)"> Principal
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                    <div class="col">
+                                                        <div class="form-outline">
+                                                            <label>Nombre</label>
+                                                            <input type="text" name="nombre" id="nombre" class="form-control" value="{{direccion.nombre}}" disabled />
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                                <div class="col">
-                                                    <div class="form-outline">
-                                                        <input type="text" id="formControlLg" class="form-control form-control-lg" disabled/>
-                                                        <label class="form-label" for="formControlLgNombre">Nombre</label>
+                                                <div class="row">
+                                                    <div class="col-sm-3">
+                                                        <div class="form-outline">
+                                                            <label>Numero</label>
+                                                            <input type="text" id="numero" name="numero" class="form-control form-control-lg" [(ngModel)]="numero" value="{{direccion.numero}}" />
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-3">
+                                                        <div class="form-outline">
+                                                            <label>Apto</label>
+                                                            <input type="text" id="formControlLg" name="apto" class="form-control form-control-lg" [(ngModel)]="apto" value="{{direccion.apto}}" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <div class="form-outline">
+                                                            <label>Calle</label>
+                                                            <input type="text" id="formControlLg" name="calle" class="form-control form-control-lg" [(ngModel)]="calle" value="{{direccion.calle}}" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <div class="form-outline">
+                                                            <label>Esquina</label>
+                                                            <input type="text" id="formControlLg" name="esquina" class="form-control form-control-lg" [(ngModel)]="esquina" value="{{direccion.esquina}}" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <div class="form-outline">
+                                                            <label>Barrio</label>
+                                                            <input type="text" id="formControlLg" name="barrio" class="form-control form-control-lg" [(ngModel)]="barrio" value="{{direccion.barrio}}" />
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="row">
-                                                <div class="col-sm-3">
-                                                    <div class="form-outline">
-                                                        <input type="text" id="formControlLg" class="form-control form-control-lg" />
-                                                        <label class="form-label" for="formControlLgNumero">Numero</label>
-                                                    </div>
-                                                </div>
-                                                <div class="col-sm-3">
-                                                    <div class="form-outline">
-                                                        <input type="text" id="formControlLg" class="form-control form-control-lg" />
-                                                        <label class="form-label" for="formControlLgApto">Apto</label>
-                                                    </div>
-                                                </div>
-                                                <div class="col">
-                                                    <div class="form-outline">
-                                                        <input type="text" id="formControlLg" class="form-control form-control-lg" />
-                                                        <label class="form-label" for="formControlLgCalle">Calle</label>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="col">
-                                                    <div class="form-outline">
-                                                        <input type="text" id="formControlLg" class="form-control form-control-lg" />
-                                                        <label class="form-label" for="formControlLgEsquina">Esquina</label>
-                                                    </div>
-                                                </div>
-                                                <div class="col">
-                                                    <div class="form-outline">
-                                                        <input type="text" id="formControlLg" class="form-control form-control-lg" />
-                                                        <label class="form-label" for="formControlLgBarrio">Barrio</label>
-                                                    </div>
-                                                </div>
+                                            <div class="modal-footer text-center">
+                                                <button type="submit" class="centrado btn btn-warning btn-rounded" (click)="modificar()" data-mdb-dismiss="modal">Confirmar Dirección</button>
                                             </div>
                                         </div>
-                                        <div class="modal-footer text-center">
-                                            <button type="button" class="centrado btn btn-warning btn-rounded">Confirmar Dirección</button>
-                                        </div>
-                                    </div>
+                                    </form>
                                 </div>
                             </div>
                             <a data-mdb-toggle="modal" data-mdb-target="#eliminarDirModal"><i class="fas fa-backspace expanded" ></i></a>

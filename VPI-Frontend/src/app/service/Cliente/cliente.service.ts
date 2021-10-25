@@ -79,4 +79,8 @@ public obtenerMisDatos(email : string):Observable<Cliente>{
   return this.httpClient.get<Cliente>(`${this.Base}cliente/obtenerMisDatos/${email}`);
 }
 
+public modificarDireccion(direccion: Direccion): Observable<Direccion> {
+  return this.httpClient.post<Direccion>(this.Base + 'cliente/modificarDireccion', direccion);
+}
+
 }

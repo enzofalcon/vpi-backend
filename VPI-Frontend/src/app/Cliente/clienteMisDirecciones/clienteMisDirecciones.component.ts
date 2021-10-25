@@ -17,17 +17,21 @@ export class ClienteMisDireccionesComponent implements OnInit {
   direcciones: Direccion[] = [];
   pago: string;
   nombre: string;
-  numero: string;
-  apto: string;
-  calle: string;
-  esquina: string;
-  barrio: string; 
+  numero: string = '';
+  apto: string = '';
+  calle: string = '';
+  esquina: string = '';
+  barrio: string = ''; 
   direccion: Direccion;
   principal: boolean;
   marked: boolean = false;
   cantDir: number;
   onlyRead: boolean = false;
   fotostring: string;
+  direccionSeleccionada: Direccion;
+  abrirModal: boolean = false;
+  cambiarPrincipal: boolean = true;
+  id: number;
    
 
   constructor(
@@ -81,7 +85,7 @@ export class ClienteMisDireccionesComponent implements OnInit {
       this.principal = true;
     }
     this.direccion = new Direccion(this.email, this.nombre, this.principal, this.calle, this.esquina, this.numero, this.apto,
-      this.barrio);
+      this.barrio,null);
       this.clienteService.registrarDireccion(this.direccion).subscribe(
         data=> {
           this.toastr.success('Dirreccion registrada con exito', '',{
@@ -102,9 +106,7 @@ export class ClienteMisDireccionesComponent implements OnInit {
            console.log(err);
           }
         );
-        this.limpiarForm();
-        
-       
+        this.limpiarForm();     
   }
 
   cantDirecciones(){
@@ -114,6 +116,10 @@ export class ClienteMisDireccionesComponent implements OnInit {
           this.cantDir = data;
           if(this.cantDir > 0){
             this.onlyRead = true;
+          }    
+          if(this.cantDir == 1){
+            this.cambiarPrincipal = false;
+            this.principal = true;
           }    
             
         },
@@ -134,6 +140,59 @@ export class ClienteMisDireccionesComponent implements OnInit {
           
       });
   
+    }
+
+    seleccionar(dire: Direccion){
+      this.direccionSeleccionada = dire;
+      this.abrirModal = true;
+  
+    }
+
+    modificar(){
+      this.email = this.tokenService.getUsername();
+      this.nombre = this.direccionSeleccionada.nombre;
+      this.id = this.direccionSeleccionada.id;
+      if(this.calle === ''){
+        this.calle = this.direccionSeleccionada.calle;
+      }
+      if(this.esquina === ''){
+        this.esquina = this.direccionSeleccionada.esquina;
+      }
+      if(this.apto === ''){
+        this.apto = this.direccionSeleccionada.apto;
+      }
+      if(this.numero === ''){
+        this.numero = this.direccionSeleccionada.numero;
+      }
+      if(this.barrio === ''){
+        this.barrio = this.direccionSeleccionada.barrio;
+      }
+
+      this.direccion = new Direccion(this.email, this.nombre, this.principal, this.calle, this.esquina, this.numero, this.apto,
+        this.barrio,this.id);
+        this.clienteService.modificarDireccion(this.direccion).subscribe(
+          data=> {
+            this.toastr.success('Dirreccion actualizada con exito', '',{
+              timeOut: 3000, positionClass: 'toast-top-center'
+            });
+            console.log(data);
+              this.cargarDirecciones();
+              if(this.cantDir == 0 ){
+                this.router.navigate(['/clienteRestaurante']);
+              } 
+             
+              
+            },
+            err=>{
+                this.toastr.error( 'error', '',{
+                timeOut: 3000, positionClass: 'toast-top-center',
+              });
+             console.log(err);
+            }
+          );
+          this.cargarDirecciones();
+          
+         
     }
     
 }

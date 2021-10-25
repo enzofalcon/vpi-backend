@@ -10,6 +10,7 @@ public class DireccionDto {
     private String numero;
     private String apto;
     private String Barrio;
+    private Integer id;
 
 
     public String getIdCliente() {
@@ -74,5 +75,13 @@ public class DireccionDto {
 
     public void setBarrio(String barrio) {
         Barrio = barrio;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
     }
 }
