@@ -133,7 +133,24 @@ export class RestauranteMenusYPromocionesComponent implements OnInit {
     );
     }
   }
-  
+
+  eliminarAgregado(id: number){
+    this.restauranteService.eliminarAgregado(id).subscribe(
+      data=> {
+      this.toastr.success('Agregado eliminado con exito', '',{
+        timeOut: 3000, positionClass: 'toast-top-center'
+      });
+      this.cargarAgregados();        
+      },
+      err=>{
+        this.errMsj = err.error;
+        this.toastr.error(this.errMsj, '',{
+          timeOut: 3000, positionClass: 'toast-top-center',
+        });
+        console.log(err);
+      }
+    );
+  }
   
 
 }

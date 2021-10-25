@@ -124,8 +124,8 @@ public class RestauranteController{
 
     }
 
-    @PostMapping("eliminarAgregado/{id}")
-    public ResponseEntity<?> eliminarAgregado (@PathVariable("id") Integer id){
+    @PutMapping ("eliminarAgregado")
+    public ResponseEntity<?> eliminarAgregado (@RequestBody Integer id){
 
         restauranteService.eliminarAgregado(id);
         return new ResponseEntity(HttpStatus.OK);

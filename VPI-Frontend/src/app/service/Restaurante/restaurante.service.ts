@@ -77,5 +77,9 @@ constructor( private httpClient:HttpClient) { }
     return this.httpClient.post<any>(this.Base + 'restaurante/modificarAgregado/', agregado);
   }
 
+  public eliminarAgregado(id: number): Observable<any> {
+    return this.httpClient.put<any>( this.Base + 'restaurante/eliminarAgregado',id);
+  }
 
+ 
 }
