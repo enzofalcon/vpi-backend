@@ -82,6 +82,7 @@ public obtenerMisDatos(email : string):Observable<Cliente>{
 
 public modificarDireccion(direccion: Direccion): Observable<Direccion> {
   return this.httpClient.post<Direccion>(this.Base + 'cliente/modificarDireccion', direccion);
+}
 public calificarRestaurante(calificacion: Calificacion):Observable<any>{
   return this.httpClient.post<any>(this.Base + 'cliente/calificarRestaurante', calificacion);
 }
