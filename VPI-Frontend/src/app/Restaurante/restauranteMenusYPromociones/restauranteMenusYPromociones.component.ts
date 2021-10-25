@@ -27,6 +27,8 @@ export class RestauranteMenusYPromocionesComponent implements OnInit {
   agregadoSeleccionado: Agregado;
   abrirModal: boolean = false;
   costo: number;
+  menuSeleccionado: Menu;
+  abrirModalMenu: boolean = false;
 
   constructor(
     private tokenService: TokenService,
@@ -150,6 +152,31 @@ export class RestauranteMenusYPromocionesComponent implements OnInit {
         console.log(err);
       }
     );
+  }
+
+  seleccionarMenu(menu: Menu){
+    this.menuSeleccionado = menu;
+    this.abrirModalMenu = true;
+  
+  }
+
+  eliminarMenu(id: number){
+
+  this.restauranteService.eliminarMenu(id).subscribe(
+    data=> {
+    this.toastr.success('Menu/promo eliminado con exito', '',{
+      timeOut: 3000, positionClass: 'toast-top-center'
+    });
+    this.cargarAgregados();        
+    },
+    err=>{
+      this.errMsj = err.error;
+      this.toastr.error(this.errMsj, '',{
+        timeOut: 3000, positionClass: 'toast-top-center',
+      });
+      console.log(err);
+    }
+  );
   }
   
 

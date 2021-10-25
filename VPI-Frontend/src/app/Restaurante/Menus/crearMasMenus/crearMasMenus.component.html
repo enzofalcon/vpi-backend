@@ -74,8 +74,8 @@
                     <div class="border border-warning col-md-5 ">
                         <div>
                             <div class="mb-3">
-                                <label for="formFileLg" class="form-label">Imagen:</label>
-                                <input class="form-outline form-control form-control-lg" id="formFileLg" type="file" />
+                                <label for="formFileLg" class="form-label">Imagen del menu</label>
+                                <input type="file" #file placeholder="Subir foto" (change)="subirIcono(file.files)" />
                             </div>
                         </div>
                     </div>

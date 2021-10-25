@@ -69,7 +69,7 @@ export class CrearMasMenusComponent implements OnInit {
     this.nuevoMenu = new NuevoMenu(this.restaurante, this.nombre, this.categoria, this.promocion, this.descripcion,
       this.costo, this.descuento, this.imagen);
       const formData = new FormData();
-      formData.append('restauranteDto', JSON.stringify(this.nuevoMenu));
+      formData.append('menuDto', JSON.stringify(this.nuevoMenu));
       formData.append('file',this.foto);
     this.authService.altaMenu(formData).subscribe(
       data=> {
@@ -111,5 +111,12 @@ export class CrearMasMenusComponent implements OnInit {
     this.imagen = '';
     this.opcionSeleccionado = '0';
   }
+
+  subirIcono(files) {
+
+    let icono = <File>files[0];
+    this.foto = icono;
+  }
+  
 
 }

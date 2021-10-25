@@ -33,23 +33,23 @@
                             <td>
                                 <a routerLink="/modificarMenu"><i class="fas fa-pen"></i></a>
 
-                                <a href="#" data-mdb-toggle="modal" data-mdb-target="#eliminarMenu"><i class="fas fa-backspace"></i></a>
+                                <a (click)="seleccionarMenu(menu)" data-mdb-toggle="modal" data-mdb-target="#eliminarMenu"><i class="fas fa-backspace"></i></a>
                                 <!-- Modal -->
                                 <div class="modal fade" id="eliminarMenu" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                                     <div class="modal-dialog">
-                                        <div class="modal-content">
+                                        <div class="modal-content" *ngIf="abrirModalMenu">
                                             <div class="modal-header delete">
                                                 <h5 class="modal-title" id="exampleModalLabel">Confirmar eliminación</h5>
                                                 <i class="fas fa-times" data-mdb-dismiss="modal"></i>
                                             </div>
                                             <div class="modal-body">
-                                                <h6 class="delete-h6">Se eliminará el menú variableNombre</h6>
+                                                <h6 class="delete-h6">Se eliminará el menú: {{menuSeleccionado.nombre}}</h6>
                                             </div>
                                             <div class="modal-footer">
                                                 <button type="button" class="btn btn-outline-danger btn-rounded" data-mdb-ripple-color="dark" data-mdb-dismiss="modal">
                           Cancelar
                         </button>
-                                                <button type="button" class="btn btn-warning btn-rounded delete">Confirmar</button>
+                                                <button type="button" class="btn btn-warning btn-rounded delete" (click)="eliminarMenu(menuSeleccionado.idMenu)" data-mdb-dismiss="modal">Confirmar</button>
                                             </div>
                                         </div>
                                     </div>
@@ -77,23 +77,23 @@
                             <td>
                                 <a routerLink="/modificarMenu"><i class="fas fa-pen"></i></a>
 
-                                <a href="#" data-mdb-toggle="modal" data-mdb-target="#eliminarPromocion"><i class="fas fa-backspace"></i></a>
+                                <a (click)="seleccionarMenu(promo)" data-mdb-toggle="modal" data-mdb-target="#eliminarPromocion"><i class="fas fa-backspace"></i></a>
                                 <!-- Modal -->
                                 <div class="modal fade" id="eliminarPromocion" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                                     <div class="modal-dialog">
-                                        <div class="modal-content">
+                                        <div class="modal-content" *ngIf="abrirModalMenu">
                                             <div class="modal-header delete">
                                                 <h5 class="modal-title" id="exampleModalLabel">Confirmar eliminación</h5>
                                                 <i class="fas fa-times" data-mdb-dismiss="modal"></i>
                                             </div>
                                             <div class="modal-body">
-                                                <h6 class="delete-h6">Se eliminará la promoción variableNombre</h6>
+                                                <h6 class="delete-h6">Se eliminará la promoción: {{menuSeleccionado.nombre}}</h6>
                                             </div>
                                             <div class="modal-footer">
                                                 <button type="button" class="btn btn-outline-danger btn-rounded" data-mdb-ripple-color="dark" data-mdb-dismiss="modal">
                         Cancelar
                       </button>
-                                                <button type="button" class="btn btn-warning btn-rounded delete">Confirmar</button>
+                                                <button type="button" class="btn btn-warning btn-rounded delete" (click)="eliminarMenu(menuSeleccionado.idMenu)" data-mdb-dismiss="modal">Confirmar</button>
                                             </div>
                                         </div>
                                     </div>

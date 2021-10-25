@@ -1,16 +1,24 @@
 package com.VPI.VPI.Controllers;
 
 import com.VPI.VPI.Dtos.*;
+import com.VPI.VPI.Services.IAWSS3Service;
 import com.VPI.VPI.Services.IClienteService;
 import com.VPI.VPI.Services.IRestauranteService;
+import com.fasterxml.jackson.core.JsonGenerationException;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.annotations.Api;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.List;
 
 @CrossOrigin
@@ -23,6 +31,8 @@ public class RestauranteController{
     IRestauranteService restauranteService;
     @Autowired
     IClienteService clienteService ;
+    @Autowired
+    private IAWSS3Service awss3Service;
 
     @PostMapping("/altaAgregado")
     public ResponseEntity<?> altaAgregado (@RequestBody AltaAgregadoDto agregadoDto){
@@ -124,7 +134,7 @@ public class RestauranteController{
 
     }
 
-    @PutMapping ("eliminarAgregado")
+    @PostMapping ("eliminarAgregado")
     public ResponseEntity<?> eliminarAgregado (@RequestBody Integer id){
 
         restauranteService.eliminarAgregado(id);
@@ -144,8 +154,8 @@ public class RestauranteController{
         return restauranteService.listarAgregados(id);
     }
 
-    @PostMapping("eliminarMenu/{id}")
-    public  ResponseEntity<?> eliminarMenu (@PathVariable("id") Integer id){
+    @PostMapping("eliminarMenu")
+    public  ResponseEntity<?> eliminarMenu (@RequestBody Integer id){
 
         restauranteService.eliminarMenu(id);
 
@@ -158,4 +168,41 @@ public class RestauranteController{
         return restauranteService.obtenerMisDatos(email);
 
     }
+
+    @PostMapping("altaMenu")
+    public ResponseEntity<?> altaMenu (@RequestParam("file") MultipartFile file, @RequestParam("menuDto") String menuDto) throws IOException {
+
+        NuevoMenuDto menu = new NuevoMenuDto();
+        try {
+            menu = new ObjectMapper().readValue(menuDto, NuevoMenuDto.class);
+        } catch (JsonMappingException e) {
+            e.printStackTrace();
+        } catch (JsonGenerationException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        if(restauranteService.existsMenu(menu.getNombre(),menu.getRestaurante())){
+            return new ResponseEntity(("El menu ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
+        }
+
+        String urlFoto = awss3Service.uploadFile(file);
+        menu.setImagen(urlFoto);
+
+        String idRestaurante = menu.getRestaurante();
+        restauranteService.createMenu(menu, idRestaurante);
+        File tempFile = convertMultiPartToFile(file);
+        tempFile.delete();
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
+    public static File convertMultiPartToFile(MultipartFile file) throws IOException {
+        File convFile = new File(file.getOriginalFilename());
+        FileOutputStream fos = new FileOutputStream(convFile);
+        fos.write(file.getBytes());
+        fos.close();
+        return convFile;
+    }
+
 }

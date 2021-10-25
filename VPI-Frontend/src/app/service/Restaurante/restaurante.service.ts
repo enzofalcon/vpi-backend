@@ -78,7 +78,15 @@ constructor( private httpClient:HttpClient) { }
   }
 
   public eliminarAgregado(id: number): Observable<any> {
-    return this.httpClient.put<any>( this.Base + 'restaurante/eliminarAgregado',id);
+    return this.httpClient.post<any>( this.Base + 'restaurante/eliminarAgregado',id);
+  }
+
+  public eliminarMenu(id: number): Observable<any> {
+    return this.httpClient.post<any>( this.Base + 'restaurante/eliminarMenu',id);
+  }
+
+  public altaMenu(formData: FormData): Observable<any>{
+    return this.httpClient.post<any>(this.Base + 'restaurante/altaMenu', formData);
   }
 
  
