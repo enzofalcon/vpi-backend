@@ -166,13 +166,13 @@
                     <span>Agregados</span>
                 </div>
                 <div>
-                    <table class="table">
+                    <table class="table" *ngFor="let agregado of agregados">
                         <!-- <ng-container *ngFor="let group of groups"> -->
                         <tbody>
                             <tr>
                                 <thead></thead>
-                                <td><b>Cheddar</b></td>
-                                <td>$60</td>
+                                <td><b>{{agregado.nombre}}</b></td>
+                                <td>${{agregado.costo}}</td>
                                 <td>
                                     <a href="#" data-mdb-toggle="modal" data-mdb-target="#modificarAgregado"><i class="fas fa-pen"></i></a>
                                     <!-- Modal -->

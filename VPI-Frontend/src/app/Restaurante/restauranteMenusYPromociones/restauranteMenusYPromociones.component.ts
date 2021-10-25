@@ -23,6 +23,7 @@ export class RestauranteMenusYPromocionesComponent implements OnInit {
   promos: Menu[] = [];
   menus: Menu[] = [];
   s3Url: string = environment.s3url;
+  agregados: Agregado[]= [];
 
   constructor(
     private tokenService: TokenService,
@@ -32,6 +33,7 @@ export class RestauranteMenusYPromocionesComponent implements OnInit {
 
   ngOnInit() {
     this.cargarMenus();
+    this.cargarAgregados();
   }
 
   altaAgregado(){
@@ -53,30 +55,40 @@ export class RestauranteMenusYPromocionesComponent implements OnInit {
         console.log(err);
       }
     );
-}
+  }
 
-limpiarForm(){
-  this.nombre = '';
-  this.precio = 0;
-}
+  limpiarForm(){
+    this.nombre = '';
+    this.precio = 0;
+  }
 
-cargarMenus() {
+  cargarMenus() {
+    this.idRestaurante = this.tokenService.getUsername();
+    this.restauranteService.getMenus(this.idRestaurante).subscribe(
+      data => {
+        this.menusYPromos = data;
+  
+        for(let i in this.menusYPromos){
+          if(this.menusYPromos[i].promocion)
+            this.promos.push(this.menusYPromos[i]);   
+        }
+  
+        for(let i in this.menusYPromos){
+          if(!this.menusYPromos[i].promocion)
+            this.menus.push(this.menusYPromos[i]);   
+        }
+      },
+      err => {
+        console.log(err);
+      }
+    );
+  }
+
+cargarAgregados() {
   this.idRestaurante = this.tokenService.getUsername();
-  this.restauranteService.getMenus(this.idRestaurante).subscribe(
+  this.restauranteService.getAgregados(this.idRestaurante).subscribe(
     data => {
-      this.menusYPromos = data;
-
-      for(let i in this.menusYPromos){
-        if(this.menusYPromos[i].promocion)
-          this.promos.push(this.menusYPromos[i]);   
-      }
-
-      for(let i in this.menusYPromos){
-        if(!this.menusYPromos[i].promocion)
-          this.menus.push(this.menusYPromos[i]);   
-      }
-
-      
+      this.agregados = data;
     },
     err => {
       console.log(err);

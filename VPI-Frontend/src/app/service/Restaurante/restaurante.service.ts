@@ -69,6 +69,10 @@ public obtenerMisDatos(email : string):Observable<Restaurante>{
   return this.httpClient.get<Restaurante>(`${this.Base}restaurante/obtenerMisDatos/${email}`);
 }
 
+public getAgregados(idRestaurante: string): Observable<Agregado[]> {
+  return this.httpClient.get<Agregado[]>( `${this.Base+'restaurante/listarAgregados/'}${idRestaurante}`);
+}
+
 
 
 
