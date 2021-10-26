@@ -225,4 +225,12 @@ public class RestauranteController{
         return restauranteService.agregadosQueNoEstanEnElMenu(restMenuDto);
     }
 
+    @PostMapping("modificarMenu")
+    public ResponseEntity<?> modificarMenu(@RequestBody MenuDto menuDto){
+
+        restauranteService.modificarMenu(menuDto);
+        return  new ResponseEntity<>(HttpStatus.OK);
+    }
+
+
 }

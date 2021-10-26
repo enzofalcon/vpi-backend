@@ -107,5 +107,9 @@ constructor( private httpClient:HttpClient) { }
     return this.httpClient.post<any>(this.Base + 'restaurante/eliminarCalificacion', calificacion);
   }
 
- 
+  public modificarMenu(menu: Menu):Observable<any>{
+    return this.httpClient.post<any>(this.Base + 'restaurante/modificarMenu', menu);
+  }
+
+  
 }

@@ -580,19 +580,18 @@ public class RestauranteService implements IRestauranteService {
         return mapAgregadoToDtos(agregadoEntities);
     }
 
-<<<<<<< HEAD
+
     
-=======
-    public void eliminarCuenta(String idRestaurante){
+    public void eliminarCuenta(String idRestaurante) {
 
         Optional<RestauranteEntity> restauranteEntity = restauranteRepository.findByEmail(idRestaurante);
         List<MenuEntity> menuEntityList = menuRepository.menusRestauranteEmail(idRestaurante);
 
-        if(menuEntityList.stream().count() >0){
+        if (menuEntityList.stream().count() > 0) {
 
-            for(MenuEntity m: menuEntityList){
+            for (MenuEntity m : menuEntityList) {
 
-                for(AgregadoEntity a: m.getAgregados()){
+                for (AgregadoEntity a : m.getAgregados()) {
 
                     m.removeAgregado(a);
                 }
@@ -602,7 +601,6 @@ public class RestauranteService implements IRestauranteService {
                 menuRepository.delete(m);
             }
         }
-
         List<AgregadoEntity> agregadoEntityList = agregadoRepository.findByRestaurante(restauranteEntity.get());
 
         for(AgregadoEntity a : agregadoEntityList ){
@@ -633,6 +631,22 @@ public class RestauranteService implements IRestauranteService {
 
     }
 
+    @Override
+    public void modificarMenu(MenuDto menuDto) {
+        Optional<MenuEntity> menuOpt = menuRepository.findByIdMenu(menuDto.getIdMenu());
+        MenuEntity menu = menuOpt.get();
 
->>>>>>> 2ef60a8ff3f82fcac55e2262c50a5b367eb4d640
+        menu.setDescuento(menuDto.getDescuento());
+        menu.setCosto(menuDto.getCosto());
+        menu.setDescripcion(menuDto.getDescripcion());
+        menu.setPromocion(menuDto.getPromocion());
+
+        MenuEntity.Categoria categoria   = MenuEntity.Categoria.valueOf(menuDto.getCategoria());
+        menu.setCategoria(categoria);
+        menu.setNombre(menuDto.getNombre());
+
+        menuRepository.save(menu);
+
+    }
+
 }

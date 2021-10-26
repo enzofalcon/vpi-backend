@@ -50,5 +50,7 @@ public interface IRestauranteService {
     Integer obtenerCalificacionCliente(CalificacionDto calificacionDto);
     void eliminarCuenta(String idRestaurante);
 
+    void modificarMenu(MenuDto menuDto);
+
 
 }

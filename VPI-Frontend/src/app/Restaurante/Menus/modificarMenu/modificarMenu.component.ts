@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Menu } from '../../../models/Restaurante/Menu';
+import { RestauranteService } from '../../../service/Restaurante/restaurante.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-modificarMenu',
@@ -21,7 +23,10 @@ export class ModificarMenuComponent implements OnInit {
   categoria: string;
   foto: string;
 
-  constructor() { }
+  constructor(
+    private restauranteService: RestauranteService,
+    private toastr: ToastrService,
+  ) { }
 
   ngOnInit() {
     this.cargarMenu();
@@ -67,9 +72,6 @@ export class ModificarMenuComponent implements OnInit {
     if(this.categoria == undefined){
       this.categoria = this.menu.categoria;
     }
-   // if(this.promocion == undefined){
-    //  this.promocion = this.menu.promocion;
-   // }
     if(this.descripcion === ''){
       this.descripcion = this.menu.descripcion;
     }
@@ -84,7 +86,24 @@ export class ModificarMenuComponent implements OnInit {
     }
     this.menu = new Menu(this.menu.idMenu, this.nombre, this.categoria, this.isPromo, this.descripcion, this.costo,
       this.descuento, this.foto, this.menu.restaurante);
-  }
+      this.restauranteService.modificarMenu(this.menu).subscribe(
+        data=> {
+        this.toastr.success('Menu modificado con exito', '',{
+          timeOut: 3000, positionClass: 'toast-top-center'
+        });
+        console.log(data);
+        sessionStorage.setItem('altaMenu', "false"); 
+        },
+        err=>{
+            this.toastr.error(err, '',{
+            timeOut: 3000, positionClass: 'toast-top-center',
+          });
+          console.log(err);
+        }
+      );
+    }
+
+  
 
   capturar() {
     this.categoria = this.opcionSeleccionado;
