@@ -550,7 +550,17 @@ public class RestauranteService implements IRestauranteService {
             menuRepository.save(menuEntity);
         });
 
+	}
+    public  Integer obtenerCalificacionCliente(CalificacionDto calificacionDto){
 
+        Integer calificacion = 0;
+        List<CalificacionEntity> cal = calificacionRepository.obtenerCalificacionRestaurante(calificacionDto.getIdCliente(),calificacionDto.getIdRestaurante());
+
+        if(cal.stream().count() > 0) {
+            calificacion = cal.get(0).getPuntuacion();
+        }
+
+        return  calificacion;
     }
 
     @Override
