@@ -6,7 +6,9 @@
             <div class="title div-s">
                 <span>Historial de pedidos</span>
             </div>
+            
             <nav class="navbar">
+                
                 <div class="container-fluid">
 
                     <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('Entregado')"> Entregados </button>
@@ -21,6 +23,7 @@
                         <input type="submit" id="search-submit" />
                     </form>
                 </div>
+
             </nav>
 
             <table class="table table-hover">
@@ -46,33 +49,9 @@
                         <td *ngIf="!pedido.pagoAcreditado"> Pendiente </td>
                         <td>
                             <i *ngIf="!pedido.pagoAcreditado" class="fas fa-money-bill-alt fa-lg expanded" style="color: #1f8e01" (click)="ingresarPagoEnEfectivo(pedido.idPedido)"></i>
-                            <a><i class="fas fa-star" data-mdb-toggle="modal"  data-mdb-target="#calificarModal"></i></a>
+                            <a><i class="fas fa-star" data-mdb-toggle="modal"  data-mdb-target="#calificarModal" (click)="calificarCliente(pedido.cliente)"></i></a>
                             <!-- Modal Calificar-->
-                            <div class="modal fade" id="calificarModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="exampleModalLabel">Calificar cliente</h5>
-                                            <i class="fas fa-times" data-mdb-dismiss="modal"></i>
-                                        </div>
-                                        <div class="modal-body">
-                                            <h6 style="margin-left: 20px;">Ingrese la calificación para el cliente <b>nombreCliente</b> que realizó el pedido <b>nroPedido</b>.</h6>
-                                            <div class="modal-body-2">
-                                                <div class="form-outline" style="width: 200px;">
-                                                    <input type="number" id="typeNumber" class="form-control" />
-                                                    <label class="form-label" for="typeNumber">Calificación</label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" data-mdb-dismiss="modal">
-                                  Cancelar
-                                </button>
-                                            <button type="button" class="btn btn-warning btn-rounded">Confirmar</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            
                         </td>
                     </tr>
 
@@ -86,38 +65,36 @@
                         <td *ngIf="!pedido.pagoAcreditado"> Pendiente </td>
                         <td>
                             <i *ngIf="!pedido.pagoAcreditado" class="fas fa-money-bill-alt fa-lg expanded" style="color: #1f8e01" (click)="ingresarPagoEnEfectivo(pedido.idPedido)"></i>
-                            <a><i class="fas fa-star" data-mdb-toggle="modal"  data-mdb-target="#calificarModal"></i></a>
-                            <!-- Modal Calificar-->
-                            <div class="modal fade" id="calificarModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="exampleModalLabel">Calificar cliente</h5>
-                                            <i class="fas fa-times" data-mdb-dismiss="modal"></i>
-                                        </div>
-                                        <div class="modal-body">
-                                            <h6 style="margin-left: 20px;">Ingrese la calificación para el cliente <b>nombreCliente</b> que realizó el pedido <b>nroPedido</b>.</h6>
-                                            <div class="modal-body-2">
-                                                <div class="form-outline" style="width: 200px;">
-                                                    <input type="number" id="typeNumber" class="form-control" />
-                                                    <label class="form-label" for="typeNumber">Calificación</label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" data-mdb-dismiss="modal">
-                                  Cancelar
-                                </button>
-                                            <button type="button" class="btn btn-warning btn-rounded">Confirmar</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            <a><i class="fas fa-star" data-mdb-toggle="modal"  data-mdb-target="#calificarModal" (click)="calificarCliente(pedido.cliente)" ></i></a>                            
                         </td>
                     </tr>
 
                 </tbody>
             </table>
+            <div class="modal fade" id="calificarModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">Calificar cliente</h5>
+                            <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+                        </div>
+                        <div class="modal-body">
+                            <h6 style="margin-left: 20px;">Cliente a calificar: {{idCliente}}</h6>
+                            <ng-container *ngFor="let star of stars">
+                                <app-star [starId]="star" [rating]="hoverState || rating" (enter)="enter($event)" (leave)="leave($event)"
+                                  (bigClick)="updateRating(star)" data-mdb-dismiss="modal"> 
+                                </app-star>
+                              </ng-container>
+                              <a *ngIf="micalificacion>0"><i class="fas fa-backspace expanded" (click)="eliminarCalificacion()" data-mdb-dismiss="modal"></i></a>
+                            
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-warning btn-rounded" data-mdb-ripple-color="dark" data-mdb-dismiss="modal">Cancelar</button>
+                
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>

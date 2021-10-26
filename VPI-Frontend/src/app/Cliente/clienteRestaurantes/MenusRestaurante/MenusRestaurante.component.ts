@@ -105,7 +105,7 @@ export class MenusRestauranteComponent implements OnInit {
     console.log(this.calificacion);
     this.clienteService.calificarRestaurante(this.calificacion).subscribe(
       data=>{
-        this.toastr.success('Gracias por su califiacion', '',{
+        this.toastr.success('Gracias por su calificacion', '',{
           timeOut: 3000, positionClass: 'toast-top-center'
         });
         this.micalificacion = this.rating;
