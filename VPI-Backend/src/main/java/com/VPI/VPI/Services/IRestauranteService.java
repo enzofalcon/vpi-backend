@@ -45,10 +45,9 @@ public interface IRestauranteService {
     RestauranteDto obtenerMisDatos(String email);
     void asociarAgregados(AsociarAgregadoDto asociarAgregadoDto);
 
-<<<<<<< HEAD
     List<AltaAgregadoDto> agregadosQueNoEstanEnElMenu(RestMenuDto restMenuDto);
-=======
+
     Integer obtenerCalificacionCliente(CalificacionDto calificacionDto);
->>>>>>> 59c43e704e4037f0de0cc0c312756bf7d1f47769
+
 
 }

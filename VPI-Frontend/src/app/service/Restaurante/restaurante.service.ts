@@ -11,11 +11,9 @@ import { AceptaReclamo } from 'src/app/models/Reclamo/AceptaReclamo';
 import { RechazaReclamo } from '../../models/Reclamo/RechazaReclamo copy';
 import { Menu } from '../../models/Restaurante/Menu';
 import { Restaurante } from 'src/app/models/Restaurante/Restaurante';
-<<<<<<< HEAD
-import { AsociarAgregados } from '../../models/Restaurante/AsociarAgregados';
-=======
+import { AsociarAgregados } from 'src/app/models/Restaurante/AsociarAgregados';
 import { Calificacion } from 'src/app/models/Cliente/Calificacion';
->>>>>>> 59c43e704e4037f0de0cc0c312756bf7d1f47769
+
 
 @Injectable({
   providedIn: 'root'
@@ -94,10 +92,9 @@ constructor( private httpClient:HttpClient) { }
     return this.httpClient.post<any>(this.Base + 'restaurante/altaMenu', formData);
   }
 
-<<<<<<< HEAD
   public asociarAgregados(a: AsociarAgregados): Observable<any>{
     return this.httpClient.post<any>(this.Base + 'restaurante/asociarAgregados', a);
-=======
+  }
   public calificarCliente(calificacion: Calificacion):Observable<any>{
     return this.httpClient.post<any>(this.Base + 'restaurante/calificarCliente', calificacion);
   }
@@ -108,7 +105,6 @@ constructor( private httpClient:HttpClient) { }
   
   public eliminarCalificacion(calificacion: Calificacion):Observable<any>{
     return this.httpClient.post<any>(this.Base + 'restaurante/eliminarCalificacion', calificacion);
->>>>>>> 59c43e704e4037f0de0cc0c312756bf7d1f47769
   }
 
  
