@@ -102,6 +102,11 @@ public class RestauranteService implements IRestauranteService {
         return altaPedidoDtos;
     }
 
+    private List<AltaAgregadoDto> mapAgregadoToDtos(List<AgregadoEntity> agregadoEntities)  {
+        List<AltaAgregadoDto> agregadoDtos = Arrays.asList(modelMapper.map(agregadoEntities, AltaAgregadoDto[].class));
+        return agregadoDtos;
+    }
+
 
     public List<RestauranteEntity> getAllClientes() {
         return restauranteRepository.findAll();
@@ -546,6 +551,23 @@ public class RestauranteService implements IRestauranteService {
         });
 
 
+    }
+
+    @Override
+    public List<AltaAgregadoDto> agregadosQueNoEstanEnElMenu(RestMenuDto restMenuDto) {
+        Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(restMenuDto.getIdRestaurante());
+        RestauranteEntity restauranteEntity = restauranteOpt.get();
+        Optional<MenuEntity> menuOpt = menuRepository.findByIdMenu(restMenuDto.getIdMenu());
+        MenuEntity menuEntity = menuOpt.get();
+        List<Integer> idAgregados = new ArrayList<>();
+        for(AgregadoEntity a : menuEntity.getAgregados()){
+            idAgregados.add(a.getId());
+
+        }
+
+
+        List<AgregadoEntity> agregadoEntities = agregadoRepository.findByRestauranteAndIdNotIn(restauranteEntity, idAgregados);
+        return mapAgregadoToDtos(agregadoEntities);
     }
 
 

@@ -213,4 +213,10 @@ public class RestauranteController{
         return  new ResponseEntity<>(HttpStatus.OK);
     }
 
+    @PostMapping("agregadosNoMenu")
+    public List<AltaAgregadoDto> agregadosNoMenu(@RequestBody RestMenuDto restMenuDto){
+
+        return restauranteService.agregadosQueNoEstanEnElMenu(restMenuDto);
+    }
+
 }
