@@ -13,6 +13,7 @@ public interface IAgregadoRepository extends JpaRepository<AgregadoEntity, Integ
 
     List<AgregadoEntity> findByMenus(MenuEntity menus);
     List<AgregadoEntity> findByRestaurante(RestauranteEntity restaurante);
+    List<AgregadoEntity> findByRestauranteAndIdNotIn(RestauranteEntity restaurante,  List<Integer> idAgregados );
 
 }
 
