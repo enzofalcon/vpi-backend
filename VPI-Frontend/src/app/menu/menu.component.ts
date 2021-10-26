@@ -23,6 +23,7 @@ export class MenuComponent implements OnInit {
   abierto : boolean;
   email : string;
   abrirCerrar: AbrirCerrar;
+  miCalificacion: number = 0.0;
   
 
   foto: string;
@@ -53,9 +54,18 @@ export class MenuComponent implements OnInit {
 
     if(!this.isCliente){
       this.isAbierto();
+      2
     }
     this.obtenerFoto(this.tokenService.getUsername())
+
     
+  }
+  obtenerMiCalificacion(){
+    this.restauranteService.obtenerMiCalificacion(this.tokenService.getUsername()).subscribe(
+      data=>{
+        this.miCalificacion = data;
+      }
+    )
   }
 
   onLogOut(): void{

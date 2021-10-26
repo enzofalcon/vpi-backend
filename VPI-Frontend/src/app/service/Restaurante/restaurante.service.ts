@@ -110,6 +110,8 @@ constructor( private httpClient:HttpClient) { }
   public modificarMenu(menu: Menu):Observable<any>{
     return this.httpClient.post<any>(this.Base + 'restaurante/modificarMenu', menu);
   }
-
+  public obtenerMiCalificacion(email: string): Observable<number> {
+    return this.httpClient.get<number>( `${this.Base}restaurante/obtenerMiCalificacion/${email}`);
+  }
   
 }
