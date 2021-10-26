@@ -87,4 +87,16 @@ public class AdministradorController {
 
     }
 
+    @PostMapping("eliminarUsuario")
+    public void eliminarUsuario(@RequestBody EliminarUsuarioDto eliminarUsuarioDto) {
+
+        if(eliminarUsuarioDto.getCliente()) {
+            this.clienteService.eliminarMiCuenta(eliminarUsuarioDto.getIdUsuario());
+        }
+        else{
+            this.restauranteService.eliminarCuenta(eliminarUsuarioDto.getIdUsuario());
+        }
+
+    }
+
 }

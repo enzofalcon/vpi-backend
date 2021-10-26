@@ -36,6 +36,9 @@ public class RestauranteService implements IRestauranteService {
     private IReclamoRepository reclamoRepository;
 
     @Autowired
+    private IFavoritoRepository favoritoRepository;
+
+    @Autowired
     private  ICalificacionRepository calificacionRepository;
 
     private MenuEntity mapToEntity(NuevoMenuDto menuDto)  {
@@ -578,6 +581,56 @@ public class RestauranteService implements IRestauranteService {
 
         List<AgregadoEntity> agregadoEntities = agregadoRepository.findByRestauranteAndIdNotIn(restauranteEntity, idAgregados);
         return mapAgregadoToDtos(agregadoEntities);
+    }
+
+    public void eliminarCuenta(String idRestaurante){
+
+        Optional<RestauranteEntity> restauranteEntity = restauranteRepository.findByEmail(idRestaurante);
+        List<MenuEntity> menuEntityList = menuRepository.menusRestauranteEmail(idRestaurante);
+
+        if(menuEntityList.stream().count() >0){
+
+            for(MenuEntity m: menuEntityList){
+
+                for(AgregadoEntity a: m.getAgregados()){
+
+                    m.removeAgregado(a);
+                }
+
+                menuRepository.save(m);
+
+                menuRepository.delete(m);
+            }
+        }
+
+        List<AgregadoEntity> agregadoEntityList = agregadoRepository.findByRestaurante(restauranteEntity.get());
+
+        for(AgregadoEntity a : agregadoEntityList ){
+
+            agregadoRepository.delete(a);
+        }
+
+        Optional<RestauranteEntity> deleteUser = restauranteRepository.findByEmail("deleteUserRest");
+
+        List<PedidoEntity> pedidoEntityList = pedidoRepository.findByRestauranteOrderByIdPedidoDesc(restauranteEntity.get());
+
+        if(pedidoEntityList.stream().count() >0 ){
+
+            for(PedidoEntity p: pedidoEntityList){
+
+                p.setRestaurante(deleteUser.get());
+
+                pedidoRepository.save(p);
+            }
+
+        }
+
+        calificacionRepository.borrarCalificacionesHaciaRestaurante(idRestaurante);
+
+        favoritoRepository.borrarFavoritosHaciaRestaurante(idRestaurante);
+
+        restauranteRepository.delete(restauranteEntity.get());
+
     }
 
 

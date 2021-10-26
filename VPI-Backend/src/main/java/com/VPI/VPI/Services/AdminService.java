@@ -35,6 +35,12 @@ public class AdminService implements IAdminService {
     @Autowired
     private  EmailService emialService;
 
+    @Autowired
+    private IClienteService clienteService;
+
+    @Autowired
+    private IRestauranteService restauranteService;
+
     public List<AdminEntity> getAllAdmins() {
 
         return adminRepository.findAll();
@@ -115,6 +121,15 @@ public class AdminService implements IAdminService {
         clienteRepository.save(cliente.get());
         emialService.sendEmailBloqueoCliente(idCliente,motivo);
 
+    }
+
+    public void eliminarUsuario(Boolean isCliente, String idUsuario){
+
+        if(isCliente){
+            clienteService.eliminarMiCuenta(idUsuario);
+        }else{
+            restauranteService.eliminarCuenta(idUsuario);
+        }
     }
 
 

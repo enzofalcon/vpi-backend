@@ -18,13 +18,12 @@ public class ClienteEntity extends UsuarioEntity{
     public ClienteEntity() {
     }
 
-    public ClienteEntity(String nombre, String apellido, Boolean bloqueado, String celular, String foto, Set<RestauranteEntity> restaurantes, Set<PedidoEntity> pedido, Set<DireccionEntity> direccion) {
+    public ClienteEntity(String nombre, String apellido, Boolean bloqueado, String celular, String foto, Set<PedidoEntity> pedido, Set<DireccionEntity> direccion) {
         this.nombre = nombre;
         this.apellido = apellido;
         this.bloqueado = bloqueado;
         this.celular = celular;
         this.foto = foto;
-        this.restaurantes = restaurantes;
         this.pedido = pedido;
         this.direccion = direccion;
     }
@@ -53,14 +52,6 @@ public class ClienteEntity extends UsuarioEntity{
         this.foto = foto;
     }
 
-    public Set<RestauranteEntity> getRestaurantes() {
-        return restaurantes;
-    }
-
-    public void setRestaurantes(Set<RestauranteEntity> restaurantes) {
-        this.restaurantes = restaurantes;
-    }
-
     public Set<PedidoEntity> getPedido() {
         return pedido;
     }
@@ -77,18 +68,6 @@ public class ClienteEntity extends UsuarioEntity{
         this.direccion = direccion;
     }
 
-
-
-    /*Relaciones*/
-    @ManyToMany(cascade = {
-            CascadeType.PERSIST,
-            CascadeType.MERGE,
-    })
-    @JoinTable(
-            name = "favoritos",
-            joinColumns = { @JoinColumn(name = "cliente_id") },
-            inverseJoinColumns = { @JoinColumn(name = "Restaurante_id") })
-    private Set<RestauranteEntity> restaurantes = new HashSet<>();
 
     @OneToMany(mappedBy = "cliente")
     private Set<PedidoEntity> pedido;
