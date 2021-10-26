@@ -5,6 +5,7 @@ import { TokenService } from '../../service/token.service';
 import { RestauranteService } from '../../service/Restaurante/restaurante.service';
 import { Menu } from 'src/app/models/Restaurante/Menu';
 import { environment } from 'src/environments/environment';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-restauranteMenusYPromociones',
@@ -33,7 +34,8 @@ export class RestauranteMenusYPromocionesComponent implements OnInit {
   constructor(
     private tokenService: TokenService,
     private restauranteService: RestauranteService,
-    private toastr: ToastrService 
+    private toastr: ToastrService,
+    private router: Router, 
   ) { }
 
   ngOnInit() {
@@ -180,6 +182,13 @@ export class RestauranteMenusYPromocionesComponent implements OnInit {
       console.log(err);
     }
   );
+  }
+
+  modificarMenu(menu: Menu){
+    this.menuSeleccionado = menu;
+    localStorage.setItem('Menu', JSON.stringify(this.menuSeleccionado)) 
+    this.router.navigate(['/modificarMenu']);  
+  
   }
   
 

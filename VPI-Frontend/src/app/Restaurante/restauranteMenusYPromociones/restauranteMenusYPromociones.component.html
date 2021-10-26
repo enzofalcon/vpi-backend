@@ -31,7 +31,7 @@
                             <td class="td-description">{{menu.descripcion}}</td>
                             <td>$ {{menu.costo-(menu.costo*menu.descuento)/100}}</td>
                             <td>
-                                <a routerLink="/modificarMenu"><i class="fas fa-pen"></i></a>
+                                <a (click)="modificarMenu(menu)"><i class="fas fa-pen"></i></a>
 
                                 <a (click)="seleccionarMenu(menu)" data-mdb-toggle="modal" data-mdb-target="#eliminarMenu"><i class="fas fa-backspace"></i></a>
                                 <!-- Modal -->
@@ -67,7 +67,6 @@
           Promociones
         </button>
                 <table class="table" *ngFor="let promo of promos">
-                    <!-- <ng-container *ngFor="let group of groups"> -->
                     <tbody>
                         <tr>
                             <td><img class="img-table" src="{{this.s3Url}}/{{promo.imagen}}"></td>
@@ -75,7 +74,7 @@
                             <td class="td-description">{{promo.descripcion}}</td>
                             <td>$ {{promo.costo-(promo.costo*promo.descuento)/100}}</td>
                             <td>
-                                <a routerLink="/modificarMenu"><i class="fas fa-pen"></i></a>
+                                <a (click)="modificarMenu(promo)"><i class="fas fa-pen"></i></a>
 
                                 <a (click)="seleccionarMenu(promo)" data-mdb-toggle="modal" data-mdb-target="#eliminarPromocion"><i class="fas fa-backspace"></i></a>
                                 <!-- Modal -->
@@ -91,8 +90,7 @@
                                             </div>
                                             <div class="modal-footer">
                                                 <button type="button" class="btn btn-outline-danger btn-rounded" data-mdb-ripple-color="dark" data-mdb-dismiss="modal">
-                        Cancelar
-                      </button>
+                                                 Cancelar   </button>
                                                 <button type="button" class="btn btn-warning btn-rounded delete" (click)="eliminarMenu(menuSeleccionado.idMenu)" data-mdb-dismiss="modal">Confirmar</button>
                                             </div>
                                         </div>
@@ -101,7 +99,6 @@
                             </td>
                         </tr>
                     </tbody>
-                    <!-- </ng-container> -->
                 </table>
             </div>
         </div>
