@@ -50,7 +50,8 @@ export class RestauranteMenusYPromocionesComponent implements OnInit {
         timeOut: 3000, positionClass: 'toast-top-center'
       });
       console.log(data);
-      this.limpiarForm();        
+      this.limpiarForm(); 
+      this.cargarAgregados();       
       },
       err=>{
         this.errMsj = err.error;
