@@ -40,6 +40,9 @@ public class ClienteService implements IClienteService {
     private  IClienteService clienteService;
 
     @Autowired
+    private IFavoritoRepository favoritoRepository;
+
+    @Autowired
     private IDireccionRepository direccionRepository;
     @Autowired
     private IReclamoRepository reclamoRepository;
@@ -193,17 +196,12 @@ public class ClienteService implements IClienteService {
 
     public void agregarFavorito(String idCliente, String idRestaurante){
 
-        Optional<ClienteEntity> cliente= clienteRepository.findByEmail(idCliente);
+        FavoritoEntity favorito = new FavoritoEntity();
 
-        Optional<RestauranteEntity> resta = restauranteRepository.findByEmail(idRestaurante);
+        favorito.setCliente_id(idCliente);
+        favorito.setRestaurante_id(idRestaurante);
 
-        Set<RestauranteEntity> restaurantes = cliente.get().getRestaurantes();
-
-        restaurantes.add(resta.get());
-
-        cliente.get().setRestaurantes(restaurantes);
-
-        clienteRepository.save(cliente.get());
+        favoritoRepository.save(favorito);
     }
 
     public void agregarDireccion (DireccionDto direccion){
@@ -362,9 +360,10 @@ public class ClienteService implements IClienteService {
 
     @Override
     public boolean isFavorito(FavoritoDto favoritoDto) {
-        Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(favoritoDto.getIdRestaurante());
-        RestauranteEntity restauranteEntity = restauranteOpt.get();
-        return clienteRepository.existsByEmailAndRestaurantes(favoritoDto.getIdCliente(), restauranteEntity);
+
+        List<FavoritoEntity> favoritoEntityList = favoritoRepository.obtenerFavoritoCliente(favoritoDto.getIdCliente(),favoritoDto.getIdRestaurante());
+
+        return favoritoEntityList.stream().count() > 0;
     }
 
     @Override

@@ -14,6 +14,7 @@ public interface IAdminService {
     void aprobarRestarurante(String id);
     void bloquearRestaurante(String idRestaurante, String motivo);
     void bloquearCliente(String idCliente,String motivo);
+    void eliminarUsuario(Boolean isCliente, String isUsuario);
 
 
 }

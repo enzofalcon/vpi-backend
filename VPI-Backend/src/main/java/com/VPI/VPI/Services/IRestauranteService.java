@@ -48,6 +48,7 @@ public interface IRestauranteService {
     List<AltaAgregadoDto> agregadosQueNoEstanEnElMenu(RestMenuDto restMenuDto);
 
     Integer obtenerCalificacionCliente(CalificacionDto calificacionDto);
+    void eliminarCuenta(String idRestaurante);
 
 
 }
