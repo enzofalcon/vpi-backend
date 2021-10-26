@@ -205,4 +205,12 @@ public class RestauranteController{
         return convFile;
     }
 
+    @PostMapping("asociarAgregados")
+    public  ResponseEntity<?> asociarAgregados (@RequestBody AsociarAgregadoDto asociarAgregadoDto){
+
+        restauranteService.asociarAgregados(asociarAgregadoDto);
+
+        return  new ResponseEntity<>(HttpStatus.OK);
+    }
+
 }

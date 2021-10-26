@@ -11,7 +11,7 @@ import java.util.List;
 @Repository
 public interface IAgregadoRepository extends JpaRepository<AgregadoEntity, Integer> {
 
-    List<AgregadoEntity> findByMenu(MenuEntity menu);
+    List<AgregadoEntity> findByMenus(MenuEntity menus);
     List<AgregadoEntity> findByRestaurante(RestauranteEntity restaurante);
 
 }

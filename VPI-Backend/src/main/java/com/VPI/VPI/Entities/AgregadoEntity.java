@@ -16,11 +16,11 @@ public class AgregadoEntity {
     public AgregadoEntity() {
     }
 
-    public AgregadoEntity(Integer id, String nombre, Double costo, Set<MenuEntity> menu, RestauranteEntity restaurante) {
+    public AgregadoEntity(Integer id, String nombre, Double costo, Set<MenuEntity> menus, RestauranteEntity restaurante) {
         this.id = id;
         this.nombre = nombre;
         this.costo = costo;
-        this.menu = menu;
+        this.menus = menus;
         this.restaurante = restaurante;
     }
 
@@ -48,14 +48,6 @@ public class AgregadoEntity {
         this.costo = costo;
     }
 
-    public Set<MenuEntity> getMenu() {
-        return menu;
-    }
-
-    public void setMenu(Set<MenuEntity> menu) {
-        this.menu = menu;
-    }
-
     public RestauranteEntity getRestaurante() {
         return restaurante;
     }
@@ -64,13 +56,28 @@ public class AgregadoEntity {
         this.restaurante = restaurante;
     }
 
+    public Set<MenuEntity> getMenus() {
+        return menus;
+    }
+
+    public void setMenus(Set<MenuEntity> menus) {
+        this.menus = menus;
+    }
+
     /*Relaciones*/
-    @ManyToMany
+    /*@ManyToMany
     @JoinTable(
             name = "menu_agregados",
             joinColumns = { @JoinColumn(name = "agregado_id") },
             inverseJoinColumns = { @JoinColumn(name = "menu_id") })
-    private Set<MenuEntity> menu = new HashSet<>();
+    private Set<MenuEntity> menu = new HashSet<>();*/
+
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
+    @JoinTable(
+            name = "menu_agregados",
+            joinColumns = { @JoinColumn(name = "agregado_id") },
+            inverseJoinColumns = { @JoinColumn(name = "menu_id") })
+    private Set<MenuEntity> menus = new HashSet<>();
 
     @ManyToOne
     @JoinColumn(name = "Restaurante_id", referencedColumnName = "email")

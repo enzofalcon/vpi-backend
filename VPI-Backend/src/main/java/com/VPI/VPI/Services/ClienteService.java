@@ -1,13 +1,11 @@
 package com.VPI.VPI.Services;
 
 
-import ch.qos.logback.core.net.server.Client;
 import com.VPI.VPI.Dtos.*;
 import com.VPI.VPI.Entities.*;
 import com.VPI.VPI.Repositories.*;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.expression.spel.ast.OpInc;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -189,7 +187,7 @@ public class ClienteService implements IClienteService {
     public List<AltaAgregadoDto> agragadosByMenu(Integer idMenu) {
         Optional<MenuEntity> menuOpt = menuRepository.findByIdMenu(idMenu);
         MenuEntity menu = menuOpt.get();
-        List<AltaAgregadoDto> agregadoDtos = mapAgregadoToDtos(agregadoRepository.findByMenu(menu));
+        List<AltaAgregadoDto> agregadoDtos = mapAgregadoToDtos(agregadoRepository.findByMenus(menu));
         return agregadoDtos;
     }
 

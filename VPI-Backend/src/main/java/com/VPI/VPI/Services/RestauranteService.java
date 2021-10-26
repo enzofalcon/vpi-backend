@@ -11,10 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.sql.Date;
 import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 
@@ -489,7 +486,8 @@ public class RestauranteService implements IRestauranteService {
 
     @Override
     public List<MenuDto> listMenus(String email) {
-        List<MenuDto> menusDto = mapMenuToDtos(menuRepository.menusRestauranteEmail(email));
+        List<MenuEntity> menuEntities = menuRepository.menusRestauranteEmail(email);
+        List<MenuDto> menusDto = mapMenuToDtos(menuEntities);
         return menusDto;
     }
 
@@ -530,6 +528,24 @@ public class RestauranteService implements IRestauranteService {
         RestauranteDto restauranteDto = new RestauranteDto();
         restauranteDto.setFoto(restauranteEntity.get().getFoto());
         return  restauranteDto;
+    }
+
+    @Override
+    public void asociarAgregados(AsociarAgregadoDto asociarAgregadoDto) {
+        Optional<MenuEntity> menuOpt = menuRepository.findByIdMenu(asociarAgregadoDto.getIdMenu());
+        MenuEntity menuEntity = menuOpt.get();
+
+        List<Integer> listIds = asociarAgregadoDto.getIdAgregados();
+        List<AgregadoEntity> agregadoEntities = new ArrayList<>();
+        listIds.stream().forEach( id ->{
+            Optional<AgregadoEntity> agregadoOPt = agregadoRepository.findById(id);
+            AgregadoEntity agregadoEntity = agregadoOPt.get();
+            agregadoEntities.add(agregadoEntity);
+            menuEntity.addAgregado(agregadoEntity);
+            menuRepository.save(menuEntity);
+        });
+
+
     }
 
 

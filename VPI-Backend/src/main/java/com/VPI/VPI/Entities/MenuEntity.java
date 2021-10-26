@@ -1,7 +1,6 @@
 package com.VPI.VPI.Entities;
 
 import javax.persistence.*;
-import java.awt.*;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -87,7 +86,11 @@ public class MenuEntity {
 
     public  void removeAgregado(AgregadoEntity a){
         this.agregados.remove(a);
-        a.getMenu().remove(this);
+        a.getMenus().remove(this);
+    }
+    public void addAgregado(AgregadoEntity a){
+        agregados.add(a);
+        a.getMenus().add(this);
     }
 
     public void setAgregados(Set<AgregadoEntity> agregados) {
@@ -99,12 +102,16 @@ public class MenuEntity {
     @JoinColumn(name = "restaurante_id", referencedColumnName = "email")
     private RestauranteEntity restaurante;
 
-    @ManyToMany
+    /*@ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
     @JoinTable(
             name = "menu_agregados",
             joinColumns = { @JoinColumn(name = "menu_id") },
             inverseJoinColumns = { @JoinColumn(name = "agregado_id") })
+    private Set<AgregadoEntity> agregados = new HashSet<>();*/
+
+    @ManyToMany(mappedBy = "menus", cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
     private Set<AgregadoEntity> agregados = new HashSet<>();
+
 
 
 }

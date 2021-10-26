@@ -43,5 +43,6 @@ public interface IRestauranteService {
 
     void eliminarMenu(Integer idMenu);
     RestauranteDto obtenerMisDatos(String email);
+    void asociarAgregados(AsociarAgregadoDto asociarAgregadoDto);
 
 }
