@@ -197,6 +197,12 @@ public class RestauranteController{
         return new ResponseEntity(HttpStatus.OK);
     }
 
+    @PostMapping("obtenerCalificacionCliente")
+    public Integer obtenerCalificacionCliente(@Valid @RequestBody CalificacionDto calificacionDto) {
+
+        return restauranteService.obtenerCalificacionCliente(calificacionDto);
+    }
+
     public static File convertMultiPartToFile(MultipartFile file) throws IOException {
         File convFile = new File(file.getOriginalFilename());
         FileOutputStream fos = new FileOutputStream(convFile);

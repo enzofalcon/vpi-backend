@@ -11,6 +11,7 @@ import { AceptaReclamo } from 'src/app/models/Reclamo/AceptaReclamo';
 import { RechazaReclamo } from '../../models/Reclamo/RechazaReclamo copy';
 import { Menu } from '../../models/Restaurante/Menu';
 import { Restaurante } from 'src/app/models/Restaurante/Restaurante';
+import { Calificacion } from 'src/app/models/Cliente/Calificacion';
 
 @Injectable({
   providedIn: 'root'
@@ -87,6 +88,18 @@ constructor( private httpClient:HttpClient) { }
 
   public altaMenu(formData: FormData): Observable<any>{
     return this.httpClient.post<any>(this.Base + 'restaurante/altaMenu', formData);
+  }
+
+  public calificarCliente(calificacion: Calificacion):Observable<any>{
+    return this.httpClient.post<any>(this.Base + 'restaurante/calificarCliente', calificacion);
+  }
+
+  public obtenerCalificacionCliente(calificacion: Calificacion):Observable<number>{
+    return this.httpClient.post<number>(this.Base + 'restaurante/obtenerCalificacionCliente', calificacion);
+  }
+  
+  public eliminarCalificacion(calificacion: Calificacion):Observable<any>{
+    return this.httpClient.post<any>(this.Base + 'restaurante/eliminarCalificacion', calificacion);
   }
 
  

@@ -3,6 +3,7 @@ import { PedidoDetalle } from 'src/app/models/Pedido/PedidoDetalle';
 import { RestauranteService } from 'src/app/service/Restaurante/restaurante.service';
 import { TokenService } from 'src/app/service/token.service';
 import { ToastrService } from 'ngx-toastr';
+import { Calificacion } from 'src/app/models/Cliente/Calificacion';
 
 @Component({
   selector: 'app-restauranteHistoricoPedidos',
@@ -16,6 +17,12 @@ export class RestauranteHistoricoPedidosComponent implements OnInit {
   email = ''; 
   pedidos: PedidoDetalle[] = [];
   filtro: string;
+  stars = [1, 2, 3, 4, 5];
+  rating = 0;
+  hoverState = 0;
+  calificacion : Calificacion;
+  micalificacion: number = 0;
+  idCliente: string;
 
 
 
@@ -68,6 +75,22 @@ export class RestauranteHistoricoPedidosComponent implements OnInit {
         }
       );
     }
+
+    calificarCliente(cliente: string){
+      console.log('ejecuta calificarCliente')
+      this.idCliente = cliente;
+      this.calificacion = new Calificacion(this.tokenService.getUsername(),this.idCliente ,false,0);
+      this.restauranteService.obtenerCalificacionCliente(this.calificacion).subscribe(
+        data=>{
+          this.micalificacion = data;
+          
+          if(this.micalificacion > 0){
+            this.hoverState = this.micalificacion;
+            this.rating = this.micalificacion;
+          }
+        }
+      )
+    }
     
     setFiltro(filtro: string){
       this.filtro = filtro;
@@ -77,5 +100,48 @@ export class RestauranteHistoricoPedidosComponent implements OnInit {
     getFiltro(){
       console.log('get' + this.filtro)
       return this.filtro;
+    }
+
+    enter(i) {
+      this.hoverState = i;
+    }
+  
+    leave() {
+      this.hoverState = 0;
+    }
+
+    updateRating(i) {
+      this.rating = i;
+      this.calificacion = new Calificacion(this.tokenService.getUsername(),this.idCliente ,false,this.rating);
+      console.log(this.calificacion);
+      this.restauranteService.calificarCliente(this.calificacion).subscribe(
+        data=>{
+          this.toastr.success('Gracias por su calificacion', '',{
+            timeOut: 3000, positionClass: 'toast-top-center'
+          });
+          this.micalificacion = this.rating;
+        }
+      )
+      console.log(this.rating);
+    }
+
+    eliminarCalificacion(){
+
+      this.calificacion = new Calificacion(this.tokenService.getUsername(),this.idCliente,false,0);
+
+      this.restauranteService.eliminarCalificacion(this.calificacion).subscribe(
+        data=>{
+
+          this.toastr.success('Calificacion eliminada con exito', '',{
+            timeOut: 3000, positionClass: 'toast-top-center'
+          });
+
+          this.micalificacion = 0;
+          this.hoverState = 0;
+          this.rating = 0;
+
+        }
+      )
+
     }
 }
