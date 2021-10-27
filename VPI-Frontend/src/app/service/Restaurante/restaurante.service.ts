@@ -14,6 +14,7 @@ import { Restaurante } from 'src/app/models/Restaurante/Restaurante';
 import { AsociarAgregados } from 'src/app/models/Restaurante/AsociarAgregados';
 import { Calificacion } from 'src/app/models/Cliente/Calificacion';
 import { RestMenu } from '../../models/Restaurante/RestMenu';
+import { QuitarAgregadoDto } from '../../models/Restaurante/QuitarAgregadoDto';
 
 
 @Injectable({
@@ -124,5 +125,8 @@ constructor( private httpClient:HttpClient) { }
     return this.httpClient.get<number>( `${this.Base}restaurante/obtenerMiCalificacion/${email}`);
   }
 
+  public quitarAgregadoMenu(dto: QuitarAgregadoDto): Observable<any> {
+    return this.httpClient.post<any>(this.Base + 'restaurante/quitarAgregado', dto);
+  }
   
 }

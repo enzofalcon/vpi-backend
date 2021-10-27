@@ -7,6 +7,7 @@ import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { RestMenu } from '../../../models/Restaurante/RestMenu';
 import { TokenService } from '../../../service/token.service';
 import { AsociarAgregados } from '../../../models/Restaurante/AsociarAgregados';
+import { QuitarAgregadoDto } from '../../../models/Restaurante/QuitarAgregadoDto';
 
 @Component({
   selector: 'app-modificarMenu',
@@ -36,6 +37,9 @@ export class ModificarMenuComponent implements OnInit {
   idsAgregados: number[] = [];
   asoc: AsociarAgregados;
   idMenu: number;
+  agregadoSeleccionado: Agregado;
+  abrirModalE: boolean = false;
+  dtoEliminar: QuitarAgregadoDto;
 
   constructor(
     private restauranteService: RestauranteService,
@@ -185,7 +189,29 @@ export class ModificarMenuComponent implements OnInit {
         timeOut: 3000, positionClass: 'toast-top-center'
       });
       this.cargarAgregados(this.menu);
-      sessionStorage.setItem('altaMenu', "false"); 
+      },
+      err=>{
+          this.toastr.error(err, '',{
+          timeOut: 3000, positionClass: 'toast-top-center',
+        });
+        console.log(err);
+      }
+    );
+  }
+  
+seleccionarAgre(agre: Agregado){
+    this.agregadoSeleccionado = agre;
+    this.abrirModalE = true;
+  }
+
+  eliminarAgregado(){
+    this.dtoEliminar = new QuitarAgregadoDto(this.idMenu, this.agregadoSeleccionado.id)
+    this.restauranteService.quitarAgregadoMenu(this.dtoEliminar).subscribe(
+      data=> {
+      this.toastr.success('Agregado quitado con exito', '',{
+        timeOut: 3000, positionClass: 'toast-top-center'
+      });
+      this.cargarAgregados(this.menu); 
       },
       err=>{
           this.toastr.error(err, '',{

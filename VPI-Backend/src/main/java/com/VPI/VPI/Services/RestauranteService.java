@@ -576,7 +576,13 @@ public class RestauranteService implements IRestauranteService {
         for(AgregadoEntity a : menuEntity.getAgregados()){
             idAgregados.add(a.getId());
         }
-        List<AgregadoEntity> agregadoEntities = agregadoRepository.findByRestauranteAndIdNotIn(restauranteEntity, idAgregados);
+        List<AgregadoEntity> agregadoEntities = new ArrayList<>();
+        if(idAgregados.isEmpty()){
+          agregadoEntities = agregadoRepository.findByRestaurante(restauranteEntity);
+        }
+        else {
+          agregadoEntities = agregadoRepository.findByRestauranteAndIdNotIn(restauranteEntity, idAgregados);
+        }
         return mapAgregadoToDtos(agregadoEntities);
     }
 

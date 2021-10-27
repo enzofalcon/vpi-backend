@@ -73,7 +73,7 @@
                 </div>
                 <div class="row">
                     <div class="col text-center">
-                        <button (click)="cargarAgregados(menu)" type="button" data-mdb-toggle="modal" data-mdb-target="#modificarMenuModal" class="btn btn-warning btn-rounded">Agregados</button>
+                        <button (click)="cargarAgregados(menu)" type="button" data-mdb-toggle="modal" href="#agragadosModal" class="btn btn-warning btn-rounded">Agregados</button>
                         <button type="submit" class="btn btn-warning btn-rounded">Confirmar Menú / Promoción</button>
 
                     </div>
@@ -88,52 +88,68 @@
 
 <app-footer></app-footer>
 
-
-
-<!-- Modal Agregados -->
-<div class="modal fade" id="modificarMenuModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+<!-- First modal (agregados) -->
+<div class="modal fade" id="agragadosModal" aria-hidden="true" aria-labelledby="exampleModalToggleLabel1" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Agregados del menu: {{menu.nombre}}</h5>
-                <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+                <h5 class="modal-title" id="exampleModalToggleLabel1">Agregados del menu: {{menu.nombre}}</h5>
+                <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body" *ngIf="abrirModal">
+                <h5 *ngIf="!(agregados.length > 0)"> Este menu no tiene agregados 5 </h5>
+                <table *ngIf="agregados.length>0" class="table">
 
-                <div class="border redondo border-warning">
-                    <div>
-                        <h5 *ngIf="!(agregados.length > 0)"> Este menu no tiene agregados </h5>
-                        <table *ngIf="agregados.length>0" class="table">
+                    <tbody *ngFor="let agregado of agregados">
+                        <tr>
+                            <thead></thead>
+                            <td><b>{{agregado.nombre}}</b></td>
+                            <td>${{agregado.costo}}</td>
+                            <td> <a (click)="seleccionarAgre(agregado)" class="btn btn-primary" data-mdb-target="#eliminarModal" data-mdb-toggle="modal" data-mdb-dismiss="modal"><i class="fas fa-backspace expanded" ></i></a></td>
+                        </tr>
 
-                            <tbody *ngFor="let agregado of agregados">
-                                <tr>
-                                    <thead></thead>
-                                    <td><b>{{agregado.nombre}}</b></td>
-                                    <td>${{agregado.costo}}</td>
-                                    <td>
-                            </tbody>
-                        </table>
-                    </div>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button class="centrado btn btn-warning btn-rounded" (click)="cargarAgregadosNoMenu(menu.idMenu)" data-mdb-target="#asociarrModal" data-mdb-toggle="modal" data-mdb-dismiss="modal">Asociar Agregados</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Second modal (quitar) -->
+<div class="modal fade" id="eliminarModal" aria-hidden="true" aria-labelledby="exampleModalToggleLabel22" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalToggleLabel22">Quitar agregado</h5>
+                <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-body text-center" *ngIf="abrirModalE">
+                    <h6 class="delete-h6">Se quitara el agregado: {{agregadoSeleccionado.nombre}}</h6>
                 </div>
             </div>
-            <div class="modal-footer text-center">
-                <button type="" class="centrado btn btn-warning btn-rounded" (click)="cargarAgregadosNoMenu(menu.idMenu)" data-mdb-toggle="modal" data-mdb-target="#exampleModal">Asociar Agregados</button>
+            <div class="modal-footer">
+                <button class="btn btn-danger btn-rounded btn-lg" data-mdb-target="#exampleModalToggle1" data-mdb-toggle="modal" data-mdb-dismiss="modal"> Cancelar </button>
+                <button type="button" class="centrado btn btn-warning btn-rounded" (click)="eliminarAgregado()" data-mdb-target="#agragadosModal" data-mdb-toggle="modal" data-mdb-dismiss="modal">Confirmar</button>
+
             </div>
         </div>
     </div>
 </div>
 
 
-<!-- Modal Asociar Agregados-->
-
-<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-mdb-backdrop="static" data-mdb-keyboard="false">
-    <div class="modal-dialog  ">
-        <div class="modal-content justify-content-center align-items-center ">
+<!-- Second modal (asociar) -->
+<div class="modal fade" id="asociarrModal" aria-hidden="true" aria-labelledby="exampleModalToggleLabel22" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
             <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalToggleLabel22">Asociar Agregados</h5>
+                <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
             </div>
-            <h4 class="card-title"> Asociar Agregados </h4>
-            <div class="modal-body  ">
-                <form [formGroup]="checkArray" (ngSubmit)="asociarAgregados()" c>
+            <div class="modal-body">
+                <form [formGroup]="checkArray" (ngSubmit)="asociarAgregados()">
                     <div class="card  shadow-0 " style="max-width: 30rem;">
                         <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
                         </div>
@@ -144,7 +160,8 @@
                                         <table class="table">
                                             <thead>
                                             </thead>
-                                            <tbody>
+                                            <h5 *ngIf="!(agregadosN.length > 0)"> No hay mas agregados para asociar </h5>
+                                            <tbody *ngIf="(agregadosN.length > 0)">
                                                 <tr *ngFor="let agregado of agregadosN; let i = index" [attr.data-index]="i">
                                                     <th scope="row">
 
@@ -154,18 +171,13 @@
                                                         <div class="form-check">
                                                             <input class="form-check-input" type="checkbox" [value]="agregado.id" (change)="onCheckboxChange($event)" />
                                                         </div>
-
                                                     </td>
                                                     <td hidden>{{agregado.id}}</td>
                                                     <td>{{agregado.nombre}}</td>
                                                     <td>$ {{agregado.costo}}</td>
-
                                                 </tr>
                                             </tbody>
                                         </table>
-
-                                        <button type="" class="btn btn-outline-warning" value="Submit" data-mdb-ripple-color="dark">Agregar extras</button>
-
                                     </div>
                                     <hr />
                                 </div>
@@ -175,9 +187,8 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-danger btn-rounded btn-lg" data-mdb-dismiss="modal" aria-label="Close">Cerrar</button>
-                        <button type="button" class="btn btn-warning btn-rounded btn-lg" (click)="asociarAgregados()" data-mdb-dismiss="modal">Asociar al Menu</button>
+                        <button *ngIf="(agregadosN.length > 0)" type="button" class="btn btn-warning btn-rounded btn-lg" (click)="asociarAgregados()" data-mdb-dismiss="modal">Asociar al Menu</button>
                     </div>
                 </form>
-
             </div>
         </div>
