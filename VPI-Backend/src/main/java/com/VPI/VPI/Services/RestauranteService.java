@@ -657,4 +657,17 @@ public class RestauranteService implements IRestauranteService {
         return agregadoDtos;
     }
 
+    @Override
+    public void quitarAgregados(QuitarAgregadoDto quitarAgregadoDto) {
+
+        Optional<MenuEntity> menuOpt = menuRepository.findByIdMenu(quitarAgregadoDto.getIdMenu());
+        MenuEntity menuEntity = menuOpt.get();
+        Optional<AgregadoEntity> agregadoOpt = agregadoRepository.findById(quitarAgregadoDto.getIdAgregado());
+        AgregadoEntity agregadoEntity = agregadoOpt.get();
+        menuEntity.removeAgregado(agregadoEntity);
+
+        menuRepository.save(menuEntity);
+
+    }
+
 }

@@ -237,5 +237,12 @@ public class RestauranteController{
         return restauranteService.agragadosByMenu(idMenu);
     }
 
+    @PostMapping("quitarAgregado")
+    public ResponseEntity<?> quitarAgregado(@RequestBody QuitarAgregadoDto dto){
+
+        restauranteService.quitarAgregados(dto);
+        return  new ResponseEntity<>(HttpStatus.OK);
+    }
+
 
 }

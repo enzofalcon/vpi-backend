@@ -53,5 +53,7 @@ public interface IRestauranteService {
     void modificarMenu(MenuDto menuDto);
     List<AltaAgregadoDto> agragadosByMenu(Integer idMenu);
 
+    void quitarAgregados(QuitarAgregadoDto quitarAgregadoDto);
+
 
 }
