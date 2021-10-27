@@ -649,4 +649,12 @@ public class RestauranteService implements IRestauranteService {
 
     }
 
+    @Override
+    public List<AltaAgregadoDto> agragadosByMenu(Integer idMenu) {
+        Optional<MenuEntity> menuOpt = menuRepository.findByIdMenu(idMenu);
+        MenuEntity menu = menuOpt.get();
+        List<AltaAgregadoDto> agregadoDtos = mapAgregadoToDtos(agregadoRepository.findByMenus(menu));
+        return agregadoDtos;
+    }
+
 }
