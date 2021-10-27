@@ -13,6 +13,7 @@ import { Menu } from '../../models/Restaurante/Menu';
 import { Restaurante } from 'src/app/models/Restaurante/Restaurante';
 import { AsociarAgregados } from 'src/app/models/Restaurante/AsociarAgregados';
 import { Calificacion } from 'src/app/models/Cliente/Calificacion';
+import { RestMenu } from '../../models/Restaurante/RestMenu';
 
 
 @Injectable({
@@ -109,6 +110,14 @@ constructor( private httpClient:HttpClient) { }
 
   public modificarMenu(menu: Menu):Observable<any>{
     return this.httpClient.post<any>(this.Base + 'restaurante/modificarMenu', menu);
+  }
+
+  public getAgregadosByMenu(idMenu: number): Observable<Agregado[]> {
+    return this.httpClient.get<Agregado[]>( `${this.Base+'restaurante/getAgregados?idMenu='}${idMenu}`);
+  }
+
+  public agregadosNoMenu(restM: RestMenu): Observable<Agregado[]> {
+    return this.httpClient.post<Agregado[]>(this.Base + 'restaurante/agregadosNoMenu', restM);
   }
 
   
