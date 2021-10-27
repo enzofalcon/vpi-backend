@@ -111,6 +111,7 @@ constructor( private httpClient:HttpClient) { }
   public modificarMenu(menu: Menu):Observable<any>{
     return this.httpClient.post<any>(this.Base + 'restaurante/modificarMenu', menu);
   }
+<<<<<<< HEAD
 
   public getAgregadosByMenu(idMenu: number): Observable<Agregado[]> {
     return this.httpClient.get<Agregado[]>( `${this.Base+'restaurante/getAgregados?idMenu='}${idMenu}`);
@@ -120,5 +121,10 @@ constructor( private httpClient:HttpClient) { }
     return this.httpClient.post<Agregado[]>(this.Base + 'restaurante/agregadosNoMenu', restM);
   }
 
+=======
+  public obtenerMiCalificacion(email: string): Observable<number> {
+    return this.httpClient.get<number>( `${this.Base}restaurante/obtenerMiCalificacion/${email}`);
+  }
+>>>>>>> e6ae3beb48b2464db0397b5a6c0050c89ef2fe4b
   
 }
