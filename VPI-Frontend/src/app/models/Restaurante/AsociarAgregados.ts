@@ -1,14 +1,14 @@
 export class AsociarAgregados {
 
-    IdMenu: number;
-    IdAgregados: number[];
+    idMenu: number;
+    idAgregados: number[];
 
     
 
-    constructor(IdMenu: number, IdAgregados: number[])
+    constructor(idMenu: number, idAgregados: number[])
         {
-           this.IdMenu = IdMenu;
-           this.IdAgregados = IdAgregados;
+           this.idMenu = idMenu;
+           this.idAgregados = idAgregados;
      
     }
 

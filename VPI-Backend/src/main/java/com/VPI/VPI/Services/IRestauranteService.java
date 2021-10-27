@@ -51,6 +51,7 @@ public interface IRestauranteService {
     void eliminarCuenta(String idRestaurante);
 
     void modificarMenu(MenuDto menuDto);
+    List<AltaAgregadoDto> agragadosByMenu(Integer idMenu);
 
 
 }

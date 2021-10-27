@@ -1,8 +1,9 @@
 <app-menu></app-menu>
 <div class="container">
-    <form #f="ngForm" (ngSubmit)="modificar()" novalidate>
-        <div class=" row">
-            <div class="contitulo redondo col-md-12 bg-white">
+
+    <div class=" row">
+        <div class="contitulo redondo col-md-12 bg-white">
+            <form #f="ngForm" (ngSubmit)="modificar()" novalidate>
 
                 <div class="title div-s">
                     <span>Modificar Menú / Promoción</span>
@@ -55,7 +56,7 @@
                                 <label>Costo: </label>
                                 <input type="number" id="costo" name="costo" class="form-control form-control-lg" value="{{menu.costo}}" [(ngModel)]="costo" />
                             </div>
-                            <div class="form-outline">
+                            <div class="form-outline" *ngIf="isPromo">
                                 <label>Descuento: </label>
                                 <input type="number" id="descuento" name="descuento" class="form-control form-control-lg" value="{{menu.descuento}}" [(ngModel)]="descuento" />
                             </div>
@@ -72,43 +73,111 @@
                 </div>
                 <div class="row">
                     <div class="col text-center">
-                        <button type="button" data-mdb-toggle="modal" data-mdb-target="#modificarMenuModal" class="btn btn-warning btn-rounded">Agregados</button>
+                        <button (click)="cargarAgregados(menu)" type="button" data-mdb-toggle="modal" data-mdb-target="#modificarMenuModal" class="btn btn-warning btn-rounded">Agregados</button>
                         <button type="submit" class="btn btn-warning btn-rounded">Confirmar Menú / Promoción</button>
 
-                        <!-- Modal -->
-                        <div class="modal fade" id="modificarMenuModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                            <div class="modal-dialog">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" id="exampleModalLabel">¿Desea asociar agregados?</h5>
-                                        <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+
+
+<app-footer></app-footer>
+
+
+
+<!-- Modal Agregados -->
+<div class="modal fade" id="modificarMenuModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Agregados del menu: {{menu.nombre}}</h5>
+                <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+            </div>
+            <div class="modal-body" *ngIf="abrirModal">
+
+                <div class="border redondo border-warning">
+                    <div>
+                        <h5 *ngIf="!(agregados.length > 0)"> Este menu no tiene agregados </h5>
+                        <table *ngIf="agregados.length>0" class="table">
+
+                            <tbody *ngFor="let agregado of agregados">
+                                <tr>
+                                    <thead></thead>
+                                    <td><b>{{agregado.nombre}}</b></td>
+                                    <td>${{agregado.costo}}</td>
+                                    <td>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer text-center">
+                <button type="" class="centrado btn btn-warning btn-rounded" (click)="cargarAgregadosNoMenu(menu.idMenu)" data-mdb-toggle="modal" data-mdb-target="#exampleModal">Asociar Agregados</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal Asociar Agregados-->
+
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-mdb-backdrop="static" data-mdb-keyboard="false">
+    <div class="modal-dialog  ">
+        <div class="modal-content justify-content-center align-items-center ">
+            <div class="modal-header">
+            </div>
+            <h4 class="card-title"> Asociar Agregados </h4>
+            <div class="modal-body  ">
+                <form [formGroup]="checkArray" (ngSubmit)="asociarAgregados()" c>
+                    <div class="card  shadow-0 " style="max-width: 30rem;">
+                        <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
+                        </div>
+                        <div class="card-body justify-content-center align-items-center text-center ">
+                            <div class="container-fluid ">
+                                <div class="input-group mb-3">
+                                    <div class="col-12 col-m-6 col-lg-7">
+                                        <table class="table">
+                                            <thead>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let agregado of agregadosN; let i = index" [attr.data-index]="i">
+                                                    <th scope="row">
+
+                                                    </th>
+
+                                                    <td>
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" [value]="agregado.id" (change)="onCheckboxChange($event)" />
+                                                        </div>
+
+                                                    </td>
+                                                    <td hidden>{{agregado.id}}</td>
+                                                    <td>{{agregado.nombre}}</td>
+                                                    <td>$ {{agregado.costo}}</td>
+
+                                                </tr>
+                                            </tbody>
+                                        </table>
+
+                                        <button type="" class="btn btn-outline-warning" value="Submit" data-mdb-ripple-color="dark">Agregar extras</button>
+
                                     </div>
-                                    <div class="modal-body">
-                                        <p>Seleccione los agregados que necesite su menú / promoción.</p>
-                                        <div class="border redondo border-warning">
-                                            <div>
-                                                <ul class=" list-unstyled fw-normal pb-1 small mt-1 mb-0 ">
-                                                    <li class="item-list">
-                                                        <input type="checkbox" class="form-check-input" value=""> Lechuga
-                                                    </li>
-                                                    <li class="item-list">
-                                                        <input type="checkbox" class="form-check-input" value=""> Tomate
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="modal-footer text-center">
-                                        <button type="submit" class="centrado btn btn-warning btn-rounded">Confirmar Agregados</button>
-                                    </div>
+                                    <hr />
                                 </div>
                             </div>
                         </div>
+
                     </div>
-                </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger btn-rounded btn-lg" data-mdb-dismiss="modal" aria-label="Close">Cerrar</button>
+                        <button type="button" class="btn btn-warning btn-rounded btn-lg" (click)="asociarAgregados()" data-mdb-dismiss="modal">Asociar al Menu</button>
+                    </div>
+                </form>
 
             </div>
         </div>
-    </form>
-</div>
-<app-footer></app-footer>

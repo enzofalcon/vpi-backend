@@ -232,5 +232,10 @@ public class RestauranteController{
         return  new ResponseEntity<>(HttpStatus.OK);
     }
 
+    @GetMapping("getAgregados")
+    public List<AltaAgregadoDto> getAgregados(Integer idMenu) {
+        return restauranteService.agragadosByMenu(idMenu);
+    }
+
 
 }
