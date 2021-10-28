@@ -55,5 +55,7 @@ public interface IRestauranteService {
 
     void quitarAgregados(QuitarAgregadoDto quitarAgregadoDto);
 
+    List<RestaurantesMasVentasDto> restaurantesMasVentas();
+
 
 }

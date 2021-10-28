@@ -676,4 +676,48 @@ public class RestauranteService implements IRestauranteService {
 
     }
 
+    public List<RestaurantesMasVentasDto> restaurantesMasVentas(){
+
+        List<RestaurantesMasVentasDto> restaurantesMasVentasDtoList = new ArrayList<>();
+        List<RestauranteEntity> restaurantes = restauranteRepository.findAll();
+
+        for(RestauranteEntity r :restaurantes){
+
+            RestaurantesMasVentasDto restaurantesMasVentasDto = new RestaurantesMasVentasDto();
+            Integer contador = 0;
+            List<PedidoEntity> pedidos = pedidoRepository.findByRestauranteOrderByIdPedidoDesc(r);
+
+            for(PedidoEntity p:pedidos){
+
+                if (p.getEstado() == PedidoEntity.EstadoPedido.Confirmado || p.getEstado() == PedidoEntity.EstadoPedido.Entregado){
+
+                    contador++;
+
+                }
+            }
+
+            restaurantesMasVentasDto.setNombreRestaurante(r.getNombreRestaurante());
+
+            restaurantesMasVentasDto.setCantidadVentas(contador);
+
+            restaurantesMasVentasDtoList.add(restaurantesMasVentasDto);
+        }
+
+        Collections.sort(restaurantesMasVentasDtoList);
+
+        List<RestaurantesMasVentasDto> restaurantesFinal = new ArrayList<>();
+        Integer contador2 = 0;
+
+        for(RestaurantesMasVentasDto re: restaurantesMasVentasDtoList){
+
+            if(contador2 > 9)
+                break;
+            else {
+                restaurantesFinal.add(re);
+                contador2++;
+            }
+        }
+        return restaurantesFinal;
+    }
+
 }

@@ -478,9 +478,12 @@ public class ClienteService implements IClienteService {
 
         calificacionRepository.borrarCalificacionesHaciaCliente(idCliente);
 
+
         clienteRepository.delete(clienteEntity.get());
 
+
     }
+
 
 
 }
