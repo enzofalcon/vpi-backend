@@ -56,5 +56,7 @@ public interface IRestauranteService {
     void quitarAgregados(QuitarAgregadoDto quitarAgregadoDto);
     double calificacionVPI(String idRestaurante);
 
+    List<RestaurantesMasVentasDto> restaurantesMasVentas();
+
 
 }
