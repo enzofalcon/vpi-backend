@@ -21,11 +21,12 @@ public class RestauranteEntity extends UsuarioEntity{
     private String foto;
     private Integer precioEnvio;
     private String horario;
+    private Double calificacionVPI;
 
     public RestauranteEntity() {
     }
 
-    public RestauranteEntity(String nombreRestaurante, String nroHabilitacion, String razonSocial, String rut, Boolean abierto, String direccion, String descripcionMenues, Boolean confirmado, Boolean bloqueado, String celular, String foto, Integer precioEnvio, String horario, Set<MenuEntity> menus, Set<AgregadoEntity> agregado, Set<PedidoEntity> pedido) {
+    public RestauranteEntity(String nombreRestaurante, String nroHabilitacion, String razonSocial, String rut, Boolean abierto, String direccion, String descripcionMenues, Boolean confirmado, Boolean bloqueado, String celular, String foto, Integer precioEnvio, String horario, Double calificacionVPI, Set<MenuEntity> menus, Set<AgregadoEntity> agregado, Set<PedidoEntity> pedido) {
         this.nombreRestaurante = nombreRestaurante;
         this.nroHabilitacion = nroHabilitacion;
         this.razonSocial = razonSocial;
@@ -39,6 +40,7 @@ public class RestauranteEntity extends UsuarioEntity{
         this.foto = foto;
         this.precioEnvio = precioEnvio;
         this.horario = horario;
+        this.calificacionVPI = calificacionVPI;
         this.menus = menus;
         this.agregado = agregado;
         this.pedido = pedido;
@@ -96,6 +98,14 @@ public class RestauranteEntity extends UsuarioEntity{
     @Column(name = "horario")
     public String getHorario() {return horario;}
     public void setHorario(String horario) {this.horario = horario;
+    }
+
+    public Double getCalificacionVPI() {
+        return calificacionVPI;
+    }
+
+    public void setCalificacionVPI(Double calificacionVPI) {
+        this.calificacionVPI = calificacionVPI;
     }
 
     public Set<MenuEntity> getMenus() {
