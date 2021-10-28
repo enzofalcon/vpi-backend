@@ -1,23 +1,24 @@
 .flex-container {
-  display: inline;
-  float: right;
-  }
-
-
-  .card-text{
     display: inline;
-  }
+    float: right;
+}
 
-  .fa-backspace{
+.card-text {
+    display: inline;
+}
+
+.fa-backspace {
     font-size: 20px;
     color: rgb(214, 70, 99);
     margin-top: 10px;
 }
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300&family=Roboto:wght@100&display=swap');
-h6, p{
+h6,
+p {
     font-family: 'Poppins', sans-serif;
 }
+
 .title {
     background-color: #fdcc46;
     height: 50px;
@@ -34,11 +35,13 @@ h6, p{
     color: #ffff;
     justify-self: left;
 }
+
 .div-s:hover {
     background-color: #daa924;
     cursor: pointer;
 }
-.col-md-3{
+
+.col-md-3 {
     background-color: #ffff;
     margin-top: 10px;
     height: 150px;
@@ -46,30 +49,36 @@ h6, p{
     padding: 50px;
     border-radius: 30px;
 }
-.compartir_container{
+
+.compartir_container {
     display: flex;
     justify-content: center;
     flex-direction: column;
     align-items: center;
 }
-.compartir{
+
+.compartir {
     font-family: 'Poppins', sans-serif;
     margin-top: -5px;
 }
-.p{
+
+.p {
     font-size: 12px;
 }
-.fa-twitter{
+
+.fa-twitter {
     color: #1DA1F2;
     font-size: 25px;
     margin-top: -15px;
     cursor: pointer;
 }
-.row{
+
+.row {
     display: flex;
     justify-content: center;
 }
-.col-md-9{
+
+.col-md-9 {
     background-color: #fff0cc;
     margin-top: 10px;
     height: 250px;
@@ -78,91 +87,111 @@ h6, p{
     border-radius: 30px;
     margin-left: 60px;
 }
-.title_h3{
+
+.title_h3 {
     color: #fdcc46;
     font-family: 'Poppins', sans-serif;
     font-weight: bolder;
 }
-.fa-map-marker-alt{
+
+.fa-map-marker-alt {
     font-size: 20px;
     color: rgb(214, 70, 99);
 }
-.fa-heart{
+
+.fa-heart {
     font-size: 27px;
     color: rgb(214, 70, 99);
     cursor: pointer;
 }
-.col-4_p{
+
+.col-4_p {
     display: inline-block;
     font-size: 12px;
     margin-left: 10px;
     margin-top: 10px;
 }
-.title_p{
+
+.title_p {
     font-size: 14px;
 }
-.title_h3-calif{
+
+.title_h3-calif {
     color: #fdcc46;
     font-family: 'Poppins', sans-serif;
     font-weight: bolder;
     display: inline-block;
 }
-.fa-star{
+
+.fa-star {
     margin-left: 10px;
     font-size: 25px;
     color: #fdcc46;
 }
-.calificacion{
+
+.calificacion {
     margin-top: -43px;
 }
-.tiempo_estimado{
+
+.tiempo_estimado {
     margin-top: 119px;
 }
-.fa-clock{
+
+.fa-clock {
     display: inline-block;
     font-size: 20px;
     color: #1d1d1dcb;
 }
-.title_h3-te{
+
+.title_h3-te {
     display: inline-block;
     font-family: 'Poppins', sans-serif;
     color: #1d1d1dcb;
     font-size: 20px;
     margin-left: 10px;
 }
-.title_p-col-1{
+
+.title_p-col-1 {
     font-size: 12px;
     margin-top: 15px;
 }
-.informacion-adicional{
-  margin-top: -15px;
+
+.informacion-adicional {
+    margin-top: -15px;
     text-align: right;
 }
-.img{
+
+.img {
     display: flex;
     justify-content: center;
 }
-.img-rest{
+
+.img-rest {
     width: 250px;
     height: 250px;
     border-radius: 50%;
     margin-top: -100px;
     margin-left: 30px;
 }
-#costo{
+
+#costo {
     margin-top: -5px;
 }
-select{
+
+select {
     width: 300px;
     border-radius: 30px;
 }
-.navbar{
+
+.navbar {
     background-color: rgba(34, 51, 34, 0);
     box-shadow: none;
 }
-.d-flex{
+
+.d-flex {
     border-radius: 30px;
 }
+
 .search-box {
     transition: width 0.6s, border-radius 0.6s, background 0.6s, box-shadow 0.6s;
     width: 40px;
@@ -172,17 +201,21 @@ select{
     cursor: pointer;
     background: #ebebeb;
 }
-.search-box + label .search-icon {
+
+.search-box+label .search-icon {
     color: black;
 }
+
 .search-box:hover {
     color: white;
     background: #c8c8c8;
     box-shadow: 0 0 0 5px #3d4752;
 }
-.search-box:hover + label .search-icon {
+
+.search-box:hover+label .search-icon {
     color: white;
 }
+
 .search-box:focus {
     transition: width 0.6s cubic-bezier(0, 1.22, 0.66, 1.39), border-radius 0.6s, background 0.6s;
     border: none;
@@ -195,149 +228,233 @@ select{
     background: #ebebeb;
     color: black;
 }
-.search-box:focus + label .search-icon {
+
+.search-box:focus+label .search-icon {
     color: black;
 }
+
 .search-box:not(:focus) {
     text-indent: -5000px;
 }
+
 #search-submit {
     position: relative;
     left: -5000px;
 }
+
 .search-icon {
     position: relative;
     left: -30px;
     color: white;
     cursor: pointer;
 }
-.search-container{
-    display: inline-block  !important;
+
+.search-container {
+    display: inline-block !important;
 }
-.fa-search{
+
+.fa-search {
     margin-left: -27px;
 }
-.fa-times-circle{
+
+.fa-times-circle {
     font-size: 19px;
     color: rgb(214, 70, 99);
 }
-.navbar{
+
+.navbar {
     margin-top: 20px;
 }
-.title3{
+
+.title3 {
     margin-left: 30px;
     margin-top: 20px;
 }
+
 .content {
     padding: 16px;
 }
 
-.content > mat-card {
+.content>mat-card {
     width: 200px;
 }
-.card-text{
+
+.card-text {
     display: inline-block;
 }
-.fa-dollar-sign{
+
+.fa-dollar-sign {
     display: inline-block;
 }
-.card{
+
+.card {
     border-radius: 30px;
     margin-top: 20px;
 }
-.img-promo{
+
+.img-promo {
     width: 34%;
     position: absolute;
     margin-left: 78%;
     margin-top: -7%;
 }
-.price{
+
+.price {
     text-decoration: line-through;
     color: rgb(214, 70, 99);
 }
-.price-d{
+
+.price-d {
     font-weight: bolder;
     color: rgb(72, 150, 63);
     margin-left: 15px;
 }
-.card-body{
+
+.card-body {
     height: 180px;
 }
-.price-m{
+
+.price-m {
     font-weight: bolder;
-    color: rgb(72, 150, 63);   
+    color: rgb(72, 150, 63);
 }
-.promo{
+
+.promo {
     background-color: rgb(221, 235, 206);
     border-radius: 30px;
 }
-.orden-div{
+
+.orden-div {
     margin-left: -250px;
     margin-top: -20px;
     position: absolute;
 }
-.contenedor{
+
+.contenedor {
     background-color: #ffff;
     height: 500px;
     margin-top: 78px;
     margin-right: 20px;
     border-radius: 30px;
 }
-.item-orden{
+
+.item-orden {
     display: inline-block;
     width: 30%;
     border-radius: 30px;
     margin: 20px 10px 3px 30px;
 }
-.item-p{
+
+.item-p {
     display: inline-block;
 }
-.item-precio{
+
+.item-precio {
     display: inline-block;
     margin-left: 20px;
     color: rgb(72, 150, 63);
     font-weight: bolder;
 }
-.info-orden{
+
+.info-orden {
     margin-left: 250px;
     margin-top: -40px;
 }
-.fa-backspace{
+
+.fa-backspace {
     margin-left: 50px;
     color: rgb(214, 70, 99);
 }
-.contenedor{
+
+.contenedor {
     overflow-y: scroll;
 }
-.total-price{
+
+.total-price {
     background-color: rgb(214, 70, 99);
     height: 38px;
     width: 80%;
     border-radius: 30px;
     margin: 30px 40px;
 }
-.estrellas{
-  margin-top: -60px;
+
+.estrellas {
+    margin-top: -60px;
 }
-.expanded{
-  margin-left: 3px;
+
+.expanded {
+    margin-left: 3px;
 }
-.action{
-  margin-top: 180px;
+
+.action {
+    margin-top: 180px;
 }
-.btn-floating{
-  background-color: #1d1d1d00;
+
+.btn-floating {
+    background-color: #1d1d1d00;
 }
-.total-price-h4{
-  color: #ffff;
-  font-weight: bold;
-  font-size: 20px;
-  font-family: 'Poppins', sans-serif;
-  text-align: center;
-  margin-top: 10px;
+
+.total-price-h4 {
+    color: #ffff;
+    font-weight: bold;
+    font-size: 20px;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    margin-top: 10px;
 }
-.contenedor{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+
+.contenedor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.white {
+    background-color: #FFF!important;
+}
+
+.blue-grey {
+    background-color: #ECEFF1!important;
+}
+
+.light-blue {
+    background-color: #E3F2FD!important;
+}
+
+.deep-purple {
+    background-color: #EDE7F6!important;
+}
+
+.grey {
+    background-color: #EEEEEE!important;
+}
+
+.dark {
+    background-color: #212121!important;
+}
+
+.blue-grey-dark {
+    background-color: #37474F!important;
+}
+
+.teal-dark {
+    background-color: #004D40!important;
+}
+
+.deep-purple-dark {
+    background-color: #4527A0!important;
+}
+
+.grey-dark {
+    background-color: #424242!important;
+}
+
+.my-custom-scrollbar {
+    position: relative;
+    height: 100px;
+    overflow: auto;
+}
+
+.table-wrapper-scroll-y {
+    display: block;
 }

@@ -129,4 +129,7 @@ constructor( private httpClient:HttpClient) { }
     return this.httpClient.post<any>(this.Base + 'restaurante/quitarAgregado', dto);
   }
   
+  public getRestConPromos(): Observable<Restaurante[]> {
+    return this.httpClient.get<Restaurante[]>( `${this.Base+'restaurante/getRestConPromo'}`);
+  }
 }

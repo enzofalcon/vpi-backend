@@ -244,5 +244,10 @@ public class RestauranteController{
         return  new ResponseEntity<>(HttpStatus.OK);
     }
 
+    @GetMapping("getRestConPromo")
+    public List<RestauranteDto> getRestConPromo() {
+        return restauranteService.restConPromo();
+    }
+
 
 }

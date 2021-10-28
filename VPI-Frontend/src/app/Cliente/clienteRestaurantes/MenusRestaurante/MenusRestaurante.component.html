@@ -1,87 +1,87 @@
 <app-menu></app-menu>
 <div class="container-fluid">
-  <div class="row">
-    <div class="col-md-3">
-      <div class="title div-s">
-        <span>Compartir</span>
-      </div>
-      <div class="compartir_container">
-        <h6 class="compartir h6"><b>Hola VARIABLE!</b></h6>
-        <p class="compartir p">Recomienda a tus seguidores este restaurante</p>
-        <i class="fab fa-twitter"></i>
-      </div>
-    </div>
-    <div class="col-md-9">
-      <div class="row">
-        <div class="col-3">
-          <h3 class="title_h3">Nombre</h3>
-          <p class="title_p">Horarios stringDeLosHorarios</p>
-          <p class="title_p">099 888 777</p>
+    <div class="row">
+        <div class="col-md-3">
+            <div class="title div-s">
+                <span>Compartir</span>
+            </div>
+            <div class="compartir_container">
+                <h6 class="compartir h6"><b>Hola {{nombreRestaurante}}!</b></h6>
+                <p class="compartir p">Recomienda a tus seguidores este restaurante</p>
+                <i class="fab fa-twitter"></i>
+            </div>
         </div>
-        <div class="col-3">
-          <i class="fas fa-map-marker-alt"></i>
-          <p class="col-4_p">Dirección del restaurante</p>
-          <div class="tiempo_estimado">
-            <i class="far fa-clock"></i>
-            <h3 class="title_h3-te"><b>30 - 45 min.</b></h3>
-          </div>
-        </div>
-        <div class="col-2">
+        <div class="col-md-9">
+            <div class="row">
+                <div class="col-3">
+                    <h3 class="title_h3">{{restaurante.nombreRestaurante}}</h3>
+                    <p class="title_p">Horario: {{restaurante.horario}}</p>
+                    <p class="title_p">Tel: {{restaurante.celular}}</p>
+                </div>
+                <div class="col-3">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p class="col-4_p">Dirección: {{restaurante.direccion}}</p>
+                    <div class="tiempo_estimado">
+                        <i class="far fa-clock"></i>
+                        <h3 class="title_h3-te"><b>30 - 45 min.</b></h3>
+                    </div>
+                </div>
+                <div class="col-2">
 
-        <button *ngIf="isFavorito" type="button" class="btn btn-primary btn-lg btn-floating">
+                    <button *ngIf="isFavorito" type="button" class="btn btn-primary btn-lg btn-floating">
             <i class="fas fa-heart"></i>
         </button>
-        <button *ngIf="!isFavorito" (click)="agregarFavorito()" type="button" class="btn btn-primary btn-lg btn-floating">
+                    <button *ngIf="!isFavorito" (click)="agregarFavorito()" type="button" class="btn btn-primary btn-lg btn-floating">
             <i class="far fa-heart"></i>
         </button>
-          <div class="informacion-adicional">
-            <div class="calificacion">
-                <h3 class="title_h3-calif">4.5</h3>
-                <i class="fas fa-star"></i>
-              </div>
-            <p class="title_p-col-1">Rut</p>
-            <p class="title_p-col-1">Razón social</p>
-            <p class="title_p-col-1">Nro de habilitación</p>
-          </div>
-          <p class="title_h3-te" id="costo"><b>Envío Gratis</b></p>
-        </div>
-        <div class="col-4 img">
-          <img class="img-rest" src="{{this.s3Url}}/{{restaurante.foto}}" >
-        </div>
-        <div *ngIf="puedeCalificarVar" class="flex-container estrellas">
-            <ng-container *ngFor="let star of stars">
-              <app-star [starId]="star" [rating]="hoverState || rating" (enter)="enter($event)" (leave)="leave($event)"
-                (bigClick)="updateRating(star)">
-              </app-star>
-            </ng-container>
-            <a *ngIf="micalificacion>0" data-mdb-toggle="modal" data-mdb-target="#eliminarDirModal"><i class="fas fa-backspace expanded" ></i></a>
-            <div class="modal fade" id="eliminarDirModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="exampleModalLabel">Eliminar calificación</h5>
-                            <i class="fas fa-times " data-mdb-dismiss="modal"></i>
+                    <div class="informacion-adicional">
+                        <div class="calificacion">
+                            <h3 class="title_h3-calif">4.5</h3>
+                            <i class="fas fa-star"></i>
                         </div>
-                        <div class="modal-body text-center">
-                            <h6 class="delete-h6">Se eliminará su calificación</h6>
-                        </div>
-                        <div class="modal-footer text-center">
-                            <button type="button" class="centrado btn btn-warning btn-rounded" (click)="eliminarCalificacion()" data-mdb-dismiss="modal">Confirmar Eliminación</button>
+                        <p class="title_p-col-1">Rut: {{restaurante.rut}}</p>
+                        <p class="title_p-col-1">Razón social: {{restaurante.razonSocial}}</p>
+                        <p class="title_p-col-1">Nro de habilitación: {{restaurante.nroHabilitacion}}</p>
+                    </div>
+                    <p *ngIf="restaurante.precioEnvio==0" class="title_h3-te" id="costo"><b>Envío Gratis</b></p>
+                    <p *ngIf="restaurante.precioEnvio>0" class="title_h3-te" id="costo"><b>Envío ${{restaurante.precioEnvio}}</b></p>
+                </div>
+                <div class="col-4 img">
+                    <img class="img-rest" src="{{this.s3Url}}/{{restaurante.foto}}">
+                </div>
+                <div *ngIf="puedeCalificarVar" class="flex-container estrellas">
+                    <ng-container *ngFor="let star of stars">
+                        <app-star [starId]="star" [rating]="hoverState || rating" (enter)="enter($event)" (leave)="leave($event)" (bigClick)="updateRating(star)">
+                        </app-star>
+                    </ng-container>
+                    <a *ngIf="micalificacion>0" data-mdb-toggle="modal" data-mdb-target="#eliminarDirModal"><i class="fas fa-backspace expanded" ></i></a>
+                    <div class="modal fade" id="eliminarDirModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLabel">Eliminar calificación</h5>
+                                    <i class="fas fa-times " data-mdb-dismiss="modal"></i>
+                                </div>
+                                <div class="modal-body text-center">
+                                    <h6 class="delete-h6">Se eliminará su calificación</h6>
+                                </div>
+                                <div class="modal-footer text-center">
+                                    <button type="button" class="centrado btn btn-warning btn-rounded" (click)="eliminarCalificacion()" data-mdb-dismiss="modal">Confirmar Eliminación</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
+
                 </div>
             </div>
 
         </div>
-      </div>
-
     </div>
-  </div>
-  <div class="row">
-    <div class="col-md-8">
-      <nav class="navbar">
-        <div class="container-fluid">
-          <select class="form-select" aria-label="Default select example">
+    <div class="row">
+        <div class="col-md-8">
+            <nav class="navbar">
+                <div class="container-fluid">
+                    <select class="form-select" aria-label="Default select example">
             <option selected>Seleccionar categoría</option>
             <option value="1">Pizza</option>
             <option value="2">Sushi</option>
@@ -101,154 +101,157 @@
             <option value="3">Celiaco</option>
             <option value="3">Otros</option>
           </select>
-          <form class="search-container" action="//llamaswill.tumblr.com/search">
-              <input id="search-box" type="text" class="search-box" name="q" />
-              <label for="search-box"><span class="fas fa-search"></span></label>
-              <input type="submit" id="search-submit" />
-          </form>
-        </div>
-    </nav>
-
-    <h3 class="title_h3 title3">Menús y promociones</h3>
-    <div class="row">
-      <div class="container">
-        <div class="row">
-
-          <div class="row row-cols-1 row-cols-md-4 g-8" *ngFor="let menu of menus"> 
-            <!--card si no es promo-->
-            <div class="col">
-              <div class="card">
-                <img src="https://media.istockphoto.com/photos/delicious-vegetarian-pizza-on-white-picture-id1192094401?k=20&m=1192094401&s=612x612&w=0&h=jesvXuPyvqM36GQ5QEvJrL3QZjK6YKsziUUF3ZbW0gw=" class="card-img-top" alt="...">
-                <div class="card-body">
-                  <h5 class="card-title">Nombre</h5>
-                  <p class="card-text"> Descripción del menú</p><br>
-                  <p class="card-text price-m"> $300</p><br>
-                  <button type="button" class="btn btn-warning btn-rounded" (click)="seleccionado(menu.idMenu,menu.nombre,menu.costo,menu.descuento,menu.imagen)" data-mdb-toggle="modal" data-mdb-target="#exampleModal">Añadir</button>
+                    <form class="search-container" action="//llamaswill.tumblr.com/search">
+                        <input id="search-box" type="text" class="search-box" name="q" />
+                        <label for="search-box"><span class="fas fa-search"></span></label>
+                        <input type="submit" id="search-submit" />
+                    </form>
                 </div>
-              </div>
-            </div>
-            <!--card si es promo-->
-            <div class="col">
-              <div class="card  promo">
-                <img src="https://www.pngplay.com/wp-content/uploads/7/Discount-PNG-Free-File-Download.png" class="img-promo">
-                <img src="https://media.istockphoto.com/photos/delicious-vegetarian-pizza-on-white-picture-id1192094401?k=20&m=1192094401&s=612x612&w=0&h=jesvXuPyvqM36GQ5QEvJrL3QZjK6YKsziUUF3ZbW0gw=" class="card-img-top" alt="...">
-                <div class="card-body">
-                  <h5 class="card-title">Nombre</h5>
-                  <p class="card-text"> Descripción del menú</p><br>
-                  <p class="card-text price"> $300</p><p class="card-text price-d"> $240</p><br>
-                  <button type="button" class="btn btn-warning btn-rounded" (click)="seleccionado(menu.idMenu,menu.nombre,menu.costo,menu.descuento,menu.imagen)" data-mdb-toggle="modal" data-mdb-target="#exampleModal">Añadir</button> 
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    </div>
-    <div class="col-md-4 orden">
-      <div class="contenedor">
-        <div class="title div-s orden-div">
-          <span>Mi orden</span>
-        </div>
-        <br>
-        <!-- <div class="items-oren" *ngFor="let item of pedidos"> -->
-        <div class="items-oren">
-          <div>
-            <img class="item-orden" src="https://media.istockphoto.com/photos/delicious-vegetarian-pizza-on-white-picture-id1192094401?k=20&m=1192094401&s=612x612&w=0&h=jesvXuPyvqM36GQ5QEvJrL3QZjK6YKsziUUF3ZbW0gw="/>
-            <p class="item-p"><b>Pizza muy buena</b></p> 
-            <p class="item-precio"><b> $300</b></p><br>
-            <div class="info-orden">
-              <p class="item-p">Cant: 2</p>
-              <i class="fas fa-backspace"></i>
-            </div>
-          </div>
-          <div>
-            <img class="item-orden" src="https://media.istockphoto.com/photos/delicious-vegetarian-pizza-on-white-picture-id1192094401?k=20&m=1192094401&s=612x612&w=0&h=jesvXuPyvqM36GQ5QEvJrL3QZjK6YKsziUUF3ZbW0gw="/>
-            <p class="item-p"><b>Pizza muy buena</b></p> 
-            <p class="item-precio"><b> $300</b></p><br>
-            <div class="info-orden">
-              <p class="item-p">Cant: 2</p>
-              <i class="fas fa-backspace"></i>
-            </div>
-          </div>
-        </div>
+            </nav>
 
-        <div class="total-price"> 
-            <h4 class="total-price-h4">Total: <b>$600</b></h4>
+            <h3 class="title_h3 title3">Menús y promociones</h3>
+            <div class="row">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="row row-cols-1 row-cols-md-4 g-8" *ngFor="let menu of menus">
+                            <!--card si no es promo-->
+                            <div class="col" *ngIf="!menu.promocion">
+                                <div class="card">
+                                    <img src="{{this.s3Url}}/{{menu.imagen}}" class="card-img-top" alt="...">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{menu.nombre}}</h5>
+                                        <p class="card-text"> {{menu.descripcion}}</p><br>
+                                        <p class="card-text price-m"> ${{menu.costo}}</p><br>
+                                        <button type="button" class="btn btn-warning btn-rounded" (click)="seleccionado(menu.idMenu,menu.nombre,menu.costo,menu.descuento,menu.imagen)" data-mdb-toggle="modal" data-mdb-target="#exampleModal">Añadir</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--card si es promo-->
+                            <div class="col" *ngIf="menu.promocion">
+                                <div class="card  promo">
+                                    <img src="https://www.pngplay.com/wp-content/uploads/7/Discount-PNG-Free-File-Download.png" class="img-promo">
+                                    <img src="{{this.s3Url}}/{{menu.imagen}}" class="card-img-top" alt="...">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{menu.nombre}}</h5>
+                                        <p class="card-text"> {{menu.descripcion}}</p><br>
+                                        <p class="card-text price"> ${{menu.costo}}</p>
+                                        <p class="card-text price-d"> ${{menu.costo-menu.costo*menu.descuento/100}}</p><br>
+                                        <button type="button" class="btn btn-warning btn-rounded" (click)="seleccionado(menu.idMenu,menu.nombre,menu.costo,menu.descuento,menu.imagen)" data-mdb-toggle="modal" data-mdb-target="#exampleModal">Añadir</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <button type="button" class="btn btn-warning btn-rounded btn-l" (click)="finalizarPedido()">Pagar</button>
-      </div>
+        <div class="col-md-4 orden">
+            <div class="contenedor">
+                <div class="title div-s orden-div">
+                    <span>Mi orden</span>
+                </div>
+                <br>
+                <!-- <div class="items-oren" *ngFor="let item of pedidos"> -->
+                <div class="items-oren">
+                    <div>
+                        <img class="item-orden" src="https://media.istockphoto.com/photos/delicious-vegetarian-pizza-on-white-picture-id1192094401?k=20&m=1192094401&s=612x612&w=0&h=jesvXuPyvqM36GQ5QEvJrL3QZjK6YKsziUUF3ZbW0gw=" />
+                        <p class="item-p"><b>Pizza muy buena</b></p>
+                        <p class="item-precio"><b> $300</b></p><br>
+                        <div class="info-orden">
+                            <p class="item-p">Cant: 2</p>
+                            <i class="fas fa-backspace"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <img class="item-orden" src="https://media.istockphoto.com/photos/delicious-vegetarian-pizza-on-white-picture-id1192094401?k=20&m=1192094401&s=612x612&w=0&h=jesvXuPyvqM36GQ5QEvJrL3QZjK6YKsziUUF3ZbW0gw=" />
+                        <p class="item-p"><b>Pizza muy buena</b></p>
+                        <p class="item-precio"><b> $300</b></p><br>
+                        <div class="info-orden">
+                            <p class="item-p">Cant: 2</p>
+                            <i class="fas fa-backspace"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="total-price">
+                    <h4 class="total-price-h4">Total: <b>$600</b></h4>
+                </div>
+                <button type="button" class="btn btn-warning btn-rounded btn-l" (click)="finalizarPedido()">Pagar</button>
+            </div>
+        </div>
     </div>
-  </div>
 
 </div>
 
 
 
-    <!-- Modal -->
+<!-- Modal -->
 
-    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-mdb-backdrop="static" data-mdb-keyboard="false">
-        <div class="modal-dialog  ">
-            <div class="modal-content justify-content-center align-items-center ">
-                <div class="modal-header">
-                    <img src="{{this.s3Url}}/{{fotoMenu}}" height="220" alt="" loading="lazy" data-mdb-toggle="modal" data-mdb-target="#exampleModal" />
-                </div>
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-mdb-backdrop="static" data-mdb-keyboard="false">
+    <div class="modal-dialog  ">
+        <div class="modal-content justify-content-center align-items-center ">
+            <div class="modal-header">
+                <img src="{{this.s3Url}}/{{fotoMenu}}" height="180" alt="" loading="lazy" data-mdb-toggle="modal" data-mdb-target="#exampleModal" />
+            </div>
+
+            <div class="modal-body text-center">
                 <h4 class="card-title">{{nombre}} </h4>
-                <div class="modal-body  ">
-                    <div class="card  shadow-0 " style="max-width: 30rem;">
-                        <div class="bg-image hover-overlay ripple align-items-center" data-mdb-ripple-color="light">
-                        </div>
-                        <div class="card-body justify-content-center align-items-center text-center ">
-                            <div class="container-fluid ">
-                                <div class="input-group mb-3">
-                                    <span class="input-group-text border-0">Unidades</span>
-                                    <span class="input-group-text"></span>
-                                    <input type="number" class="form-control" min="1" max="10" [(ngModel)]="cantModal" (change)="Oncantidad()" />
-                                    <span class="input-group-text"></span>
-                                </div>
-                                <h5 class="card-title">Subtotal Menu: $ {{costoMenu}}</h5>
-                                <hr/>
-                                <div class="col-12 col-m-6 col-lg-7">
-                                    <form [formGroup]="checkArray" (ngSubmit)="submitForm()" c>
-                                        <h5 class="card-title">Extras</h5>
-                                        <table class="table">
-                                            <thead>
-                                            </thead>
+                <div class="card  shadow-0 " style="max-width: 40rem;">
+
+                    <div class="card-body justify-content-center align-items-center text-center ">
+                        <div class="container-fluid ">
+                            <div class="input-group mb-3">
+                                <span class="input-group-text border-0">Unidades</span>
+                                <span class="input-group-text"></span>
+                                <input type="number" class="form-control" min="1" max="10" [(ngModel)]="cantModal" (change)="Oncantidad()" />
+                                <span class="input-group-text"></span>
+                            </div>
+                            <h5 class="card-title">Subtotal Menu: $ {{costoMenu}}</h5>
+                            <hr/>
+                            <div class="col-12 col-m-6 col-lg-7">
+                                <form [formGroup]="checkArray" (ngSubmit)="submitForm()" c>
+                                    <h5 class="card-title">Extras</h5>
+                                    <div class="table-wrapper-scroll-y my-custom-scrollbar">
+                                        <table class="table  table-sm table-light border-warning">
                                             <tbody>
                                                 <tr *ngFor="let agregado of agregados; let i = index" [attr.data-index]="i">
                                                     <th scope="row">
                                                     </th>
-                                                    <div class="form-check">
-                                                        <td>
-                                                            <input class="form-check-input" type="checkbox" [value]="agregado.nombre" (change)="onCheckboxChange($event)" />
-                                                            <!--checked-->
-                                                            {{agregado.nombre}}
-                                                        </td>
-                                                        <td>$ {{agregado.costo}}</td>
-                                                    </div>
+                                                    <!-- <div class="form-check">-->
+                                                    <td>
+                                                        <input class="form-check-input" type="checkbox" [value]="agregado.nombre" (change)="onCheckboxChange($event)" />
+
+                                                    </td>
+                                                    <td>{{agregado.nombre}}</td>
+                                                    <td>$ {{agregado.costo}}</td>
+                                                    <!-- </div> -->
                                                 </tr>
                                             </tbody>
                                         </table>
-                                        <h5>SubTotal Extras: $ {{CostoAgregadosCantidad}}</h5>
-                                        <button type="submit" class="btn btn-outline-warning" value="Submit" data-mdb-ripple-color="dark">Agregar extras</button>
-                                    </form>
-                                </div>
-                                <hr />
-                                <div class="col-12 col-m-10 col-lg-7">
-                                    <h5 class="card-title">Total $ {{costoTotal}}</h5>
-                                </div>
+                                    </div>
+
+                                    <p>SubTotal Extras: $ {{CostoAgregadosCantidad}}</p>
+                                    <button type="submit" class="btn btn-outline-warning" value="Submit" data-mdb-ripple-color="dark">Agregar extras</button>
+                                </form>
+                            </div>
+                            <hr />
+                            <div class="col-12 col-m-10 col-lg-7">
+                                <h5 class="card-title">Total $ {{costoTotal}}</h5>
+
                             </div>
                         </div>
                     </div>
-
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-danger btn-rounded btn-lg action" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Cerrar</button>
-                    <button *ngIf="sinItems" type="button" class="btn btn-warning btn-rounded btn-lg action" (click)="agregarItemAPedido()">Agregar al pedido</button>
-                    <button *ngIf="!sinItems" type="button" class="btn btn-warning btn-rounded btn-lg action" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Seguir comprando</button>
-                    <button *ngIf="!sinItems" type="button" class="btn btn-dark btn-rounded btn-lg " data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()" (click)="finalizarPedido()">Finalizar pedido</button>
+                <br>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger btn-rounded btn-lg action" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Cerrar</button>
+                <button *ngIf="sinItems" type="button" class="btn btn-warning btn-rounded btn-lg action" (click)="agregarItemAPedido()">Agregar al pedido</button>
+                <button *ngIf="!sinItems" type="button" class="btn btn-warning btn-rounded btn-lg action" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Seguir comprando</button>
+                <button *ngIf="!sinItems" type="button" class="btn btn-dark btn-rounded btn-lg " data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()" (click)="finalizarPedido()">Finalizar pedido</button>
 
-                </div>
             </div>
         </div>
     </div>
+</div>

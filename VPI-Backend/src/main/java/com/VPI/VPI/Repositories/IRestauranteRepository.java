@@ -29,6 +29,11 @@ public interface IRestauranteRepository extends JpaRepository<RestauranteEntity,
    @Query("select r.abierto from RestauranteEntity r where r.email = :restaurante")
    Boolean isAbierto(@Param("restaurante")String restaurante);
 
+   @Query("select Distinct r FROM RestauranteEntity r JOIN MenuEntity m on r.email=m.restaurante where m.promocion=true")
+   List<RestauranteEntity> restaurantesConPromo();
+
+
+
 
 
 

@@ -58,5 +58,7 @@ public interface IRestauranteService {
 
     List<RestaurantesMasVentasDto> restaurantesMasVentas();
 
+    List<RestauranteDto> restConPromo();
+
 
 }

@@ -75,6 +75,11 @@ public class RestauranteService implements IRestauranteService {
         return menusDto;
     }
 
+    private List<RestauranteDto> mapRestauranteToDtos(List<RestauranteEntity> restauranteEntities)  {
+        List<RestauranteDto> restauranteDtos = Arrays.asList(modelMapper.map(restauranteEntities, RestauranteDto[].class));
+        return restauranteDtos;
+    }
+
     private List<AltaPedidoDto> mapPedidoToDtosManual(List<PedidoEntity> pedidoEntities)  {
         List<AltaPedidoDto> altaPedidoDtos = new ArrayList<>();
         for (PedidoEntity p: pedidoEntities) {
@@ -729,6 +734,11 @@ public class RestauranteService implements IRestauranteService {
         }
         return restaurantesFinal;
 
+    }
+
+    @Override
+    public List<RestauranteDto> restConPromo() {
+        return mapRestauranteToDtos(restauranteRepository.restaurantesConPromo());
     }
 
 }
