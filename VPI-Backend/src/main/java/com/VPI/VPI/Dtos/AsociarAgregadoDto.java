@@ -4,23 +4,23 @@ import java.util.List;
 
 public class AsociarAgregadoDto {
 
-    private Integer IdMenu;
-    private List<Integer> IdAgregados;
+    private Integer idMenu;
+    private List<Integer> idAgregados;
 
 
     public Integer getIdMenu() {
-        return IdMenu;
+        return idMenu;
     }
 
     public void setIdMenu(Integer idMenu) {
-        IdMenu = idMenu;
+        this.idMenu = idMenu;
     }
 
     public List<Integer> getIdAgregados() {
-        return IdAgregados;
+        return idAgregados;
     }
 
     public void setIdAgregados(List<Integer> idAgregados) {
-        IdAgregados = idAgregados;
+        this.idAgregados = idAgregados;
     }
 }

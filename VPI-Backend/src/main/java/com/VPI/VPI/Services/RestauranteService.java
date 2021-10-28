@@ -576,7 +576,13 @@ public class RestauranteService implements IRestauranteService {
         for(AgregadoEntity a : menuEntity.getAgregados()){
             idAgregados.add(a.getId());
         }
-        List<AgregadoEntity> agregadoEntities = agregadoRepository.findByRestauranteAndIdNotIn(restauranteEntity, idAgregados);
+        List<AgregadoEntity> agregadoEntities = new ArrayList<>();
+        if(idAgregados.isEmpty()){
+          agregadoEntities = agregadoRepository.findByRestaurante(restauranteEntity);
+        }
+        else {
+          agregadoEntities = agregadoRepository.findByRestauranteAndIdNotIn(restauranteEntity, idAgregados);
+        }
         return mapAgregadoToDtos(agregadoEntities);
     }
 
@@ -646,6 +652,27 @@ public class RestauranteService implements IRestauranteService {
         menu.setNombre(menuDto.getNombre());
 
         menuRepository.save(menu);
+
+    }
+
+    @Override
+    public List<AltaAgregadoDto> agragadosByMenu(Integer idMenu) {
+        Optional<MenuEntity> menuOpt = menuRepository.findByIdMenu(idMenu);
+        MenuEntity menu = menuOpt.get();
+        List<AltaAgregadoDto> agregadoDtos = mapAgregadoToDtos(agregadoRepository.findByMenus(menu));
+        return agregadoDtos;
+    }
+
+    @Override
+    public void quitarAgregados(QuitarAgregadoDto quitarAgregadoDto) {
+
+        Optional<MenuEntity> menuOpt = menuRepository.findByIdMenu(quitarAgregadoDto.getIdMenu());
+        MenuEntity menuEntity = menuOpt.get();
+        Optional<AgregadoEntity> agregadoOpt = agregadoRepository.findById(quitarAgregadoDto.getIdAgregado());
+        AgregadoEntity agregadoEntity = agregadoOpt.get();
+        menuEntity.removeAgregado(agregadoEntity);
+
+        menuRepository.save(menuEntity);
 
     }
 

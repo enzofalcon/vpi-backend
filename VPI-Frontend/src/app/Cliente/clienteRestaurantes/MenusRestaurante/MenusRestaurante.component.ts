@@ -242,8 +242,8 @@ limpiarForm(){
     this.sinItems = false;
     console.log(this.item);
     console.log(this.itemArray);
-
   }
+  
 finalizarPedido(){
   localStorage.setItem('Items', JSON.stringify(this.itemArray)) 
   

@@ -2,16 +2,16 @@ package com.VPI.VPI.Dtos;
 
 public class RestMenuDto {
 
-    private String IdRestaurante;
+    private String idRestaurante;
     private Integer idMenu;
 
 
     public String getIdRestaurante() {
-        return IdRestaurante;
+        return idRestaurante;
     }
 
     public void setIdRestaurante(String idRestaurante) {
-        IdRestaurante = idRestaurante;
+        this.idRestaurante = idRestaurante;
     }
 
     public Integer getIdMenu() {
