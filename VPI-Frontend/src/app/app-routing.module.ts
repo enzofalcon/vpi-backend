@@ -23,7 +23,6 @@ import { PageNotFoundComponent } from './page-not-found/page-not-found.component
 import { ClienteMiPerfilComponent } from './Cliente/cliente-mi-perfil/cliente-mi-perfil.component';
 
 
-
 const routes: Routes = [
   /*pantallas*/ 
   {path: 'clienteHome', component: ClienteRestaurantesComponent},
