@@ -676,7 +676,7 @@ public class RestauranteService implements IRestauranteService {
 
     }
 
-<<<<<<< HEAD
+
     @Override
     public double calificacionVPI(String idRestaurante) {
         Integer cantPedidos = pedidoRepository.cantPedidos(idRestaurante);
@@ -684,7 +684,8 @@ public class RestauranteService implements IRestauranteService {
         Integer tiempoEntregaTotal = pedidoRepository.tiempoDeEntregaTotal(idRestaurante);
 
         return 0;
-=======
+
+    }
     public List<RestaurantesMasVentasDto> restaurantesMasVentas(){
 
         List<RestaurantesMasVentasDto> restaurantesMasVentasDtoList = new ArrayList<>();
@@ -727,7 +728,7 @@ public class RestauranteService implements IRestauranteService {
             }
         }
         return restaurantesFinal;
->>>>>>> 03546cac400bc9476f988f32715c57cbe41d97e1
+
     }
 
 }
