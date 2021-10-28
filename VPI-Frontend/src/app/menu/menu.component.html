@@ -32,6 +32,7 @@
                             <li>
                                 <a class="dropdown-item" routerLink="/misPedidos">Mis Pedidos</a>
                             </li>
+
                             <li *ngIf="isLogged" (click)="onLogOut()">
                                 <a class="dropdown-item" href="#">Cerrar sesión</a>
                             </li>
