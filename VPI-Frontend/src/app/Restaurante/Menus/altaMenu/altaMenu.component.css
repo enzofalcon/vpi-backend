@@ -1,0 +1,20 @@
+.container-fluid{
+    
+    background: linear-gradient(-45deg, #f18463, #55abca, #af7bc7, #76dfc6);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+}
+@keyframes gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+.bg-light{
+    background: rgba(255, 255, 255, 0) !important;
+}
