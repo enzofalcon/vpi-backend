@@ -4,6 +4,8 @@ import com.VPI.VPI.Entities.ClienteEntity;
 import com.VPI.VPI.Entities.PedidoEntity;
 import com.VPI.VPI.Entities.RestauranteEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -19,9 +21,11 @@ public interface IPedidoRepository extends JpaRepository<PedidoEntity, Integer> 
    List<PedidoEntity> findByRestauranteAndEstadoOrderByIdPedidoDesc(RestauranteEntity restauranteEntity, PedidoEntity.EstadoPedido estado);
    List<PedidoEntity> findByRestauranteAndCliente(RestauranteEntity restauranteEntity, ClienteEntity clienteEntity);
 
+   @Query("select count(*) FROM PedidoEntity p JOIN RestauranteEntity r on p.restaurante=r.email where r.email=:restaurante")
+   Integer cantPedidos(@Param("restaurante")String restaurante);
 
-
-
+   @Query("select sum(p.tiempoE) FROM PedidoEntity p JOIN RestauranteEntity r on p.restaurante=r.email where r.email=:restaurante")
+   Integer tiempoDeEntregaTotal(@Param("restaurante")String restaurante);
 
 
 

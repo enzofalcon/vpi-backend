@@ -99,4 +99,10 @@ public class AdministradorController {
 
     }
 
+    @GetMapping("restaurantesMasVentas")
+    public List<RestaurantesMasVentasDto> restaurantesMasVentas(){
+
+        return restauranteService.restaurantesMasVentas();
+    }
+
 }
