@@ -22,7 +22,8 @@ p {
 .title {
     background-color: #fdcc46;
     height: 50px;
-    width: 250px;
+/*     width: 250px;
+ */ width: auto;   
     position: absolute;
     border-radius: 40px;
     margin-top: -70px;
@@ -34,6 +35,13 @@ p {
     font-weight: bold;
     color: #ffff;
     justify-self: left;
+}
+
+.title span{
+    color: #ffff;
+    font-size: 20px;
+    margin-left: 15px;
+    margin-right: 15px;
 }
 
 .div-s:hover {
@@ -55,6 +63,9 @@ p {
     justify-content: center;
     flex-direction: column;
     align-items: center;
+}
+.redondo {
+    border-radius: 30px;
 }
 
 .compartir {

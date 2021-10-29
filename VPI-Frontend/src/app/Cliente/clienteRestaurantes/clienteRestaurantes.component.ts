@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRouteSnapshot, ActivatedRoute } from '@angular/router';
 import { Restaurante } from 'src/app/models/Restaurante/Restaurante';
+import { RestauranteService } from 'src/app/service/Restaurante/restaurante.service';
+import { Observable, of } from 'rxjs';
 import { AuthService } from 'src/app/service/auth.service';
 import { TokenService } from 'src/app/service/token.service';
 import { environment } from 'src/environments/environment';
@@ -16,11 +18,27 @@ export class ClienteRestaurantesComponent implements OnInit {
   s3Url: string = environment.s3url;
 
   restaurantes: Restaurante[] = [];
+  restaurantess: Observable<Restaurante[]>;
+
   email: string;
   cantDir: number;
+  filtro: string;
+  ress: Restaurante[] = [];
+  resFiltro: Restaurante[] = [];
+  restBusequeda: Restaurante[] = [];
+  resB: Restaurante[] = [];
+  textoBusqueda: string = '';
+  nombre: string = '';
+  descMenus: string = '';
+  busqueda: boolean = false;
+  sinPromos: boolean;
+
+
+
 
   constructor(
     private clienteService: ClienteService, 
+    private restauranteService: RestauranteService,
     private router : Router,
     private activatedRoute : ActivatedRoute,
     private tokenService : TokenService,
@@ -30,15 +48,19 @@ export class ClienteRestaurantesComponent implements OnInit {
 
     this.cantDirecciones();
     this.cargarRestaurantes();
-    
 
+    this.filtro = 'none';
+    
   }
 
 
-  cargarRestaurantes(): void {
+  cargarRestaurantes() {
     this.clienteService.getAllRestaurantes().subscribe(
       data => {
-        this.restaurantes = data;
+        this.ress = data;
+        this.resFiltro = data;
+        this.restaurantes = data;  
+
         console.log(data)
       },
       err => {
@@ -46,6 +68,39 @@ export class ClienteRestaurantesComponent implements OnInit {
       }
     );
   }
+
+  setFiltro(filtro: string){
+    this.filtro = filtro;
+    this.resFiltro = [];
+    if(filtro === 'Promociones'){
+      this.restauranteService.getRestConPromos().subscribe(
+        data => {
+          this.resFiltro = data;
+          this.restaurantess = of(this.resFiltro);
+      },
+        err => {
+          console.log(err);
+        }
+      );
+    }
+    if(filtro === 'EnvioGratis'){
+      for(let i in this.ress){
+        if(this.ress[i].precioEnvio === 0){
+          this.resFiltro.push(this.ress[i]);   
+        }  
+      }
+      console.log(this.resFiltro);
+      this.restaurantess = of(this.resFiltro);
+    }
+    if(filtro === 'none'){
+      for(let i in this.ress){
+        this.resFiltro.push(this.ress[i]);   
+      }   
+      console.log(this.ress);
+      this.restaurantess = of(this.ress);
+      }
+  
+}
 
   menus(nombreRest: string):void{
     this.router.navigate(['/clienteRestaurante/',nombreRest]);
@@ -69,6 +124,31 @@ export class ClienteRestaurantesComponent implements OnInit {
 
     }
 
-    
+    onKey(event: any) {
+      this.restaurantess = of(this.resFiltro);
+      this.restBusequeda = [];
+      this.restaurantess.subscribe(
+        data => {
+          this.resB = data;           
+        }
+      );
+      this.textoBusqueda = event.target.value;
+      this.textoBusqueda = this.textoBusqueda.toLocaleLowerCase();
+      
+      for(let i in this.resB){
+        this.nombre = String(this.resB[i].nombreRestaurante).toLocaleLowerCase();
+        this.descMenus = String(this.resB[i].descripcionMenues).toLocaleLowerCase();
+        if((this.nombre.search(this.textoBusqueda) != -1) || ( this.descMenus.search(this.textoBusqueda) != -1 ) ){
+          this.restBusequeda.push(this.resB[i]);
+          this.busqueda = true;
+
+        }  
+      }
+      if(this.busqueda){
+      this.restaurantess = of(this.restBusequeda);
+    }else{
+      this.restaurantess = of(this.resFiltro);
+    }
+  }
 
 }
