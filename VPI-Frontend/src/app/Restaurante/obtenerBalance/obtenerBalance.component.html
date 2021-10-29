@@ -1,15 +1,67 @@
 <app-menu></app-menu>
+
 <div class="container">
     <div class=" row">
         <div id="eltitulo" class="contitulo redondo col-md-10">
             <h3>Selecciona un período de tiempo para obtener</h3>
+
+            <div>
+                
+                <mat-form-field >
+                    <input matInput [matDatepicker]="picker" placeholder="Fecha desde">
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+                
+                <mat-form-field class="fecha">
+                    <input matInput [matDatepicker]="picker2" placeholder="hasta">
+                    <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+                    <mat-datepicker #picker2></mat-datepicker>
+                </mat-form-field>
+
+                <button mat-raised-button color="warn" class="button" >Buscar</button>
+            </div>
+            
+
+            
             <div class="title div-s">
                 <span>Balance de Ventas</span>
             </div>
+            
         </div>
+
+            
         <div id="div_balance" class="redondo col-md-10 bg-white">
+            <mat-form-field class="filtro1">
+                <mat-label>Tipo de venta</mat-label>
+                <mat-select>
+                  <mat-option  [value]="Todo">
+                    Todo
+                  </mat-option>
+                  <mat-option  [value]="Efectivo">
+                    Efectivo
+                  </mat-option>
+                  <mat-option  [value]="PayPal">
+                    PayPal
+                  </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="filtro2">
+                <mat-label>Ver</mat-label>
+                <mat-select>
+                  <mat-option   [value]="1">
+                    Total
+                  </mat-option>
+                  <mat-option  [value]="2">
+                    Por pedido
+                  </mat-option>
+                </mat-select>
+            </mat-form-field>
             <div>
+                
                 <canvas id="myChart" width="400" height="400"></canvas>
+                
             </div>
         </div>
     </div>

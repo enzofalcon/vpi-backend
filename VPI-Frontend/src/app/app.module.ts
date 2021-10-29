@@ -1,6 +1,6 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
-
+import {MatDatepickerModule} from '@angular/material/datepicker';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -37,6 +37,10 @@ import { ObtenerBalanceComponent } from './Restaurante/obtenerBalance/obtenerBal
 import { ClienteMisDireccionesComponent } from './Cliente/clienteMisDirecciones/clienteMisDirecciones.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { ClienteMiPerfilComponent } from './Cliente/cliente-mi-perfil/cliente-mi-perfil.component';
+import {MatFormFieldModule,MatInputModule } from  '@angular/material';
+import {MatNativeDateModule} from '@angular/material/core';
+import {MatButtonModule} from '@angular/material/button';
+import {MatSelectModule} from '@angular/material/select';
 
 
 
@@ -83,7 +87,13 @@ import { ClienteMiPerfilComponent } from './Cliente/cliente-mi-perfil/cliente-mi
     ToastrModule.forRoot(),
     HttpClientModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    MatDatepickerModule,
+    MatFormFieldModule,
+    MatNativeDateModule,
+    MatInputModule,
+    MatButtonModule,
+    MatSelectModule
   ],
   providers: [ interceptorProvider],
   bootstrap: [AppComponent]
