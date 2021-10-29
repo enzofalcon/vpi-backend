@@ -11,6 +11,8 @@ import { Favorito } from '../../../models/Cliente/Favorito';
 import { Restaurante } from '../../../models/Restaurante/Restaurante';
 import { environment } from 'src/environments/environment';
 import { Calificacion } from 'src/app/models/Cliente/Calificacion';
+import { Direccion } from 'src/app/models/Cliente/Direccion';
+import { Pedido } from 'src/app/models/Pedido/Pedido';
 
 @Component({
   selector: 'app-MenusRestaurante',
@@ -63,6 +65,15 @@ export class MenusRestauranteComponent implements OnInit {
   costoMenus : number = 0;
   totalPedido: number = 0;
   totalConEnvio: number = 0;
+  direcciones : Direccion[] = [];
+  direccionPrincipal: Direccion;
+  direccion: string;
+  email: string;
+  pagoSeleccionado: string;
+  pagoAcreditado: boolean;
+  pagoOnline: boolean;
+  pedido: Pedido;
+  comentario: string;
   
   
   constructor(
@@ -71,7 +82,7 @@ export class MenusRestauranteComponent implements OnInit {
     private clienteService: ClienteService,
     private fb: FormBuilder,
     private toastr: ToastrService,
-    private tokenServie: TokenService,
+    private tokenService: TokenService,
   ) { 
     
 }
@@ -89,7 +100,12 @@ export class MenusRestauranteComponent implements OnInit {
     this.cantidad = 1;
     this.sinItems = true;
     this.cargarDatosRest();
-    
+
+    this.email = this.tokenService.getUsername();
+    this.pagoSeleccionado = '1';
+    this.pagoAcreditado = false;
+    this.pagoOnline = false;
+    this.getDirecciones();
      
 }
 
@@ -104,7 +120,7 @@ export class MenusRestauranteComponent implements OnInit {
 
   updateRating(i) {
     this.rating = i;
-    this.calificacion = new Calificacion(this.restaurante.email,this.tokenServie.getUsername(),true,this.rating);
+    this.calificacion = new Calificacion(this.restaurante.email,this.tokenService.getUsername(),true,this.rating);
     console.log(this.calificacion);
     this.clienteService.calificarRestaurante(this.calificacion).subscribe(
       data=>{
@@ -249,16 +265,10 @@ limpiarForm(){
     this.calcularCosto();
   }
   
-finalizarPedido(){
-  localStorage.setItem('Items', JSON.stringify(this.itemArray)) 
-  
-  this.router.navigate(['pedido/',this.nombreRestaurante]);
-  console.log(this.nombreRestaurante);
 
-}
 agregarFavorito(){
   this.cargarDatosRest();
-  this.idCliente = this.tokenServie.getUsername();
+  this.idCliente = this.tokenService.getUsername();
   this.favorito = new Favorito(this.idCliente, this.restaurante.email)      
     this.clienteService.agregarFavorito(this.favorito).subscribe(
       data=> {
@@ -290,7 +300,7 @@ agregarFavorito(){
     }
 
     buscarFavorito(){
-      this.idCliente = this.tokenServie.getUsername();
+      this.idCliente = this.tokenService.getUsername();
       this.favorito = new Favorito(this.idCliente, this.restaurante.email) 
       this.clienteService.postIsFavorito(this.favorito).subscribe(
         data=> {
@@ -303,7 +313,7 @@ agregarFavorito(){
       }
 
     puedeCalificar(){
-      this.idCliente = this.tokenServie.getUsername();
+      this.idCliente = this.tokenService.getUsername();
       
       this.calificacion = new Calificacion(this.restaurante.email,this.idCliente,true,0);
       
@@ -328,7 +338,7 @@ agregarFavorito(){
 
     eliminarCalificacion(){
 
-      this.idCliente = this.tokenServie.getUsername();
+      this.idCliente = this.tokenService.getUsername();
       
       this.calificacion = new Calificacion(this.restaurante.email,this.idCliente,true,0);
 
@@ -372,9 +382,76 @@ agregarFavorito(){
     this.calcularCosto();  
   
   }
-    
 
+  getDirecciones(){
+
+    this.email = this.tokenService.getUsername();
+
+    this.clienteService.getDirecciones(this.email).subscribe(
+      data => {
+        this.direcciones = data;
+
+        for(let i in this.direcciones){
+          if(this.direcciones[i].principal)
+          this.direccionPrincipal = this.direcciones[i];
+        }
+        this.concatDireccion();
+      console.log("Direcciones: "+data);
+      },
+      err => {
+        console.log(err);
+      }
+    );
   }
+
+  concatDireccion(){
+    this.direccion = this.direccionPrincipal.calle.concat(' ', this.direccionPrincipal.numero);
+    if(this.direccionPrincipal.apto!=null){
+      this.direccion = this.direccion.concat(' , Apto :',this.direccionPrincipal.apto).
+      concat('(',this.direccionPrincipal.barrio,')' )
+    }
+    else{
+      this.direccion = this.direccion.concat('(',this.direccionPrincipal.barrio,')' )
+
+    }
+       
+  }
+
+  seleccionarPago() {
+    if (this.pagoSeleccionado === '2')
+      this.pagoOnline = true;
+      else
+      this.pagoOnline = false;
+  }
+
+  cambiarDireccion(direccion: Direccion){
+    this.direccionPrincipal = direccion;
+    this.concatDireccion();
+  }
+
+  confirmarPedido(){
+    this.pedido = new Pedido(null, this.email, this.restaurante.email, this.pagoOnline, this.pagoAcreditado,
+    this.comentario, this.totalConEnvio, this.itemArray, this.direccion);
+          
+      this.clienteService.altaPedido(this.pedido).subscribe(
+      data=> {
+        this.toastr.success('Pedido creado con exito', '',{
+          timeOut: 3000, positionClass: 'toast-top-center'
+        });
+        console.log(data);
+         // localStorage.setItem('idResturante', this.email)  
+          this.router.navigate(['/misPedidos']);
+        },
+        err=>{
+          //this.errMsj = err.error;
+         this.toastr.error( 'error', '',{
+            timeOut: 3000, positionClass: 'toast-top-center',
+          });
+        }
+      );
+    }
+      
+}
 
 
 

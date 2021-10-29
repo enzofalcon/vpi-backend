@@ -17,7 +17,7 @@ export class ClienteRestaurantesComponent implements OnInit {
 
   s3Url: string = environment.s3url;
 
-  restaurantes: Restaurante[] = [];
+  restaurantes: Observable<Restaurante[]>;
   restaurantess: Observable<Restaurante[]>;
 
   email: string;
@@ -59,7 +59,7 @@ export class ClienteRestaurantesComponent implements OnInit {
       data => {
         this.ress = data;
         this.resFiltro = data;
-        this.restaurantes = data;  
+        this.restaurantes = of(data);  
 
         console.log(data)
       },
@@ -99,6 +99,7 @@ export class ClienteRestaurantesComponent implements OnInit {
       console.log(this.ress);
       this.restaurantess = of(this.ress);
       }
+      this.restaurantes = this.restaurantess;
   
 }
 
@@ -149,6 +150,8 @@ export class ClienteRestaurantesComponent implements OnInit {
     }else{
       this.restaurantess = of(this.resFiltro);
     }
+
+     this.restaurantes = this.restaurantess;
   }
 
 }

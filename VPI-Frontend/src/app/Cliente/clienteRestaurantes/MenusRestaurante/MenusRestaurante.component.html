@@ -6,7 +6,7 @@
                 <span>Compartir</span>
             </div>
             <div class="compartir_container">
-                <h6 class="compartir h6"><b>Hola {{nombreRestaurante}}!</b></h6>
+                <h6 class="compartir h6"><b>Hola {{email}}!</b></h6>
                 <p class="compartir p">Recomienda a tus seguidores este restaurante</p>
                 <i class="fab fa-twitter"></i>
             </div>
@@ -170,81 +170,145 @@
 
                     <h4 class="total-price-h4">Total: <b>${{totalConEnvio}}</b></h4>
                 </div>
-                <button type="button" class="btn btn-warning btn-rounded btn-l" (click)="finalizarPedido()">Pagar</button>
-            </div>
-        </div>
-    </div>
 
-</div>
-
-
-
-<!-- Modal -->
-
-<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-mdb-backdrop="static" data-mdb-keyboard="false">
-    <div class="modal-dialog modal-fullscreen ">
-        <div class="modal-content justify-content-center align-items-center ">
-            <div class="modal-header">
-                <img src="{{this.s3Url}}/{{fotoMenu}}" height="220" alt="" loading="lazy" data-mdb-toggle="modal" data-mdb-target="#exampleModal" />
-            </div>
-
-            <div class="modal-body text-center">
-                <h4 class="card-title">{{nombre}} </h4>
-                <div class="card  shadow-0 " style="max-width: 40rem;">
-
-                    <div class="card-body justify-content-center align-items-center text-center ">
-                        <div class="container-fluid ">
-                            <div class="input-group mb-3">
-                                <span class="input-group-text border-0">Unidades</span>
-                                <span class="input-group-text"></span>
-                                <input type="number" class="form-control" min="1" max="10" [(ngModel)]="cantModal" (change)="Oncantidad()" />
-                                <span class="input-group-text"></span>
-                            </div>
-                            <h5 class="card-title">Subtotal Menu: $ {{costoMenu}}</h5>
-                            <hr/>
-                            <div *ngIf="hayAgragados">
-                                <form [formGroup]="checkArray" (ngSubmit)="submitForm()" c>
-                                    <h5 class="card-title">Extras</h5>
-                                    <div class="table-wrapper-scroll-y my-custom-scrollbar">
-                                        <table class="table table-bordered table-striped mb-0">
-                                            <tbody>
-                                                <tr *ngFor="let agregado of agregados; let i = index" [attr.data-index]="i">
-                                                    <th scope="row">
-                                                    </th>
-                                                    <!-- <div class="form-check">-->
-                                                    <td>
-                                                        <input class="form-check-input" type="checkbox" [value]="agregado.nombre" (change)="onCheckboxChange($event)" />
-                                                        <!--checked-->
-                                                    </td>
-                                                    <td>{{agregado.nombre}}</td>
-                                                    <td>$ {{agregado.costo}}</td>
-                                                    <!-- </div> -->
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <div>
-                                        <h5>SubTotal Extras: $ {{CostoAgregadosCantidad}}</h5>
-                                        <button type="submit" class="btn btn-outline-warning" value="Submit" data-mdb-ripple-color="dark">Agregar extras</button>
-                                    </div>
-                                </form>
-                            </div>
-
-                            <hr />
-                            <div class="col-12 col-m-10 col-lg-7">
-                                <h5 class="card-title">Total $ {{costoTotal}}</h5>
-                            </div>
+                <div>
+                    <h4 style="font-weight: bold;">Detalles de entrega</h4>
+                    <hr>
+                    <h6>Dirección</h6>
+                    <i class="fas fa-map-marker-alt"> </i><b>{{direccion}} 
+                        <button class="btn btn-warning btn-rounded" data-mdb-toggle="modal" data-mdb-target="#direModal"> Cambiar </button></b>
+                    <br><br>
+                    <div class="container">
+                        <h6>Forma de pago</h6>
+                        <select class="form-select" aria-label="Default select example" [(ngModel)]="pagoSeleccionado" (change)="seleccionarPago()">
+                        <option selected value="1">Efectivo</option>
+                        <option value="2">OnLine</option>
+                    </select>
+                    </div>
+                    <div class="container">
+                        <div class="form-outline" (ngSubmit)="confirmarPedido()" novalidate>
+                            <textarea class="form-control" name="comentario" id="comentario" class="form-control" [(ngModel)]="comentario" rows="4"></textarea>
+                            <label class="form-label" for="textAreaExample">Comentarios</label>
+                        </div>
+                        <br>
+                        <div class="container">
+                            <button type="button" class="btn btn-warning btn-rounded btn-l" (click)="confirmarPedido()">Pagar</button>
                         </div>
                     </div>
                 </div>
 
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-danger btn-rounded btn-lg action" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Cerrar</button>
-                <button *ngIf="sinItems" type="button" class="btn btn-warning btn-rounded btn-lg action" (click)="agregarItemAPedido()">Agregar al pedido</button>
-                <button *ngIf="!sinItems" type="button" class="btn btn-warning btn-rounded btn-lg action" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Seguir comprando</button>
-                <button *ngIf="!sinItems" type="button" class="btn btn-dark btn-rounded btn-lg " data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()" (click)="finalizarPedido()">Finalizar pedido</button>
+
+
+
+            <!-- Modal -->
+
+            <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-mdb-backdrop="static" data-mdb-keyboard="false">
+                <div class="modal-dialog modal-fullscreen ">
+                    <div class="modal-content justify-content-center align-items-center ">
+                        <div class="modal-header">
+                            <img src="{{this.s3Url}}/{{fotoMenu}}" height="220" alt="" loading="lazy" data-mdb-toggle="modal" data-mdb-target="#exampleModal" />
+                        </div>
+
+                        <div class="modal-body text-center">
+                            <h4 class="card-title">{{nombre}} </h4>
+                            <div class="card  shadow-0 " style="max-width: 40rem;">
+
+                                <div class="card-body justify-content-center align-items-center text-center ">
+                                    <div class="container-fluid ">
+                                        <div class="input-group mb-3">
+                                            <span class="input-group-text border-0">Unidades</span>
+                                            <span class="input-group-text"></span>
+                                            <input type="number" class="form-control" min="1" max="10" [(ngModel)]="cantModal" (change)="Oncantidad()" />
+                                            <span class="input-group-text"></span>
+                                        </div>
+                                        <h5 class="card-title">Subtotal Menu: $ {{costoMenu}}</h5>
+                                        <hr/>
+                                        <div *ngIf="hayAgragados">
+                                            <form [formGroup]="checkArray" (ngSubmit)="submitForm()" c>
+                                                <h5 class="card-title">Extras</h5>
+                                                <div class="table-wrapper-scroll-y my-custom-scrollbar">
+                                                    <table class="table table-bordered table-striped mb-0">
+                                                        <tbody>
+                                                            <tr *ngFor="let agregado of agregados; let i = index" [attr.data-index]="i">
+                                                                <th scope="row">
+                                                                </th>
+                                                                <!-- <div class="form-check">-->
+                                                                <td>
+                                                                    <input class="form-check-input" type="checkbox" [value]="agregado.nombre" (change)="onCheckboxChange($event)" />
+                                                                    <!--checked-->
+                                                                </td>
+                                                                <td>{{agregado.nombre}}</td>
+                                                                <td>$ {{agregado.costo}}</td>
+                                                                <!-- </div> -->
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <div>
+                                                    <h5>SubTotal Extras: $ {{CostoAgregadosCantidad}}</h5>
+                                                    <button type="submit" class="btn btn-outline-warning" value="Submit" data-mdb-ripple-color="dark">Agregar extras</button>
+                                                </div>
+                                            </form>
+                                        </div>
+
+                                        <hr />
+                                        <div class="col-12 col-m-10 col-lg-7">
+                                            <h5 class="card-title">Total $ {{costoTotal}}</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-danger btn-rounded btn-lg action" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Cerrar</button>
+                            <button *ngIf="sinItems" type="button" class="btn btn-warning btn-rounded btn-lg action" (click)="agregarItemAPedido()">Agregar al pedido</button>
+                            <button *ngIf="!sinItems" type="button" class="btn btn-warning btn-rounded btn-lg action" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Seguir comprando</button>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-    </div>
-</div>
+
+
+            <!-- Modal Direcciones-->
+            <div class="modal left fade" id="direModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-mdb-backdrop="static" data-mdb-keyboard="false">
+                <div class="modal-dialog modal-lg  modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">Mis direcciones</h5>
+                            <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <table class="table table-striped" *ngFor="let direccion of direcciones">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Nombre</th>
+                                        <th scope="col">Calle</th>
+                                        <th scope="col">Numero</th>
+                                        <th scope="col">Apto</th>
+                                        <th scope="col">Barrio</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>{{direccion.nombre}}</td>
+                                        <td>{{direccion.calle}}</td>
+                                        <td>{{direccion.numero}}</td>
+                                        <td>{{direccion.apto}}</td>
+                                        <td>{{direccion.barrio}}</td>
+                                        <td><b><button class="btn btn-warning btn-rounded" data-mdb-toggle="modal" data-mdb-dismiss="modal" (click)="cambiarDireccion(direccion)"> Cambiar </button></b></td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-mdb-dismiss="modal" (click)="cambiarDireccion(direccion)">
+                Volver
+              </button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
