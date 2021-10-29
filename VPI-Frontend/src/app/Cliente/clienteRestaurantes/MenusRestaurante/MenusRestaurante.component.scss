@@ -84,15 +84,18 @@ p {
     cursor: pointer;
 }
 
-.row {
+.row_t {
     display: flex;
     justify-content: center;
+}
+.row_m {
+    display: flex;
 }
 
 .col-md-9 {
     background-color: #fff0cc;
     margin-top: 10px;
-    height: 250px;
+    min-height: 250px;
     width: 1050px;
     padding: 50px;
     border-radius: 30px;
@@ -290,9 +293,9 @@ select {
     width: 200px;
 }
 
-.card-text {
+/* .card-text {
     display: inline-block;
-}
+} */
 
 .fa-dollar-sign {
     display: inline-block;
@@ -322,8 +325,18 @@ select {
 }
 
 .card-body {
-    height: 180px;
+    min-height: 180px;
 }
+
+.card-body button{
+    margin-top: 10px;
+    width: 100%;
+}
+
+.list-unstyled li{
+    margin-top: 10px;
+}
+
 
 .price-m {
     font-weight: bolder;

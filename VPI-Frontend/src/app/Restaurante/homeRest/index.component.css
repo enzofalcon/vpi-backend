@@ -47,6 +47,15 @@ table, .contitulo {
     margin-bottom: 25px;
 }
 
+.col-md-7{
+    background-color: #ffff;
+    /* margin-top: 35px;
+    height: 600px;
+    padding: 50px; */
+    border-radius: 30px;
+    overflow-y: scroll;
+}
+
 .col-md-4{
     background-color: #FFF0CC; 
     margin-left: 70px; 

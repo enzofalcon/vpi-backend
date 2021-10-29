@@ -1,6 +1,6 @@
 <app-menu></app-menu>
 <div class="container-fluid">
-    <div class="row">
+    <div class="row row_t">
         <div class="col-md-3">
             <div class="title div-s">
                 <span>Compartir</span>
@@ -12,7 +12,7 @@
             </div>
         </div>
         <div class="col-md-9">
-            <div class="row">
+            <div class="row row_t">
                 <div class="col-3">
                     <h3 class="title_h3">{{restaurante.nombreRestaurante}}</h3>
                     <p class="title_p">Horario: {{restaurante.horario}}</p>
@@ -22,8 +22,7 @@
                     <i class="fas fa-map-marker-alt"></i>
                     <p class="col-4_p">Dirección: {{restaurante.direccion}}</p>
                     <div class="tiempo_estimado">
-                        <i class="far fa-clock"></i>
-                        <h3 class="title_h3-te"><b>30 - 45 min.</b></h3>
+                        <i class="far fa-clock"></i><h3 class="title_h3-te"><b>30 - 45 min.</b></h3>
                     </div>
                 </div>
                 <div class="col-2">
@@ -77,31 +76,31 @@
 
         </div>
     </div>
-    <div class="row">
+    <div class="row row_t">
         <div class="col-md-8">
             <nav class="navbar">
                 <div class="container-fluid">
                     <select class="form-select" aria-label="Default select example" [(ngModel)]="categoriaSeleccionada" (change)="seleccionarCat()">
-            <option value="0">Seleccionar categoría</option>
-            <option value="Todas">Todas</option>
-            <option value="Pizza">Pizza</option>
-            <option value="Sushi">Sushi</option>
-            <option value="Saludable">Saludable</option>
-            <option value="Empanadas">Empanadas</option>
-            <option value="Hamburguesas">Hamburguesas</option>
-            <option value="Milanesas">Milanesas</option>
-            <option value="Helados">Helados</option>
-            <option value="Postres">Postres</option>
-            <option value="Vegetariana">Vegetariana</option>
-            <option value="Italiana">Italiana</option>
-            <option value="Pastas">Pastas</option>
-            <option value="Chivito">Chivito</option>
-            <option value="Panadería">Panadería</option>
-            <option value="Parrilla">Parrilla</option>
-            <option value="Vegano">Vegano</option>
-            <option value="Celiaco">Celiaco</option>    
-            <option value="Otros">Otros</option>
-          </select>
+                        <option value="0">Seleccionar categoría</option>
+                        <option value="Todas">Todas</option>
+                        <option value="Pizza">Pizza</option>
+                        <option value="Sushi">Sushi</option>
+                        <option value="Saludable">Saludable</option>
+                        <option value="Empanadas">Empanadas</option>
+                        <option value="Hamburguesas">Hamburguesas</option>
+                        <option value="Milanesas">Milanesas</option>
+                        <option value="Helados">Helados</option>
+                        <option value="Postres">Postres</option>
+                        <option value="Vegetariana">Vegetariana</option>
+                        <option value="Italiana">Italiana</option>
+                        <option value="Pastas">Pastas</option>
+                        <option value="Chivito">Chivito</option>
+                        <option value="Panadería">Panadería</option>
+                        <option value="Parrilla">Parrilla</option>
+                        <option value="Vegano">Vegano</option>
+                        <option value="Celiaco">Celiaco</option>    
+                        <option value="Otros">Otros</option>
+                    </select>
                     <form class="search-container" action="//llamaswill.tumblr.com/search">
                         <input (keyup)="onKey($event)" id="search-box" type="text" class="search-box" name="q" />
                         <label for="search-box"><span class="fas fa-search"></span></label>
@@ -110,15 +109,17 @@
                 </div>
             </nav>
 
-            <h3 class="title_h3 title3">Menús y promociones</h3>
-            <div class="row">
-                <div class="container">
-                    <div class="row">
-
-                        <div class="row row-cols-1 row-cols-md-4 g-8" *ngFor="let menu of menus">
+            <h3 class="title_h3 title3">Menús y Promociones</h3>
+            <!-- <div class="row"> -->
+<!--                 <div class="container">
+ -->                    <!-- <div class="row">
+ -->
+                    <div class="row row_m row-cols-1 row-cols-md-4 g-8" ><!-- g-8 -->
                             <!--card si no es promo-->
-                            <div class="col" *ngIf="!menu.promocion">
-                                <div class="card">
+                        <ng-container *ngFor="let menu of menus">
+                            <ng-container *ngIf="!menu.promocion">
+                            <div class="col" >
+                                <div class="card"   style="max-width: 30rem;">
                                     <img src="{{this.s3Url}}/{{menu.imagen}}" class="card-img-top redondo" alt="...">
                                     <div class="card-body">
                                         <h5 class="card-title">{{menu.nombre}}</h5>
@@ -127,12 +128,13 @@
                                         <button type="button" class="btn btn-warning btn-rounded" (click)="seleccionado(menu.idMenu,menu.nombre,menu.costo,menu.descuento,menu.imagen)" data-mdb-toggle="modal" data-mdb-target="#exampleModal">Añadir</button>
                                     </div>
                                 </div>
-                            </div>
+                            </div></ng-container>
                             <!--card si es promo-->
-                            <div class="col" *ngIf="menu.promocion">
-                                <div class="card  promo">
+                            <ng-container *ngIf="menu.promocion">
+                            <div class="col" >
+                                <div class="card  promo"  style="max-width: 30rem;">
                                     <img src="https://www.pngplay.com/wp-content/uploads/7/Discount-PNG-Free-File-Download.png" class="img-promo">
-                                    <img src="{{this.s3Url}}/{{menu.imagen}}" class="card-img-top" alt="...">
+                                    <img src="{{this.s3Url}}/{{menu.imagen}}" class="card-img-top redondo" alt="...">
                                     <div class="card-body">
                                         <h5 class="card-title">{{menu.nombre}}</h5>
                                         <p class="card-text"> {{menu.descripcion}}</p><br>
@@ -142,9 +144,11 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
+                        </ng-container>
+                        </ng-container>
+                        <!-- </div> -->
+                    <!-- </div> -->
+                <!-- </div> -->
             </div>
         </div>
         <div class="col-md-4 orden">
@@ -168,7 +172,6 @@
                     <p *ngIf="itemArray.length!=0" class="item-p"><b>Envio: ${{restaurante.precioEnvio}}</b></p>
                 </div>
                 <div class="total-price">
-
                     <h4 class="total-price-h4">Total: <b>${{totalConEnvio}}</b></h4>
                 </div>
 
@@ -176,7 +179,7 @@
                     <h4 style="font-weight: bold;">Detalles de entrega</h4>
                     <hr>
                     <h6>Dirección</h6>
-                    <i class="fas fa-map-marker-alt"> </i><b>{{direccion}} 
+                    <i class="fas fa-map-marker-alt"> </i><b>       {{direccion}} 
                         <button class="btn btn-warning btn-rounded" data-mdb-toggle="modal" data-mdb-target="#direModal"> Cambiar </button></b>
                     <br><br>
                     <div class="container">
