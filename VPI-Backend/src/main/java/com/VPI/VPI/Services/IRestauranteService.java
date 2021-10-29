@@ -59,6 +59,7 @@ public interface IRestauranteService {
     List<RestaurantesMasVentasDto> restaurantesMasVentas();
 
     List<RestauranteDto> restConPromo();
+    List<MenuDto> menuCatagorias(String idRestaurante, String categoria);
 
 
 }

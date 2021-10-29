@@ -15,6 +15,7 @@ import { AsociarAgregados } from 'src/app/models/Restaurante/AsociarAgregados';
 import { Calificacion } from 'src/app/models/Cliente/Calificacion';
 import { RestMenu } from '../../models/Restaurante/RestMenu';
 import { QuitarAgregadoDto } from '../../models/Restaurante/QuitarAgregadoDto';
+import { MenuCategoria } from '../../models/Cliente/MenuCategoria';
 
 
 @Injectable({
@@ -129,7 +130,7 @@ constructor( private httpClient:HttpClient) { }
     return this.httpClient.post<any>(this.Base + 'restaurante/quitarAgregado', dto);
   }
   
-  public getRestConPromos(): Observable<Restaurante[]> {
-    return this.httpClient.get<Restaurante[]>( `${this.Base+'restaurante/getRestConPromo'}`);
-  }
+ 
+
+
 }

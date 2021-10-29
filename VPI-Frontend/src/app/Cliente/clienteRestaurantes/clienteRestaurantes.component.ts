@@ -73,7 +73,7 @@ export class ClienteRestaurantesComponent implements OnInit {
     this.filtro = filtro;
     this.resFiltro = [];
     if(filtro === 'Promociones'){
-      this.restauranteService.getRestConPromos().subscribe(
+      this.clienteService.getRestConPromos().subscribe(
         data => {
           this.resFiltro = data;
           this.restaurantess = of(this.resFiltro);

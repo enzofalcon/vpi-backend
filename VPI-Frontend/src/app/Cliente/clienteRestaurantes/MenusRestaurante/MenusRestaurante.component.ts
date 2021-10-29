@@ -13,6 +13,7 @@ import { environment } from 'src/environments/environment';
 import { Calificacion } from 'src/app/models/Cliente/Calificacion';
 import { Direccion } from 'src/app/models/Cliente/Direccion';
 import { Pedido } from 'src/app/models/Pedido/Pedido';
+import { MenuCategoria } from '../../../models/Cliente/MenuCategoria';
 
 @Component({
   selector: 'app-MenusRestaurante',
@@ -74,6 +75,16 @@ export class MenusRestauranteComponent implements OnInit {
   pagoOnline: boolean;
   pedido: Pedido;
   comentario: string;
+  mc: MenuCategoria;
+  categoria: string= '';
+  categoriaSeleccionada: string = '';
+  textoBusqueda: string = '';
+  nombreMenu: string = '';
+  descMenu: string = '';
+  menusBusqueda: Menu[] = [];
+  busqueda: boolean = false;
+  menusCat: Menu[] = [];
+  menusB: Menu[] = [];
   
   
   constructor(
@@ -106,7 +117,7 @@ export class MenusRestauranteComponent implements OnInit {
     this.pagoAcreditado = false;
     this.pagoOnline = false;
     this.getDirecciones();
-     
+    this.categoriaSeleccionada = "0" 
 }
 
 
@@ -138,6 +149,7 @@ cargarMenus(): void {
   this.clienteService.getMenusRestaurante(this.nombreRestaurante).subscribe(
     data => {
       this.menus = data;
+      this.menusCat = this.menus;
   },
     err => {
       console.log(err);
@@ -286,31 +298,31 @@ agregarFavorito(){
       );
     }
 
-    cargarDatosRest() {
-        this.clienteService.getDatosRestaurante(this.nombreRestaurante).subscribe(
-        data => {
-          this.restaurante = data;
-          this.buscarFavorito();
-          this.puedeCalificar();
+  cargarDatosRest() {
+      this.clienteService.getDatosRestaurante(this.nombreRestaurante).subscribe(
+      data => {
+        this.restaurante = data;
+        this.buscarFavorito();
+        this.puedeCalificar();
+      },
+      err => {
+        console.log(err);
+      }
+    );
+  }
+
+  buscarFavorito(){
+    this.idCliente = this.tokenService.getUsername();
+    this.favorito = new Favorito(this.idCliente, this.restaurante.email) 
+    this.clienteService.postIsFavorito(this.favorito).subscribe(
+      data=> {
+        this.isFavorito = data;
         },
-        err => {
+        err=>{
           console.log(err);
         }
       );
     }
-
-    buscarFavorito(){
-      this.idCliente = this.tokenService.getUsername();
-      this.favorito = new Favorito(this.idCliente, this.restaurante.email) 
-      this.clienteService.postIsFavorito(this.favorito).subscribe(
-        data=> {
-          this.isFavorito = data;
-          },
-          err=>{
-           console.log(err);
-          }
-        );
-      }
 
     puedeCalificar(){
       this.idCliente = this.tokenService.getUsername();
@@ -450,6 +462,53 @@ agregarFavorito(){
         }
       );
     }
+
+  cargarMenusCat() {
+    this.mc = new MenuCategoria (this.restaurante.email, this.categoria)
+    this.clienteService.menusCategorias(this.mc).subscribe(
+    data => {
+      this.menusCat = data;
+    },
+    err => {
+      console.log(err);
+    }
+    );
+    this.menus = this.menusCat;
+  }
+
+  seleccionarCat() {
+    this.categoria = this.categoriaSeleccionada;
+    if(this.categoria !== "0"){
+      if(this.categoria === "Todas" ){
+       this.cargarMenus();
+      }
+      else{
+        this.cargarMenusCat();   
+      }
+    }
+  }
+
+  onKey(event: any) {
+    this.menus = this.menusCat;
+    this.menusBusqueda = [];
+    this.textoBusqueda = event.target.value;
+    this.menusB = this.menusCat;
+    this.textoBusqueda = this.textoBusqueda.toLocaleLowerCase();  
+    for(let i in this.menus){
+      this.nombreMenu = String(this.menusB[i].nombre).toLocaleLowerCase();
+      this.descMenu = String(this.menusB[i].descripcion).toLocaleLowerCase();
+      if((this.nombreMenu.search(this.textoBusqueda) != -1) || ( this.descMenu.search(this.textoBusqueda) != -1 ) ){
+        this.menusBusqueda.push(this.menusB[i]);
+        this.busqueda = true;
+      }  
+    }
+    if(this.busqueda){
+    this.menus = this.menusBusqueda;
+    }
+    else{
+      this.menus = this.menusCat;
+    }
+  }
       
 }
 

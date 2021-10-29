@@ -13,6 +13,7 @@ import { PedidoConfirmar } from '../../models/Pedido/PedidoConfirmar';
 import { Reclamo } from 'src/app/models/Reclamo/Reclamo';
 import { Cliente } from 'src/app/models/Cliente/Cliente';
 import { Calificacion } from 'src/app/models/Cliente/Calificacion';
+import { MenuCategoria } from 'src/app/models/Cliente/MenuCategoria';
 
 
 @Injectable({
@@ -107,6 +108,14 @@ public eliminarDireccion(idDireccion: number):Observable<any>{
 
 public eliminarMiCuenta(email: string): Observable<any> {
   return this.httpClient.get<any>( `${this.Base}cliente/eliminarMiCuenta/${email}`);
+}
+
+public menusCategorias(dto: MenuCategoria): Observable<Menu[]> {
+  return this.httpClient.post<Menu[]>(this.Base + 'restaurante/menuCategoria', dto);
+}
+
+public getRestConPromos(): Observable<Restaurante[]> {
+  return this.httpClient.get<Restaurante[]>( `${this.Base+'restaurante/getRestConPromo'}`);
 }
 
 }

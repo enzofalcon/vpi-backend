@@ -741,4 +741,14 @@ public class RestauranteService implements IRestauranteService {
         return mapRestauranteToDtos(restauranteRepository.restaurantesConPromo());
     }
 
+    @Override
+    public List<MenuDto> menuCatagorias(String idRestaurante, String categoria) {
+
+        MenuEntity.Categoria cat = MenuEntity.Categoria.valueOf(categoria);
+
+        List<MenuEntity> menuEntities = menuRepository.menusRestauranteCategoria(idRestaurante, cat);
+
+        return mapMenuToDtos(menuEntities);
+    }
+
 }

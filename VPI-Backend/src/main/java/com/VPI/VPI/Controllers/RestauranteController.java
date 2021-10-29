@@ -250,4 +250,10 @@ public class RestauranteController{
     }
 
 
+    @PostMapping("menuCategoria")
+    public List<MenuDto> menuCategoria(@RequestBody MenuCategoriaDto dto){
+
+        return restauranteService.menuCatagorias(dto.getIdRestaurante(), dto.getCategoria());
+    }
+
 }
