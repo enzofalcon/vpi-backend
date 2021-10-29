@@ -7,9 +7,11 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ObtenerBalanceComponent implements OnInit {
 
+  ver: number = 1
   constructor() { }
 
   ngOnInit() {
+    
   }
 
 }
