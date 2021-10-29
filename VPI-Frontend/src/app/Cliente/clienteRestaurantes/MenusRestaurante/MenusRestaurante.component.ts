@@ -59,7 +59,10 @@ export class MenusRestauranteComponent implements OnInit {
   calificacion : Calificacion;
   puedeCalificarVar: boolean = false;
   micalificacion: number = 0;
-  
+  hayAgragados: boolean = false;
+  costoMenus : number = 0;
+  totalPedido: number = 0;
+  totalConEnvio: number = 0;
   
   
   constructor(
@@ -150,7 +153,10 @@ cargarAgregados(): void {
   this.clienteService.getAgrados(this.idMenu).subscribe(
     data => {
       this.agregados = data;
-     // console.log(data)
+      if(this.agregados.length>0){
+        this.hayAgragados = true;
+
+      }
     },
     err => {
       console.log(err);
@@ -240,8 +246,7 @@ limpiarForm(){
     this.item = new Item(this.cantidad, nombrePedido, this.costoTotal);
     this.itemArray.push(this.item);
     this.sinItems = false;
-    console.log(this.item);
-    console.log(this.itemArray);
+    this.calcularCosto();
   }
   
 finalizarPedido(){
@@ -343,6 +348,30 @@ agregarFavorito(){
 
     }
 
+  calcularCosto(){
+    this.costoMenus = 0;
+    var cm = 0;
+    for(let i in this.itemArray){
+      cm = this.itemArray[i].precio;
+      this.costoMenus += cm;
+    }
+      this.totalPedido = this.costoMenus;
+      this.totalConEnvio = this.totalPedido+this.restaurante.precioEnvio;
+    }
+
+
+  quitarItem(nombre: string){
+    var b = 0;
+
+    for(let i in this.itemArray){
+      if( this.itemArray[i].nombre === nombre ){
+        this.itemArray.splice(b,1);
+      }
+      b++;  
+    }
+    this.calcularCosto();  
+  
+  }
     
 
   }

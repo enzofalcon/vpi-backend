@@ -15,9 +15,9 @@
                     <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('none')"> Todos </button>
 
                     <form class="search-container" action="//llamaswill.tumblr.com/search">
-                        <input id="search-box" type="text" class="search-box" name="q" />
+                        <input (keyup)="onKey($event)" id="search-box" type="text" class="search-box" name="q" />
                         <label for="search-box"><span class="fas fa-search"></span></label>
-                        <input type="submit" id="search-submit" />
+                        <input type="submit" (keyup)="onKey($event)" id="search-submit" />
                     </form>
                 </div>
             </nav>

@@ -100,8 +100,7 @@ export class ClienteMisPedidosComponent implements OnInit {
         this.pedFiltro.push(this.ped[i]);   
       }   
       this.pedidos = of(this.ped);
-      }
-  
+      }  
 }
 
 
@@ -130,31 +129,31 @@ export class ClienteMisPedidosComponent implements OnInit {
     }
 
 
-    onKey(event: any) {
-      this.pedidos = of(this.pedFiltro);
-      this.pedidoBusequeda = [];
-      this.pedidos.subscribe(
-        data => {
-          this.pedB = data;           
-        }
-      );
-      this.textoBusqueda = event.target.value;
-      this.textoBusqueda = this.textoBusqueda.toLocaleLowerCase();
-      
-      for(let i in this.pedB){
-        this.estado = String(this.pedB[i].estado).toLocaleLowerCase();
-        this.fecha = String(this.pedB[i].fecha).toLocaleLowerCase();
-        if((this.estado.search(this.textoBusqueda) != -1) || ( this.fecha.search(this.textoBusqueda) != -1 ) ){
-          this.pedidoBusequeda.push(this.pedB[i]);
-          this.busqueda = true;
-
-        }  
+  onKey(event: any) {
+    this.pedidos = of(this.pedFiltro);
+    this.pedidoBusequeda = [];
+    this.pedidos.subscribe(
+      data => {
+        this.pedB = data;           
       }
-      if(this.busqueda){
-      this.pedidos = of(this.pedidoBusequeda);
-    }else{
-      this.pedidos = of(this.pedFiltro);
+    );
+    this.textoBusqueda = event.target.value;
+    this.textoBusqueda = this.textoBusqueda.toLocaleLowerCase();
+    
+    for(let i in this.pedB){
+      this.estado = String(this.pedB[i].estado).toLocaleLowerCase();
+      this.fecha = String(this.pedB[i].fecha).toLocaleLowerCase();
+      if((this.estado.search(this.textoBusqueda) != -1) || ( this.fecha.search(this.textoBusqueda) != -1 ) ){
+        this.pedidoBusequeda.push(this.pedB[i]);
+        this.busqueda = true;
+
+      }  
     }
+    if(this.busqueda){
+    this.pedidos = of(this.pedidoBusequeda);
+  }else{
+    this.pedidos = of(this.pedFiltro);
+  }
   }
 
 

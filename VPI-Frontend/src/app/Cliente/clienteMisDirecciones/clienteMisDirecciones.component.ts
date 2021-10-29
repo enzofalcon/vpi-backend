@@ -97,8 +97,7 @@ export class ClienteMisDireccionesComponent implements OnInit {
             if(this.cantDir == 0 ){
               this.router.navigate(['/clienteRestaurante']);
             } 
-            this.limpiarForm();
-           
+            this.limpiarForm();    
             
           },
           err=>{
@@ -128,9 +127,7 @@ export class ClienteMisDireccionesComponent implements OnInit {
         err => {
           console.log(err);
         }
-      );
-      
-
+      );  
     }
 
     obtenerFoto(email : string){
@@ -150,76 +147,76 @@ export class ClienteMisDireccionesComponent implements OnInit {
   
     }
 
-    modificar(){
-      this.email = this.tokenService.getUsername();
-      this.nombre = this.direccionSeleccionada.nombre;
-      this.id = this.direccionSeleccionada.id;
-      if(this.calle === ''){
-        this.calle = this.direccionSeleccionada.calle;
-      }
-      if(this.esquina === ''){
-        this.esquina = this.direccionSeleccionada.esquina;
-      }
-      if(this.apto === ''){
-        this.apto = this.direccionSeleccionada.apto;
-      }
-      if(this.numero === ''){
-        this.numero = this.direccionSeleccionada.numero;
-      }
-      if(this.barrio === ''){
-        this.barrio = this.direccionSeleccionada.barrio;
-      }
-
-      this.direccion = new Direccion(this.email, this.nombre, this.principal, this.calle, this.esquina, this.numero, this.apto,
-        this.barrio,this.id);
-        this.clienteService.modificarDireccion(this.direccion).subscribe(
-          data=> {
-            this.toastr.success('Dirreccion actualizada con exito', '',{
-              timeOut: 3000, positionClass: 'toast-top-center'
-            });
-            console.log(data);
-              this.cargarDirecciones();
-              if(this.cantDir == 0 ){
-                this.router.navigate(['/clienteRestaurante']);
-              }         
-            },
-            err=>{
-                this.toastr.error( 'error', '',{
-                timeOut: 3000, positionClass: 'toast-top-center',
-              });
-             console.log(err);
-            }
-          );
-          this.cargarDirecciones();
+  modificar(){
+    this.email = this.tokenService.getUsername();
+    this.nombre = this.direccionSeleccionada.nombre;
+    this.id = this.direccionSeleccionada.id;
+    if(this.calle === ''){
+      this.calle = this.direccionSeleccionada.calle;
+    }
+    if(this.esquina === ''){
+      this.esquina = this.direccionSeleccionada.esquina;
+    }
+    if(this.apto === ''){
+      this.apto = this.direccionSeleccionada.apto;
+    }
+    if(this.numero === ''){
+      this.numero = this.direccionSeleccionada.numero;
+    }
+    if(this.barrio === ''){
+      this.barrio = this.direccionSeleccionada.barrio;
     }
 
-    eliminarDireccion(id: number){
-      if(this.direccionSeleccionada.principal){
-        this.toastr.error( 'No puedes eliminar la direccion principal', '',{
-          timeOut: 3000, positionClass: 'toast-top-center',
-        });
-
-      }
-      else{
-      this.clienteService.eliminarDireccion(id).subscribe(
+    this.direccion = new Direccion(this.email, this.nombre, this.principal, this.calle, this.esquina, this.numero, this.apto,
+      this.barrio,this.id);
+      this.clienteService.modificarDireccion(this.direccion).subscribe(
         data=> {
-          this.toastr.success('Dirreccion elimanda con exito', '',{
+          this.toastr.success('Dirreccion actualizada con exito', '',{
             timeOut: 3000, positionClass: 'toast-top-center'
           });
           console.log(data);
             this.cargarDirecciones();
             if(this.cantDir == 0 ){
               this.router.navigate(['/clienteRestaurante']);
-            }             
+            }         
           },
           err=>{
               this.toastr.error( 'error', '',{
               timeOut: 3000, positionClass: 'toast-top-center',
             });
-           console.log(err);
+            console.log(err);
           }
         );
         this.cargarDirecciones();
-    }
   }
+
+  eliminarDireccion(id: number){
+    if(this.direccionSeleccionada.principal){
+      this.toastr.error( 'No puedes eliminar la direccion principal', '',{
+        timeOut: 3000, positionClass: 'toast-top-center',
+      });
+
+    }
+    else{
+    this.clienteService.eliminarDireccion(id).subscribe(
+      data=> {
+        this.toastr.success('Dirreccion elimanda con exito', '',{
+          timeOut: 3000, positionClass: 'toast-top-center'
+        });
+        console.log(data);
+          this.cargarDirecciones();
+          if(this.cantDir == 0 ){
+            this.router.navigate(['/clienteRestaurante']);
+          }             
+        },
+        err=>{
+            this.toastr.error( 'error', '',{
+            timeOut: 3000, positionClass: 'toast-top-center',
+          });
+          console.log(err);
+        }
+      );
+      this.cargarDirecciones();
+  }
+}
 }

@@ -88,11 +88,10 @@ export class ClientePedidoResumenComponent implements OnInit {
       cm = this.itemArray[i].precio;
       this.costoMenus += cm;
     }
-   // var pe = this.restaurante.precioEnvio;
-    this.costoTotal = this.costoMenus+this.precioEnvio;
+      this.costoTotal = this.costoMenus+this.precioEnvio;
     console.log("costoTotal" + this.costoTotal);
-
   }
+  
   getDirecciones(){
 
     this.email = this.tokenService.getUsername();

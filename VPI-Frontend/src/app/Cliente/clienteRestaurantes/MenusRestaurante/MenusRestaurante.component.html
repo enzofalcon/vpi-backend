@@ -153,29 +153,22 @@
                 </div>
                 <br>
                 <!-- <div class="items-oren" *ngFor="let item of pedidos"> -->
-                <div class="items-oren">
+                <div class="items-oren" *ngFor="let item of itemArray">
                     <div>
-                        <img class="item-orden" src="https://media.istockphoto.com/photos/delicious-vegetarian-pizza-on-white-picture-id1192094401?k=20&m=1192094401&s=612x612&w=0&h=jesvXuPyvqM36GQ5QEvJrL3QZjK6YKsziUUF3ZbW0gw=" />
-                        <p class="item-p"><b>Pizza muy buena</b></p>
-                        <p class="item-precio"><b> $300</b></p><br>
+                        <p class="item-p"><b>{{item.nombre}}</b></p>
+                        <p class="item-precio"><b> ${{item.precio}}</b></p><br>
                         <div class="info-orden">
-                            <p class="item-p">Cant: 2</p>
-                            <i class="fas fa-backspace"></i>
-                        </div>
-                    </div>
-                    <div>
-                        <img class="item-orden" src="https://media.istockphoto.com/photos/delicious-vegetarian-pizza-on-white-picture-id1192094401?k=20&m=1192094401&s=612x612&w=0&h=jesvXuPyvqM36GQ5QEvJrL3QZjK6YKsziUUF3ZbW0gw=" />
-                        <p class="item-p"><b>Pizza muy buena</b></p>
-                        <p class="item-precio"><b> $300</b></p><br>
-                        <div class="info-orden">
-                            <p class="item-p">Cant: 2</p>
-                            <i class="fas fa-backspace"></i>
+                            <p class="item-p">Cant: {{item.cantidad}}</p>
+                            <i class="fas fa-backspace" (click)="quitarItem(item.nombre)"></i>
                         </div>
                     </div>
                 </div>
-
+                <div>
+                    <p *ngIf="itemArray.length!=0" class="item-p"><b>Envio: ${{restaurante.precioEnvio}}</b></p>
+                </div>
                 <div class="total-price">
-                    <h4 class="total-price-h4">Total: <b>$600</b></h4>
+
+                    <h4 class="total-price-h4">Total: <b>${{totalConEnvio}}</b></h4>
                 </div>
                 <button type="button" class="btn btn-warning btn-rounded btn-l" (click)="finalizarPedido()">Pagar</button>
             </div>
@@ -189,10 +182,10 @@
 <!-- Modal -->
 
 <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-mdb-backdrop="static" data-mdb-keyboard="false">
-    <div class="modal-dialog  ">
+    <div class="modal-dialog modal-fullscreen ">
         <div class="modal-content justify-content-center align-items-center ">
             <div class="modal-header">
-                <img src="{{this.s3Url}}/{{fotoMenu}}" height="180" alt="" loading="lazy" data-mdb-toggle="modal" data-mdb-target="#exampleModal" />
+                <img src="{{this.s3Url}}/{{fotoMenu}}" height="220" alt="" loading="lazy" data-mdb-toggle="modal" data-mdb-target="#exampleModal" />
             </div>
 
             <div class="modal-body text-center">
@@ -209,11 +202,11 @@
                             </div>
                             <h5 class="card-title">Subtotal Menu: $ {{costoMenu}}</h5>
                             <hr/>
-                            <div class="col-12 col-m-6 col-lg-7">
+                            <div *ngIf="hayAgragados">
                                 <form [formGroup]="checkArray" (ngSubmit)="submitForm()" c>
                                     <h5 class="card-title">Extras</h5>
                                     <div class="table-wrapper-scroll-y my-custom-scrollbar">
-                                        <table class="table  table-sm table-light border-warning">
+                                        <table class="table table-bordered table-striped mb-0">
                                             <tbody>
                                                 <tr *ngFor="let agregado of agregados; let i = index" [attr.data-index]="i">
                                                     <th scope="row">
@@ -221,7 +214,7 @@
                                                     <!-- <div class="form-check">-->
                                                     <td>
                                                         <input class="form-check-input" type="checkbox" [value]="agregado.nombre" (change)="onCheckboxChange($event)" />
-
+                                                        <!--checked-->
                                                     </td>
                                                     <td>{{agregado.nombre}}</td>
                                                     <td>$ {{agregado.costo}}</td>
@@ -230,27 +223,27 @@
                                             </tbody>
                                         </table>
                                     </div>
-
-                                    <p>SubTotal Extras: $ {{CostoAgregadosCantidad}}</p>
-                                    <button type="submit" class="btn btn-outline-warning" value="Submit" data-mdb-ripple-color="dark">Agregar extras</button>
+                                    <div>
+                                        <h5>SubTotal Extras: $ {{CostoAgregadosCantidad}}</h5>
+                                        <button type="submit" class="btn btn-outline-warning" value="Submit" data-mdb-ripple-color="dark">Agregar extras</button>
+                                    </div>
                                 </form>
                             </div>
+
                             <hr />
                             <div class="col-12 col-m-10 col-lg-7">
                                 <h5 class="card-title">Total $ {{costoTotal}}</h5>
-
                             </div>
                         </div>
                     </div>
                 </div>
-                <br>
+
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-danger btn-rounded btn-lg action" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Cerrar</button>
                 <button *ngIf="sinItems" type="button" class="btn btn-warning btn-rounded btn-lg action" (click)="agregarItemAPedido()">Agregar al pedido</button>
                 <button *ngIf="!sinItems" type="button" class="btn btn-warning btn-rounded btn-lg action" data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()">Seguir comprando</button>
                 <button *ngIf="!sinItems" type="button" class="btn btn-dark btn-rounded btn-lg " data-mdb-dismiss="modal" aria-label="Close" (click)="OnClose()" (click)="finalizarPedido()">Finalizar pedido</button>
-
             </div>
         </div>
     </div>
