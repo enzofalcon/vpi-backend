@@ -468,12 +468,13 @@ agregarFavorito(){
     this.clienteService.menusCategorias(this.mc).subscribe(
     data => {
       this.menusCat = data;
+      this.menus = this.menusCat;
     },
     err => {
       console.log(err);
     }
     );
-    this.menus = this.menusCat;
+    
   }
 
   seleccionarCat() {
