@@ -63,6 +63,7 @@
                 <!--Filtros-->
                 <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('Promociones')"> Promociones </button>
                 <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('EnvioGratis')"> Envío Gratis </button>
+                <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('Favoritos')"> Favoritos </button>
                 <button type="button" class="btn btn-warning btn-rounded" data-mdb-ripple-color="dark" (click)="setFiltro('none')"> Todos </button>
 
                 <!--Buscador-->
@@ -99,7 +100,7 @@
                         <img class="redondo" src="{{this.s3Url}}/{{restaurante.foto}}" height="200px" width="100%" alt="" loading="lazy" />
                     </div>
                     <div class="card-body">
-                        <h5 class="card-title text-center">{{ restaurante.nombreRestaurante }} <i class="far fa-heart"></i> </h5>
+                        <h5 class="card-title text-center">{{ restaurante.nombreRestaurante }}</h5>
                         <ul class="card-text list-unstyled">
                             <li class="item-list"> {{ restaurante.descripcionMenues }} </li>
                             <li class="item-list"><i class="far fa-clock"></i> {{ restaurante.horario }}</li>

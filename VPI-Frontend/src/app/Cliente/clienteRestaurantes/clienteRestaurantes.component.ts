@@ -18,11 +18,11 @@ export class ClienteRestaurantesComponent implements OnInit {
   s3Url: string = environment.s3url;
 
   restaurantes: Observable<Restaurante[]>;
-  restaurantess: Observable<Restaurante[]>;
+  restaurantess: Observable<Restaurante[]> = of();;
 
   email: string;
   cantDir: number;
-  filtro: string;
+  filtro: string = 'none';
   ress: Restaurante[] = [];
   resFiltro: Restaurante[] = [];
   restBusequeda: Restaurante[] = [];
@@ -32,6 +32,8 @@ export class ClienteRestaurantesComponent implements OnInit {
   descMenus: string = '';
   busqueda: boolean = false;
   sinPromos: boolean;
+  resF: Restaurante[] = [];
+  resP: Restaurante[] = [];
 
 
 
@@ -48,8 +50,10 @@ export class ClienteRestaurantesComponent implements OnInit {
 
     this.cantDirecciones();
     this.cargarRestaurantes();
+    this.cargarRestaurantesFavoritos();
+    this.cargarRestaurantesConPromo();
 
-    this.filtro = 'none';
+   // this.filtro = 'none';
     
   }
 
@@ -71,21 +75,15 @@ export class ClienteRestaurantesComponent implements OnInit {
 
   setFiltro(filtro: string){
     this.filtro = filtro;
-    this.resFiltro = [];
+     this.resFiltro = [];
     if(filtro === 'Promociones'){
-      this.clienteService.getRestConPromos().subscribe(
-        data => {
-          this.resFiltro = data;
-          this.restaurantess = of(this.resFiltro);
-      },
-        err => {
-          console.log(err);
-        }
-      );
+      this.resFiltro = this.resP;
+       this.restaurantess = of(this.resFiltro);
+      
     }
     if(filtro === 'EnvioGratis'){
       for(let i in this.ress){
-        if(this.ress[i].precioEnvio === 0){
+        if(this.ress[i].precioEnvio == 0){
           this.resFiltro.push(this.ress[i]);   
         }  
       }
@@ -96,10 +94,14 @@ export class ClienteRestaurantesComponent implements OnInit {
       for(let i in this.ress){
         this.resFiltro.push(this.ress[i]);   
       }   
-      console.log(this.ress);
       this.restaurantess = of(this.ress);
       }
-      this.restaurantes = this.restaurantess;
+      if(filtro === 'Favoritos'){
+       this.resFiltro = this.resF;
+       this.restaurantess = of(this.resFiltro);
+      
+        }
+     this.restaurantes = this.restaurantess;
   
 }
 
@@ -125,33 +127,56 @@ export class ClienteRestaurantesComponent implements OnInit {
 
     }
 
-    onKey(event: any) {
-      this.restaurantess = of(this.resFiltro);
-      this.restBusequeda = [];
-      this.restaurantess.subscribe(
+   onKey(event: any) {
+    this.restaurantess = of(this.resFiltro);
+    this.restBusequeda = [];
+    this.restaurantess.subscribe(
         data => {
           this.resB = data;           
         }
       );
       this.textoBusqueda = event.target.value;
       this.textoBusqueda = this.textoBusqueda.toLocaleLowerCase();
-      
-      for(let i in this.resB){
-        this.nombre = String(this.resB[i].nombreRestaurante).toLocaleLowerCase();
-        this.descMenus = String(this.resB[i].descripcionMenues).toLocaleLowerCase();
-        if((this.nombre.search(this.textoBusqueda) != -1) || ( this.descMenus.search(this.textoBusqueda) != -1 ) ){
-          this.restBusequeda.push(this.resB[i]);
-          this.busqueda = true;
+    
+    for(let i in this.resB){
+      this.nombre = String(this.resB[i].nombreRestaurante).toLocaleLowerCase();
+      this.descMenus = String(this.resB[i].descripcionMenues).toLocaleLowerCase();
+      if((this.nombre.search(this.textoBusqueda) != -1) || ( this.descMenus.search(this.textoBusqueda) != -1 ) ){
+        this.restBusequeda.push(this.resB[i]);
+        this.busqueda = true;
 
-        }  
-      }
-      if(this.busqueda){
+      }  
+    }
+    if(this.busqueda){
       this.restaurantess = of(this.restBusequeda);
     }else{
       this.restaurantess = of(this.resFiltro);
     }
 
      this.restaurantes = this.restaurantess;
+  }
+
+  cargarRestaurantesFavoritos() {
+    this.email = this.tokenService.getUsername();    
+    this.clienteService.restFavoritos(this.email).subscribe(
+      data => {       
+        this.resF = data;
+      },
+      err => {
+        console.log(err);
+      }
+    );
+  }
+
+  cargarRestaurantesConPromo() {
+    this.clienteService.getRestConPromos().subscribe(
+      data => {
+        this.resP = data;
+    },
+      err => {
+        console.log(err);
+      }
+    );
   }
 
 }

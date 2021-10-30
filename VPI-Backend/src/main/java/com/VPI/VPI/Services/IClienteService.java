@@ -34,6 +34,7 @@ public interface IClienteService {
     Integer obtenerCalificacionRestaurante(CalificacionDto calificacionDto);
     void eliminarMiCuenta(String idCliente);
     void quitarFavorito(String idCliente, String idRestaurante);
+    List<RestauranteDto> restaurantesFavoritos(String idCliente);
 
 
 

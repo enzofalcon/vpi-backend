@@ -171,6 +171,11 @@ public class ClienteController {
         return new ResponseEntity(HttpStatus.OK);
     }
 
+    @GetMapping("restFavoritos/{idCliente}")
+    public List<RestauranteDto> restFavoritos(@PathVariable("idCliente") String idCliente) {
+        return clienteService.restaurantesFavoritos(idCliente);
+    }
+
 
 
 

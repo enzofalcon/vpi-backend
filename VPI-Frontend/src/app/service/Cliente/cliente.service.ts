@@ -122,4 +122,8 @@ public quitarFavorito(favorito: Favorito): Observable<Favorito>{
   return this.httpClient.post<Favorito>(this.Base + 'cliente/quitarFavoritoCliente', favorito);
 }
 
+public restFavoritos(idCliente: string): Observable<Restaurante[]> {
+  return this.httpClient.get<Restaurante[]>(  `${this.Base}cliente/restFavoritos/${idCliente}`);
+}
+
 }

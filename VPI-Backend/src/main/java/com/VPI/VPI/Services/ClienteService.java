@@ -494,5 +494,11 @@ public class ClienteService implements IClienteService {
         }
     }
 
+    @Override
+    public List<RestauranteDto> restaurantesFavoritos(String idCliente) {
+        List<RestauranteDto> dtos = mapToDto(restauranteRepository.restaurantesFavoritos(idCliente));
+        return dtos;
+    }
+
 
 }
