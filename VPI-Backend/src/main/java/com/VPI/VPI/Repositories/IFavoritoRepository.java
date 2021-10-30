@@ -1,6 +1,5 @@
 package com.VPI.VPI.Repositories;
 
-import com.VPI.VPI.Entities.CalificacionEntity;
 import com.VPI.VPI.Entities.FavoritoEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -21,5 +20,6 @@ public interface IFavoritoRepository extends JpaRepository<FavoritoEntity, Integ
     @Modifying
     @Query("delete from FavoritoEntity f where  f.restaurante_id = :restaurante")
     void borrarFavoritosHaciaRestaurante(@Param("restaurante")String restaurante);
+
 
 }

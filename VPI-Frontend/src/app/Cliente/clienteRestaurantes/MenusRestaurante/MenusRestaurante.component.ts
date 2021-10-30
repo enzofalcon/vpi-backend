@@ -510,6 +510,26 @@ agregarFavorito(){
       this.menus = this.menusCat;
     }
   }
+
+  quitarFavorito(){
+    this.cargarDatosRest();
+    this.idCliente = this.tokenService.getUsername();
+    this.favorito = new Favorito(this.idCliente, this.restaurante.email)      
+      this.clienteService.quitarFavorito(this.favorito).subscribe(
+        data=> {
+          this.toastr.success('Favorito eliminado con exito', '',{
+            timeOut: 3000, positionClass: 'toast-top-center'
+          });
+          this.isFavorito = true;
+          },
+          err=>{
+            this.toastr.error( 'error', '',{
+              timeOut: 3000, positionClass: 'toast-top-center',
+            });
+           console.log(err);
+          }
+        );
+      }
       
 }
 

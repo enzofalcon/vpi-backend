@@ -165,6 +165,13 @@ public class ClienteController {
 
     }
 
+    @PostMapping("/quitarFavoritoCliente")
+    public ResponseEntity<?> quitarFavoritoCliente (@RequestBody FavoritoDto favoritoDto){
+        clienteService.quitarFavorito(favoritoDto.getIdCliente(),favoritoDto.getIdRestaurante());
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
+
 
 
 

@@ -484,6 +484,15 @@ public class ClienteService implements IClienteService {
 
     }
 
+    @Override
+    public void quitarFavorito(String idCliente, String idRestaurante) {
+        List<FavoritoEntity> favoritos = new ArrayList<>();
+        favoritos = favoritoRepository.obtenerFavoritoCliente(idCliente, idRestaurante);
+
+        for(FavoritoEntity f: favoritos){
+            favoritoRepository.delete(f);
+        }
+    }
 
 
 }
