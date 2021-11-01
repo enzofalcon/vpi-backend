@@ -95,9 +95,9 @@ public class RestauranteController{
         return restauranteService.isAbierto(idRestaurante);
     }
 
-    @GetMapping("/getAllReclamos")
-    public List<ReclamoDto> getAllReclamos(String idRestaurante) {
-        return restauranteService.listarAllReclamos(idRestaurante);
+    @PostMapping("/getAllReclamos")
+    public List<ReclamoDto> getAllReclamos(@RequestBody ReclamosFiltroDto dto) {
+        return restauranteService.reclamosConFiltro(dto);
     }
 
     @GetMapping("/getPedidosSinPendientes")

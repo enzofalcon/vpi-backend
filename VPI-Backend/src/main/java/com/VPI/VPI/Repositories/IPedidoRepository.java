@@ -26,7 +26,8 @@ public interface IPedidoRepository extends JpaRepository<PedidoEntity, Integer> 
    @Query("select sum(p.tiempoE) FROM PedidoEntity p JOIN RestauranteEntity r on p.restaurante=r.email where r.email=:restaurante")
    Integer tiempoDeEntregaTotal(@Param("restaurante")String restaurante);
 
-   List<PedidoEntity> findByRestauranteAndFechaLessThanEqualAndFechaGreaterThanEqual(RestauranteEntity restaurante, Date fechaHasta, Date fechaDesde);
+   List<PedidoEntity> findByRestauranteAndEstadoAndFechaLessThanEqualAndFechaGreaterThanEqualAndPagoAcreditadoTrue(RestauranteEntity restaurante, PedidoEntity.EstadoPedido estado, Date fechaHasta, Date fechaDesde);
+   List<PedidoEntity> findByRestauranteAndEstadoAndPagoAcreditadoTrue(RestauranteEntity restaurante, PedidoEntity.EstadoPedido estado);
 
 
 

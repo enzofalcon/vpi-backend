@@ -18,6 +18,7 @@ import { QuitarAgregadoDto } from '../../models/Restaurante/QuitarAgregadoDto';
 import { MenuCategoria } from '../../models/Cliente/MenuCategoria';
 import { BalanceDto } from '../../models/Restaurante/BalanceDto';
 import { PedidoConReclamos } from '../../models/Pedido/PedidoConReclamos';
+import { ReclamoFiltro } from '../../models/Reclamo/ReclamoFiltro';
 
 
 @Injectable({
@@ -53,8 +54,8 @@ constructor( private httpClient:HttpClient) { }
     return this.httpClient.post<AbrirCerrar>(this.Base + 'restaurante/abrirCerrar/', abierto);
   }
   
-  public getReclamos(idRestaurante: string): Observable<Reclamo[]> {
-    return this.httpClient.get<Reclamo[]>( `${this.Base+'restaurante/getAllReclamos?idRestaurante='}${idRestaurante}`);
+  public getReclamos(dto: ReclamoFiltro): Observable<Reclamo[]> {
+    return this.httpClient.post<Reclamo[]>(this.Base + 'restaurante/getAllReclamos/', dto);
   }
   
   public aceptarReclamo(reclamo: AceptaReclamo): Observable<AceptaReclamo> {

@@ -21,8 +21,8 @@ export class ObtenerBalanceComponent implements OnInit {
     ) {
     
 }
-  fecha1: Date;
-  fecha2: Date;  
+  fecha1: Date = null;
+  fecha2: Date = null;  
   opcionSeleccionada: string;
   opcion: string = '';
   fechaSelec1: Date;
@@ -31,15 +31,19 @@ export class ObtenerBalanceComponent implements OnInit {
   dto: BalanceDto;
   pedidos: PedidoConReclamos[] = [];
   email: string;
-  tipoDeVenta: string = '';
+  tipoDeVenta: string = "";
   
 
   minDate = new Date(2021, 9, 1);
   maxDate = new Date(2022,0,1);
   //startDate = new Date(2021, 10, 11);
+  ready: boolean = false;
 
   ngOnInit() {
     this.opcionSeleccionada = "0" 
+    this.tipoDeVenta = "Todo";
+    this.cargarBalance();
+
     
   }
 
@@ -65,10 +69,10 @@ export class ObtenerBalanceComponent implements OnInit {
   cargarBalance() {
     this.email = this.tokenService.getUsername();
     this.dto = new BalanceDto(this.email,this.tipoDeVenta,this.fecha1,this.fecha2)
-
     this.restauranteService.getBalance(this.dto).subscribe(
       data => {
         this.pedidos = data;
+        this.ready = true;
         
       },
       err => {

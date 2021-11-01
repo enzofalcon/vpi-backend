@@ -427,12 +427,20 @@ public class RestauranteService implements IRestauranteService {
     }
 
     @Override
-    public List<ReclamoDto> listarAllReclamos(String idRestaurante) {
+    public List<ReclamoDto> reclamosConFiltro(ReclamosFiltroDto dto ) {
         List<ReclamoDto> reclamoDtos = new ArrayList<>();
-        Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(idRestaurante);
+        Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(dto.getIdRestaurante());
         RestauranteEntity restaurante = restauranteOpt.get();
 
-        reclamoDtos = mapReclamoToDtos(reclamoRepository.listReclamos(restaurante, ReclamoEntity.EstadoReclamo.Pendiente));
+        if(dto.getFiltro().equals("Todos")){
+            reclamoDtos = mapReclamoToDtos(reclamoRepository.listReclamosSinFiltro(restaurante));
+
+        }
+        else {
+
+            ReclamoEntity.EstadoReclamo estado = ReclamoEntity.EstadoReclamo.valueOf(dto.getFiltro());
+            reclamoDtos = mapReclamoToDtos(reclamoRepository.listReclamos(restaurante, estado));
+        }
         return reclamoDtos;
     }
 
@@ -754,25 +762,22 @@ public class RestauranteService implements IRestauranteService {
 
     @Override
     public List<PedidoDto> balance(BalanceDto dto) {
-        Calendar c = Calendar.getInstance();
-        //c.setTime(dto.getFechaDesde());
-        //c.add(Calendar.DATE, 1);
-        //dto.setFechaDesde(c.getTime());
-       // Date fDesde = (Date) dto.getFechaDesde();
-
-        Calendar d = Calendar.getInstance();
-        d.setTime(dto.getFechaHasta());
-        d.add(Calendar.DATE, 1);
-        dto.setFechaHasta(d.getTime());
-      //  Date fHasta = (Date) dto.getFechaHasta();
-
         Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(dto.getIdRestaurante());
         RestauranteEntity restaurante = restauranteOpt.get();
 
+        List<PedidoEntity> menuEntities = new ArrayList<>();
+        if(dto.getTipoDeVenta().equals("Todo")){
+            menuEntities = pedidoRepository.findByRestauranteAndEstadoAndPagoAcreditadoTrue(restaurante, PedidoEntity.EstadoPedido.Confirmado);
+        }
+        else {
+            Calendar d = Calendar.getInstance();
+            d.setTime(dto.getFechaHasta());
+            d.add(Calendar.DATE, 1);
+            dto.setFechaHasta(d.getTime());
 
-        List<PedidoEntity> menuEntities = pedidoRepository.findByRestauranteAndFechaLessThanEqualAndFechaGreaterThanEqual(restaurante, dto.getFechaHasta(), dto.getFechaDesde() );
+            menuEntities = pedidoRepository.findByRestauranteAndEstadoAndFechaLessThanEqualAndFechaGreaterThanEqualAndPagoAcreditadoTrue(restaurante, PedidoEntity.EstadoPedido.Confirmado, dto.getFechaHasta(), dto.getFechaDesde());
+        }
         return mapPedidoDetalleToDtos(menuEntities);
-
     }
 
 }
