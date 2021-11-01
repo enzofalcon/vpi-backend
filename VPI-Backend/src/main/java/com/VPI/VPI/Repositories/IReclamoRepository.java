@@ -32,6 +32,8 @@ public interface IReclamoRepository extends JpaRepository<ReclamoEntity, Integer
 
     @Query("select r FROM ReclamoEntity r JOIN PedidoEntity p on r.pedido=p.idPedido where p.restaurante=:restaurante")
     List<ReclamoEntity> listReclamosSinFiltro(@Param("restaurante") RestauranteEntity restaurante);
+
+    List<ReclamoEntity> findByPedido(PedidoEntity p);
 }
 
 

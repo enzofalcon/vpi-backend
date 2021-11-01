@@ -60,28 +60,31 @@
                             <th>Estado</th>
 
                             <th>Fecha</th>
-                            <th>Costo</th>
                             <th>Pago</th>
+                            <th>Venta</th>
+                            <th>Devolucion</th>
                             <th></th>
                         </tr>
                     </thead>
-                    <tbody *ngFor="let pedido of pedidos">
+                    <tbody *ngFor="let pedido of pedidos; let i=index">
                         <tr>
                             <td>{{pedido.idPedido}}</td>
                             <td>{{pedido.estado}}</td>
                             <td>{{pedido.fecha}}</td>
-                            <td>${{pedido.precioTotal}}</td>
+
                             <td *ngIf="pedido.pagoAcreditado"> Acreditado </td>
                             <td *ngIf="!pedido.pagoAcreditado"> Pendiente </td>
+                            <td>${{pedido.precioTotal}}</td>
+                            <td *ngIf="pedido.reclamos[0].estado === 'Reembolsado'"> ${{pedido.precioTotal}} </td>
+
                             <td>
 
                             </td>
                         </tr>
-
-
-
                     </tbody>
                 </table>
+
+
 
                 <canvas id="myChart" width="400" height="400"></canvas>
 

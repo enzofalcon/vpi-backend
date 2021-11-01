@@ -110,6 +110,49 @@ public class RestauranteService implements IRestauranteService {
         return altaPedidoDtos;
     }
 
+    private List<PedidoDto> mapPedidoConReclamoToDtosManual(List<PedidoEntity> pedidoEntities)  {
+        List<PedidoDto> pedidoDtos = new ArrayList<>();
+
+        for (PedidoEntity p: pedidoEntities) {
+            PedidoDto pedidoDto = new PedidoDto();
+            pedidoDto.setIdPedido(p.getIdPedido());
+            pedidoDto.setCliente(p.getCliente().getEmail());
+            pedidoDto.setRestaurante(p.getRestaurante().getNombreRestaurante());
+            pedidoDto.setComentario(p.getComentario());
+            pedidoDto.setPagoAcreditado(p.getPagoAcreditado());
+            pedidoDto.setPagoOnline(p.getPagoOnline());
+            pedidoDto.setPrecioTotal(p.getPrecioTotal());
+            pedidoDto.setEstado(p.getEstado());
+            pedidoDto.setFecha(p.getFecha());
+
+            List<ItemEntity> items = itemRepository.findByPedido(p);
+            List<AltaItemDto> itemDtos = new ArrayList<>();
+            for (int i=0;i<items.size();i++) {
+                AltaItemDto itemDto = new AltaItemDto();
+
+                itemDto.setNombre(items.get(i).getNombre());
+                itemDto.setCantidad(items.get(i).getCantidad());
+                itemDto.setPrecio(items.get(i).getPrecio());
+                itemDtos.add(itemDto);
+            }
+            pedidoDto.setItems(itemDtos);
+
+            List<ReclamoEntity> reclamos = reclamoRepository.findByPedido(p);
+            List<ReclamoDto> reclamoDtos = new ArrayList<>();
+            for (int i=0;i<reclamos.size();i++) {
+                ReclamoDto reclamoDto = new ReclamoDto();
+
+                reclamoDto.setIdReclamo(reclamos.get(i).getIdReclamo());
+                reclamoDto.setEstado(String.valueOf(reclamos.get(i).getEstado()));
+                reclamoDtos.add(reclamoDto);
+            }
+            pedidoDto.setReclamos(reclamoDtos);
+
+            pedidoDtos.add(pedidoDto);
+        }
+        return pedidoDtos;
+    }
+
     private List<AltaAgregadoDto> mapAgregadoToDtos(List<AgregadoEntity> agregadoEntities)  {
         List<AltaAgregadoDto> agregadoDtos = Arrays.asList(modelMapper.map(agregadoEntities, AltaAgregadoDto[].class));
         return agregadoDtos;
@@ -777,7 +820,7 @@ public class RestauranteService implements IRestauranteService {
 
             menuEntities = pedidoRepository.findByRestauranteAndEstadoAndFechaLessThanEqualAndFechaGreaterThanEqualAndPagoAcreditadoTrue(restaurante, PedidoEntity.EstadoPedido.Confirmado, dto.getFechaHasta(), dto.getFechaDesde());
         }
-        return mapPedidoDetalleToDtos(menuEntities);
+        return mapPedidoConReclamoToDtosManual(menuEntities);
     }
 
 }
