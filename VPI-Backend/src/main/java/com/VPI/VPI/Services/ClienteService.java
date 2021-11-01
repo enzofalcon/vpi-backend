@@ -500,5 +500,11 @@ public class ClienteService implements IClienteService {
         return dtos;
     }
 
+    @Override
+    public List<RestauranteDto> buscarRestaurantesAbiertos(String busqueda) {
+        List<RestauranteDto> restauranteDtos = mapToDto(restauranteRepository.findByConfirmadoTrueAndAbiertoTrueAndBloqueadoFalseAndEmailIgnoreCaseContainingOrConfirmadoTrueAndAbiertoTrueAndBloqueadoFalseAndNombreRestauranteIgnoreCaseContainingOrConfirmadoTrueAndAbiertoTrueAndBloqueadoFalseAndCelularIgnoreCaseContaining(busqueda,busqueda,busqueda));
+        return restauranteDtos;
+    }
+
 
 }

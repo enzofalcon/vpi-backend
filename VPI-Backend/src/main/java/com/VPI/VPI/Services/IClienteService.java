@@ -4,6 +4,7 @@ import com.VPI.VPI.Dtos.*;
 import com.VPI.VPI.Entities.ClienteEntity;
 import com.VPI.VPI.Entities.PedidoEntity;
 import com.VPI.VPI.Entities.ReclamoEntity;
+import com.VPI.VPI.Entities.RestauranteEntity;
 
 import java.util.List;
 
@@ -35,6 +36,7 @@ public interface IClienteService {
     void eliminarMiCuenta(String idCliente);
     void quitarFavorito(String idCliente, String idRestaurante);
     List<RestauranteDto> restaurantesFavoritos(String idCliente);
+    List<RestauranteDto> buscarRestaurantesAbiertos(String busqueda);
 
 
 

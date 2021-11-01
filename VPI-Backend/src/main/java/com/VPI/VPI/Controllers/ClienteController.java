@@ -177,6 +177,11 @@ public class ClienteController {
     }
 
 
+    @GetMapping("buscarRestaurantesAbiertos/{busqueda}")
+    public List<RestauranteDto> buscarRestaurantesAbiertos(@PathVariable("busqueda") String busqueda) {
+        return clienteService.buscarRestaurantesAbiertos(busqueda);
+    }
+
 
 
 

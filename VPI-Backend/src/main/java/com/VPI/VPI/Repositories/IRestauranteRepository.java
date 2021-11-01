@@ -23,6 +23,7 @@ public interface IRestauranteRepository extends JpaRepository<RestauranteEntity,
    List<RestauranteEntity> findByBloqueadoTrueAndEmailIgnoreCaseContainingOrBloqueadoTrueAndNombreRestauranteIgnoreCaseContainingOrBloqueadoTrueAndCelularIgnoreCaseContaining(String busqueda,String busqueda2,String busqueda3);
    List<RestauranteEntity> findByBloqueadoFalseAndEmailIgnoreCaseContainingOrBloqueadoFalseAndNombreRestauranteIgnoreCaseContainingOrBloqueadoFalseAndCelularIgnoreCaseContaining(String busqueda,String busqueda2,String busqueda3);
 
+   List<RestauranteEntity> findByConfirmadoTrueAndAbiertoTrueAndBloqueadoFalseAndEmailIgnoreCaseContainingOrConfirmadoTrueAndAbiertoTrueAndBloqueadoFalseAndNombreRestauranteIgnoreCaseContainingOrConfirmadoTrueAndAbiertoTrueAndBloqueadoFalseAndCelularIgnoreCaseContaining(String busqueda,String busqueda2,String busqueda3);
    @Query("select c from CalificacionEntity c where c.isCliente=true and   c.restaurante_id = :restaurante")
    List<CalificacionEntity> obtenerMisCalificaciones(@Param("restaurante")String restaurante);
 
