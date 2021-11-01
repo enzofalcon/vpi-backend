@@ -105,4 +105,15 @@ public class AdministradorController {
         return restauranteService.restaurantesMasVentas();
     }
 
+    @GetMapping("/getDatosRestaurante")
+    public RestauranteDto getDatosRestaurante(String nombreRestaurante) {
+        return clienteService.getDatosRestaurante(nombreRestaurante);
+    }
+
+    @GetMapping("/getMenusRestaurante")
+    public List<MenuDto> getMenusRestaurante(String nombreRestaurante) {
+
+        return clienteService.getMenusResturante(nombreRestaurante);
+    }
+
 }

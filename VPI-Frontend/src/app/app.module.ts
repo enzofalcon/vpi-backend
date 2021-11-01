@@ -38,9 +38,10 @@ import { ClienteMisDireccionesComponent } from './Cliente/clienteMisDirecciones/
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { ClienteMiPerfilComponent } from './Cliente/cliente-mi-perfil/cliente-mi-perfil.component';
 import {MatFormFieldModule,MatInputModule } from  '@angular/material';
-import {MatNativeDateModule} from '@angular/material/core';
+import {MatNativeDateModule, MAT_DATE_FORMATS} from '@angular/material/core';
 import {MatButtonModule} from '@angular/material/button';
 import {MatSelectModule} from '@angular/material/select';
+import { MomentDateModule } from '@angular/material-moment-adapter';
 
 
 
@@ -93,9 +94,24 @@ import {MatSelectModule} from '@angular/material/select';
     MatNativeDateModule,
     MatInputModule,
     MatButtonModule,
-    MatSelectModule
+    MatSelectModule,
+    //MomentDateModule
   ],
-  providers: [ interceptorProvider],
+  providers: [ interceptorProvider,
+    /*{
+      provide: MAT_DATE_FORMATS,
+      useValue: {
+        parse: {
+          dateInput: ['l', 'LL'],
+        },
+        display: {
+          dateInput: 'L',
+          monthYearLabel: 'MMM YYYY',
+          dateA11yLabel: 'LL',
+          monthYearA11yLabel: 'MMMM YYYY',
+        },
+      },
+    },*/],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

@@ -1,6 +1,7 @@
 package com.VPI.VPI.Dtos;
 
 import com.VPI.VPI.Entities.ReclamoEntity;
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 import java.util.Date;
 
@@ -11,6 +12,7 @@ public class ReclamoDto {
     private String estado;
     private ReclamoEntity.TipoReclamo tipo;
     private String comentario;
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm")
     private Date fecha;
 
 

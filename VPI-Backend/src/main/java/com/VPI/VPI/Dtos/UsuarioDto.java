@@ -1,5 +1,7 @@
 package com.VPI.VPI.Dtos;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 import java.util.Date;
 
 public class UsuarioDto {
@@ -9,6 +11,7 @@ public class UsuarioDto {
     private String direccion;
     private String celular;
     private Boolean bloqueado;
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm")
     private Date fechaCreacion;
     private Double calificacionGlobal;
 

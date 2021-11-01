@@ -6,62 +6,56 @@
             <h3>Selecciona un período de tiempo para obtener</h3>
 
             <div>
-                
-                <mat-form-field >
-                    <input matInput [matDatepicker]="picker" placeholder="Fecha desde">
-                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-                    <mat-datepicker #picker></mat-datepicker>
+
+                <mat-form-field>
+                    <input [(ngModel)]="fechaSelec1" #minmaxInput matInput [min]="minDate" [max]="maxDate" [matDatepicker]="disabletext" placeholder="desde" disabled>
+                    <mat-datepicker-toggle matSuffix [for]="disabletext">
+                    </mat-datepicker-toggle>
+                    <mat-datepicker #disabletext disabled="false">
+                    </mat-datepicker>
                 </mat-form-field>
-                
+
                 <mat-form-field class="fecha">
-                    <input matInput [matDatepicker]="picker2" placeholder="hasta">
-                    <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
-                    <mat-datepicker #picker2></mat-datepicker>
+                    <input [(ngModel)]="fechaSelec2" #minmaxInput2 matInput [min]="minDate" [max]="maxDate" [matDatepicker]="disabletext2" placeholder="hasta" disabled>
+                    <mat-datepicker-toggle matSuffix [for]="disabletext2">
+                    </mat-datepicker-toggle>
+                    <mat-datepicker #disabletext2 disabled="false">
+                    </mat-datepicker>
                 </mat-form-field>
 
-                <button mat-raised-button color="warn" class="button" >Buscar</button>
-            </div>
-            
 
-            
+                <button mat-raised-button color="warn" (click)="buscar()" class="button">Buscar</button>
+            </div>
+
+
+
             <div class="title div-s">
                 <span>Balance de Ventas</span>
             </div>
-            
+
         </div>
 
-            
-        <div id="div_balance" class="redondo col-md-10 bg-white">
-            <mat-form-field class="filtro1">
-                <mat-label>Tipo de venta</mat-label>
-                <mat-select>
-                  <mat-option  [value]="Todo">
-                    Todo
-                  </mat-option>
-                  <mat-option  [value]="Efectivo">
-                    Efectivo
-                  </mat-option>
-                  <mat-option  [value]="PayPal">
-                    PayPal
-                  </mat-option>
-                </mat-select>
-            </mat-form-field>
 
-            <mat-form-field class="filtro2">
-                <mat-label>Ver</mat-label>
-                <mat-select>
-                  <mat-option   [value]="1">
-                    Total
-                  </mat-option>
-                  <mat-option  [value]="2">
-                    Por pedido
-                  </mat-option>
-                </mat-select>
-            </mat-form-field>
+        <div id="div_balance" class="redondo col-md-10 bg-white">
+
+
+            <select class="filtro1" aria-label="Default select example" [(ngModel)]="opcionSeleccionada" (change)="seleccionarOpcion()">
+                  <option value="0">Tipo de Venta</option>
+                  <option value="Todo">Todo</option>
+                  <option value="Efectivo">Efectivo</option>
+                  <option value="PayPal">PayPal</option>         
+              </select>
+            <select class="filtro2" aria-label="Default select example" [(ngModel)]="opcionSeleccionada" (change)="seleccionarOpcion()">
+                <option value="0">Ver</option>
+                <option value="Total">Total</option>
+                <option value="Por pedido">Por pedido</option>
+                </select>
+
+
             <div>
-                
+
                 <canvas id="myChart" width="400" height="400"></canvas>
-                
+
             </div>
         </div>
     </div>

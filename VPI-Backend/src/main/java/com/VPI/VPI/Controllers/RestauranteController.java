@@ -256,4 +256,10 @@ public class RestauranteController{
         return restauranteService.menuCatagorias(dto.getIdRestaurante(), dto.getCategoria());
     }
 
+    @PostMapping("balance")
+    public List<PedidoDto> balance(@RequestBody BalanceDto dto) {
+
+        return restauranteService.balance(dto);
+    }
+
 }

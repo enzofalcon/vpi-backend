@@ -1,4 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { DateAdapter } from '@angular/material';
+import { RestauranteService } from '../../service/Restaurante/restaurante.service';
+import { BalanceDto } from '../../models/Restaurante/BalanceDto';
+import { PedidoConReclamos } from '../../models/Pedido/PedidoConReclamos';
+import { Email } from '../../models/usuario/email';
+import { ToastrService } from 'ngx-toastr';
+import { TokenService } from '../../service/token.service';
 
 @Component({
   selector: 'app-obtenerBalance',
@@ -8,10 +15,68 @@ import { Component, OnInit } from '@angular/core';
 export class ObtenerBalanceComponent implements OnInit {
 
   ver: number = 1
-  constructor() { }
+  constructor(
+    private restauranteService: RestauranteService,
+    private tokenService : TokenService,
+    ) {
+    
+}
+  fecha1: Date;
+  fecha2: Date;  
+  opcionSeleccionada: string;
+  opcion: string = '';
+  fechaSelec1: Date;
+  fechaSelec2: Date;
+
+  dto: BalanceDto;
+  pedidos: PedidoConReclamos[] = [];
+  email: string;
+  tipoDeVenta: string = '';
+  
+
+  minDate = new Date(2021, 9, 1);
+  maxDate = new Date(2022,0,1);
+  //startDate = new Date(2021, 10, 11);
 
   ngOnInit() {
+    this.opcionSeleccionada = "0" 
     
   }
+
+  buscar(){
+    this.fecha1 = this.fechaSelec1;
+    this.fecha2 = this.fechaSelec2;
+    this.cargarBalance();
+
+  }
+
+  seleccionarOpcion() {
+    this.opcion = this.opcionSeleccionada;
+    if(this.opcion !== "0"){
+      if(this.opcion === "Todas" ){
+       //this.cargarMenus();
+      }
+      else{
+       // this.cargarMenusCat();   
+      }
+    }
+  }
+
+  cargarBalance() {
+    this.email = this.tokenService.getUsername();
+    this.dto = new BalanceDto(this.email,this.tipoDeVenta,this.fecha1,this.fecha2)
+
+    this.restauranteService.getBalance(this.dto).subscribe(
+      data => {
+        this.pedidos = data;
+        
+      },
+      err => {
+        console.log(err);
+      }
+    );
+  }
+
+  
 
 }

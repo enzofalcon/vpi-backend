@@ -61,5 +61,6 @@ public interface IRestauranteService {
     List<RestauranteDto> restConPromo();
     List<MenuDto> menuCatagorias(String idRestaurante, String categoria);
 
+    List<PedidoDto> balance(BalanceDto dto);
 
 }

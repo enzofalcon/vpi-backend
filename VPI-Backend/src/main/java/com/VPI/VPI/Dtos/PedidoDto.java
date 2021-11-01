@@ -1,6 +1,7 @@
 package com.VPI.VPI.Dtos;
 
 import com.VPI.VPI.Entities.PedidoEntity;
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 import java.util.Date;
 import java.util.List;
@@ -26,9 +27,11 @@ public class PedidoDto {
     private List<AltaItemDto> items;
     private PedidoEntity.EstadoPedido estado;
     private String comentarioEstado;
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm")
     private Date fecha;
     private Integer tiempoE;
     private String direccion;
+    private List<ReclamoDto> reclamos;
 
     public String getCliente() {
         return cliente;
@@ -124,5 +127,13 @@ public class PedidoDto {
 
     public void setDireccion(String direccion) {
         this.direccion = direccion;
+    }
+
+    public List<ReclamoDto> getReclamos() {
+        return reclamos;
+    }
+
+    public void setReclamos(List<ReclamoDto> reclamos) {
+        this.reclamos = reclamos;
     }
 }

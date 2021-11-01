@@ -16,6 +16,8 @@ import { Calificacion } from 'src/app/models/Cliente/Calificacion';
 import { RestMenu } from '../../models/Restaurante/RestMenu';
 import { QuitarAgregadoDto } from '../../models/Restaurante/QuitarAgregadoDto';
 import { MenuCategoria } from '../../models/Cliente/MenuCategoria';
+import { BalanceDto } from '../../models/Restaurante/BalanceDto';
+import { PedidoConReclamos } from '../../models/Pedido/PedidoConReclamos';
 
 
 @Injectable({
@@ -129,8 +131,12 @@ constructor( private httpClient:HttpClient) { }
   public quitarAgregadoMenu(dto: QuitarAgregadoDto): Observable<any> {
     return this.httpClient.post<any>(this.Base + 'restaurante/quitarAgregado', dto);
   }
+
+  public getBalance(dto: BalanceDto): Observable<PedidoConReclamos[]> {
+    return this.httpClient.post<PedidoConReclamos[]>(this.Base + 'restaurante/balance', dto);
+  }
   
- 
+  
 
 
 }

@@ -38,8 +38,6 @@ public interface IRestauranteRepository extends JpaRepository<RestauranteEntity,
 
 
 
-
-
 }
 
 

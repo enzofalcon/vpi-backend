@@ -751,4 +751,27 @@ public class RestauranteService implements IRestauranteService {
         return mapMenuToDtos(menuEntities);
     }
 
+    @Override
+    public List<PedidoDto> balance(BalanceDto dto) {
+        Calendar c = Calendar.getInstance();
+        //c.setTime(dto.getFechaDesde());
+        //c.add(Calendar.DATE, 1);
+        //dto.setFechaDesde(c.getTime());
+       // Date fDesde = (Date) dto.getFechaDesde();
+
+        Calendar d = Calendar.getInstance();
+        d.setTime(dto.getFechaHasta());
+        d.add(Calendar.DATE, 1);
+        dto.setFechaHasta(d.getTime());
+      //  Date fHasta = (Date) dto.getFechaHasta();
+
+        Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(dto.getIdRestaurante());
+        RestauranteEntity restaurante = restauranteOpt.get();
+
+
+        List<PedidoEntity> menuEntities = pedidoRepository.findByRestauranteAndFechaLessThanEqualAndFechaGreaterThanEqual(restaurante, dto.getFechaHasta(), dto.getFechaDesde() );
+        return mapPedidoDetalleToDtos(menuEntities);
+
+    }
+
 }
