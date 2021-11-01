@@ -55,15 +55,10 @@ export class ObtenerBalanceComponent implements OnInit {
   }
 
   seleccionarOpcion() {
-    this.opcion = this.opcionSeleccionada;
-    if(this.opcion !== "0"){
-      if(this.opcion === "Todas" ){
-       //this.cargarMenus();
-      }
-      else{
-       // this.cargarMenusCat();   
-      }
+    if(this.opcionSeleccionada !== '0'){
+    this.tipoDeVenta = this.opcionSeleccionada;
     }
+    this.cargarBalance(); 
   }
 
   cargarBalance() {

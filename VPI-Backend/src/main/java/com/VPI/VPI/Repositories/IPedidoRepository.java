@@ -28,6 +28,8 @@ public interface IPedidoRepository extends JpaRepository<PedidoEntity, Integer> 
 
    List<PedidoEntity> findByRestauranteAndEstadoAndFechaLessThanEqualAndFechaGreaterThanEqualAndPagoAcreditadoTrue(RestauranteEntity restaurante, PedidoEntity.EstadoPedido estado, Date fechaHasta, Date fechaDesde);
    List<PedidoEntity> findByRestauranteAndEstadoAndPagoAcreditadoTrue(RestauranteEntity restaurante, PedidoEntity.EstadoPedido estado);
+   List<PedidoEntity> findByRestauranteAndEstadoAndPagoAcreditadoTrueAndPagoOnline(RestauranteEntity restaurante, PedidoEntity.EstadoPedido estado, Boolean pagoOnline);
+   List<PedidoEntity> findByRestauranteAndEstadoAndFechaLessThanEqualAndFechaGreaterThanEqualAndPagoAcreditadoTrueAndPagoOnline(RestauranteEntity restaurante, PedidoEntity.EstadoPedido estado, Date fechaHasta, Date fechaDesde, Boolean pagoOnline);
 
 
 

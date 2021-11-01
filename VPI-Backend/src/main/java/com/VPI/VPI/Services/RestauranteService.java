@@ -808,9 +808,21 @@ public class RestauranteService implements IRestauranteService {
         Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(dto.getIdRestaurante());
         RestauranteEntity restaurante = restauranteOpt.get();
 
+        Boolean pagoOnline;
         List<PedidoEntity> menuEntities = new ArrayList<>();
-        if(dto.getTipoDeVenta().equals("Todo")){
-            menuEntities = pedidoRepository.findByRestauranteAndEstadoAndPagoAcreditadoTrue(restaurante, PedidoEntity.EstadoPedido.Confirmado);
+        if((dto.getFechaDesde()== null || dto.getFechaHasta() == null ) ) {
+            if (dto.getTipoDeVenta().equals("Todo")) {
+                menuEntities = pedidoRepository.findByRestauranteAndEstadoAndPagoAcreditadoTrue(restaurante, PedidoEntity.EstadoPedido.Confirmado);
+            }
+
+            if (dto.getTipoDeVenta().equals("Efectivo")){
+                 pagoOnline = false;
+                 menuEntities = pedidoRepository.findByRestauranteAndEstadoAndPagoAcreditadoTrueAndPagoOnline(restaurante, PedidoEntity.EstadoPedido.Confirmado, pagoOnline);
+            }
+            if (dto.getTipoDeVenta().equals("PayPal")){
+                pagoOnline = true;
+                menuEntities = pedidoRepository.findByRestauranteAndEstadoAndPagoAcreditadoTrueAndPagoOnline(restaurante, PedidoEntity.EstadoPedido.Confirmado, pagoOnline);
+            }
         }
         else {
             Calendar d = Calendar.getInstance();
@@ -818,7 +830,20 @@ public class RestauranteService implements IRestauranteService {
             d.add(Calendar.DATE, 1);
             dto.setFechaHasta(d.getTime());
 
-            menuEntities = pedidoRepository.findByRestauranteAndEstadoAndFechaLessThanEqualAndFechaGreaterThanEqualAndPagoAcreditadoTrue(restaurante, PedidoEntity.EstadoPedido.Confirmado, dto.getFechaHasta(), dto.getFechaDesde());
+            if (dto.getTipoDeVenta().equals("Todo")) {
+                menuEntities = pedidoRepository.findByRestauranteAndEstadoAndFechaLessThanEqualAndFechaGreaterThanEqualAndPagoAcreditadoTrue(restaurante, PedidoEntity.EstadoPedido.Confirmado, dto.getFechaHasta(), dto.getFechaDesde());
+            }
+
+            if (dto.getTipoDeVenta().equals("Efectivo")){
+                pagoOnline = false;
+                menuEntities = pedidoRepository.findByRestauranteAndEstadoAndFechaLessThanEqualAndFechaGreaterThanEqualAndPagoAcreditadoTrueAndPagoOnline(restaurante, PedidoEntity.EstadoPedido.Confirmado, dto.getFechaHasta(), dto.getFechaDesde(),pagoOnline);
+            }
+
+            if (dto.getTipoDeVenta().equals("PayPal")){
+                pagoOnline = true;
+                menuEntities = pedidoRepository.findByRestauranteAndEstadoAndFechaLessThanEqualAndFechaGreaterThanEqualAndPagoAcreditadoTrueAndPagoOnline(restaurante, PedidoEntity.EstadoPedido.Confirmado, dto.getFechaHasta(), dto.getFechaDesde(),pagoOnline);
+            }
+
         }
         return mapPedidoConReclamoToDtosManual(menuEntities);
     }

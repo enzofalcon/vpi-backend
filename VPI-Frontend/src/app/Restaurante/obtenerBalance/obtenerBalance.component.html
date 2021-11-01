@@ -71,7 +71,6 @@
                             <td>{{pedido.idPedido}}</td>
                             <td>{{pedido.estado}}</td>
                             <td>{{pedido.fecha}}</td>
-
                             <td *ngIf="pedido.pagoAcreditado"> Acreditado </td>
                             <td *ngIf="!pedido.pagoAcreditado"> Pendiente </td>
                             <td>${{pedido.precioTotal}}</td>

@@ -34,6 +34,9 @@ public interface IReclamoRepository extends JpaRepository<ReclamoEntity, Integer
     List<ReclamoEntity> listReclamosSinFiltro(@Param("restaurante") RestauranteEntity restaurante);
 
     List<ReclamoEntity> findByPedido(PedidoEntity p);
+
+
+
 }
 
 
