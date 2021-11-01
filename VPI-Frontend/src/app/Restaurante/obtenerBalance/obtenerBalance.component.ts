@@ -38,6 +38,9 @@ export class ObtenerBalanceComponent implements OnInit {
   maxDate = new Date(2022,0,1);
   //startDate = new Date(2021, 10, 11);
   ready: boolean = false;
+  totalVentas: number = 0;
+  totalDev: number = 0;
+  total: number = 0;
 
   ngOnInit() {
     this.opcionSeleccionada = "0" 
@@ -68,12 +71,28 @@ export class ObtenerBalanceComponent implements OnInit {
       data => {
         this.pedidos = data;
         this.ready = true;
+        this.cargarTotales();
         
       },
       err => {
         console.log(err);
       }
     );
+  }
+
+  cargarTotales(){
+    this.totalVentas = 0;
+    this.totalDev = 0;
+    this.total = 0;
+    for(let i in this.pedidos){
+      this.totalVentas = this.totalVentas + this.pedidos[i].precioTotal;
+      if(this.pedidos[i].reclamos[0].estado === 'Reembolsado'){
+        this.totalDev = this.totalDev + this.pedidos[i].precioTotal;
+      }     
+    }
+    
+    this.total = this.totalVentas - this.totalDev;
+
   }
 
   

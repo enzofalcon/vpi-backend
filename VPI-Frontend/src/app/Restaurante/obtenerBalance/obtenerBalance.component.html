@@ -45,13 +45,6 @@
                   <option value="Efectivo">Efectivo</option>
                   <option value="PayPal">PayPal</option>         
               </select>
-            <select class="filtro2" aria-label="Default select example" [(ngModel)]="opcionSeleccionada" (change)="seleccionarOpcion()">
-                <option value="0">Ver</option>
-                <option value="Total">Total</option>
-                <option value="Por pedido">Por pedido</option>
-                </select>
-
-
             <div>
                 <table class="table table-hover">
                     <thead>
@@ -82,6 +75,12 @@
                         </tr>
                     </tbody>
                 </table>
+
+                <div class="total-price">
+                    <h5 class="total-price-h4">Total ventas: <b>${{totalVentas}}</b></h5>
+                    <h5 class="total-price-h4">Total devoluciones: <b>${{totalDev}}</b></h5>
+                    <h3 class="total-price-h4">Total : <b>${{total}}</b></h3>
+                </div>
 
 
 
