@@ -694,31 +694,32 @@ public class RestauranteService implements IRestauranteService {
     public List<RestaurantesMasVentasDto> restaurantesMasVentas(){
 
         List<RestaurantesMasVentasDto> restaurantesMasVentasDtoList = new ArrayList<>();
-        List<RestauranteEntity> restaurantes = restauranteRepository.findAll();
+        List<RestauranteEntity> restaurantes = restauranteRepository.findByConfirmado(true);
 
         for(RestauranteEntity r :restaurantes){
+            if(!r.getEmail().equals("deleteUserRest")) {
+                RestaurantesMasVentasDto restaurantesMasVentasDto = new RestaurantesMasVentasDto();
+                Integer contador = 0;
+                List<PedidoEntity> pedidos = pedidoRepository.findByRestauranteOrderByIdPedidoDesc(r);
 
-            RestaurantesMasVentasDto restaurantesMasVentasDto = new RestaurantesMasVentasDto();
-            Integer contador = 0;
-            List<PedidoEntity> pedidos = pedidoRepository.findByRestauranteOrderByIdPedidoDesc(r);
+                for (PedidoEntity p : pedidos) {
 
-            for(PedidoEntity p:pedidos){
+                    if (p.getEstado() == PedidoEntity.EstadoPedido.Confirmado || p.getEstado() == PedidoEntity.EstadoPedido.Entregado) {
 
-                if (p.getEstado() == PedidoEntity.EstadoPedido.Confirmado || p.getEstado() == PedidoEntity.EstadoPedido.Entregado){
+                        contador++;
 
-                    contador++;
-
+                    }
                 }
+
+                restaurantesMasVentasDto.setNombreRestaurante(r.getNombreRestaurante());
+
+                restaurantesMasVentasDto.setCantidadVentas(contador);
+
+                restaurantesMasVentasDtoList.add(restaurantesMasVentasDto);
             }
-
-            restaurantesMasVentasDto.setNombreRestaurante(r.getNombreRestaurante());
-
-            restaurantesMasVentasDto.setCantidadVentas(contador);
-
-            restaurantesMasVentasDtoList.add(restaurantesMasVentasDto);
         }
 
-        Collections.sort(restaurantesMasVentasDtoList);
+        Collections.sort(restaurantesMasVentasDtoList,Collections.reverseOrder());
 
         List<RestaurantesMasVentasDto> restaurantesFinal = new ArrayList<>();
         Integer contador2 = 0;
