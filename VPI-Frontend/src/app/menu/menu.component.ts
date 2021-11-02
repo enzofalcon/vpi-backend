@@ -57,7 +57,6 @@ export class MenuComponent implements OnInit {
       2
     }
     this.obtenerFoto(this.tokenService.getUsername())
-
     
   }
   obtenerMiCalificacion(){
