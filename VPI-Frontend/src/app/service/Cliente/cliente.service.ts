@@ -14,6 +14,7 @@ import { Reclamo } from 'src/app/models/Reclamo/Reclamo';
 import { Cliente } from 'src/app/models/Cliente/Cliente';
 import { Calificacion } from 'src/app/models/Cliente/Calificacion';
 import { MenuCategoria } from 'src/app/models/Cliente/MenuCategoria';
+import { PedidoConReclamos } from '../../models/Pedido/PedidoConReclamos';
 
 
 @Injectable({
@@ -54,8 +55,8 @@ public altaPedido(pedido: Pedido): Observable<Pedido>{
   return this.httpClient.post<Pedido>(this.Base + 'cliente/altaPedido', pedido);
 }
 
-public getPedidos(email: string): Observable<PedidoDetalle[]> {
-  return this.httpClient.get<PedidoDetalle[]>( `${this.Base+'cliente/getPedidos?email='}${email}`);
+public getPedidos(email: string): Observable<PedidoConReclamos[]> {
+  return this.httpClient.get<PedidoConReclamos[]>( `${this.Base+'cliente/getPedidos?email='}${email}`);
 }
 
 public agregarFavorito(favorito: Favorito): Observable<Favorito>{

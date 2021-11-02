@@ -47,6 +47,7 @@ public class ClienteService implements IClienteService {
     @Autowired
     private IReclamoRepository reclamoRepository;
 
+
     private ClienteEntity mapToEntity(NuevoClienteDto clienteDto)  {
         ClienteEntity clienteEntity = modelMapper.map(clienteDto, ClienteEntity.class);
         return clienteEntity;
@@ -103,6 +104,49 @@ public class ClienteService implements IClienteService {
 
     private List<PedidoDto> mapPedidoDetalleToDtos(List<PedidoEntity> pedidoEntities)  {
         List<PedidoDto> pedidoDtos = Arrays.asList(modelMapper.map(pedidoEntities, PedidoDto[].class));
+        return pedidoDtos;
+    }
+
+    private List<PedidoDto> mapPedidoConReclamoToDtosManual(List<PedidoEntity> pedidoEntities)  {
+        List<PedidoDto> pedidoDtos = new ArrayList<>();
+
+        for (PedidoEntity p: pedidoEntities) {
+            PedidoDto pedidoDto = new PedidoDto();
+            pedidoDto.setIdPedido(p.getIdPedido());
+            pedidoDto.setCliente(p.getCliente().getEmail());
+            pedidoDto.setRestaurante(p.getRestaurante().getNombreRestaurante());
+            pedidoDto.setComentario(p.getComentario());
+            pedidoDto.setPagoAcreditado(p.getPagoAcreditado());
+            pedidoDto.setPagoOnline(p.getPagoOnline());
+            pedidoDto.setPrecioTotal(p.getPrecioTotal());
+            pedidoDto.setEstado(p.getEstado());
+            pedidoDto.setFecha(p.getFecha());
+
+            List<ItemEntity> items = itemRepository.findByPedido(p);
+            List<AltaItemDto> itemDtos = new ArrayList<>();
+            for (int i=0;i<items.size();i++) {
+                AltaItemDto itemDto = new AltaItemDto();
+
+                itemDto.setNombre(items.get(i).getNombre());
+                itemDto.setCantidad(items.get(i).getCantidad());
+                itemDto.setPrecio(items.get(i).getPrecio());
+                itemDtos.add(itemDto);
+            }
+            pedidoDto.setItems(itemDtos);
+
+            List<ReclamoEntity> reclamos = reclamoRepository.findByPedido(p);
+            List<ReclamoDto> reclamoDtos = new ArrayList<>();
+            for (int i=0;i<reclamos.size();i++) {
+                ReclamoDto reclamoDto = new ReclamoDto();
+
+                reclamoDto.setIdReclamo(reclamos.get(i).getIdReclamo());
+                reclamoDto.setEstado(String.valueOf(reclamos.get(i).getEstado()));
+                reclamoDtos.add(reclamoDto);
+            }
+            pedidoDto.setReclamos(reclamoDtos);
+
+            pedidoDtos.add(pedidoDto);
+        }
         return pedidoDtos;
     }
 
@@ -329,7 +373,7 @@ public class ClienteService implements IClienteService {
     public List<PedidoDto> getPedidos(String email) {
         Optional<ClienteEntity> clienteOpt = clienteRepository.findByEmail(email);
         ClienteEntity cliente = clienteOpt.get();
-        List<PedidoDto> pedidoDtos = mapPedidoDetalleToDtos(pedidoRepository.findByClienteOrderByIdPedidoDesc(cliente));
+        List<PedidoDto> pedidoDtos = mapPedidoConReclamoToDtosManual(pedidoRepository.findByClienteOrderByIdPedidoDesc(cliente));
 
         return pedidoDtos;
     }

@@ -8,6 +8,7 @@ import { TokenService } from 'src/app/service/token.service';
 import { Pedido } from '../../models/Pedido/Pedido';
 import { PedidoDetalle } from '../../models/Pedido/PedidoDetalle';
 import { equal } from 'assert';
+import { PedidoConReclamos } from '../../models/Pedido/PedidoConReclamos';
 
 @Component({
   selector: 'app-clienteMisPedidos',
@@ -25,8 +26,8 @@ export class ClienteMisPedidosComponent implements OnInit {
   ) { }
 
   email: string;
-  pedidos: Observable<PedidoDetalle[]>;
-  ped: PedidoDetalle[] = [];
+  pedidos: Observable<PedidoConReclamos[]>;
+  ped: PedidoConReclamos[] = [];
   pago: string;
   filtro: string;
   seleccionado: string = "";
@@ -34,13 +35,13 @@ export class ClienteMisPedidosComponent implements OnInit {
   comentario: string = "";
   reclamo: Reclamo;
   idPedidoSeleccionado: number;
-  pendientes: PedidoDetalle[] = [];
-  pedFiltro: PedidoDetalle[] = [];
+  pendientes: PedidoConReclamos[] = [];
+  pedFiltro: PedidoConReclamos[] = [];
   textoBusqueda: string = '';
-  pedidoBusequeda: PedidoDetalle[] = [];
+  pedidoBusequeda: PedidoConReclamos[] = [];
   estado: string = '';
   busqueda: boolean = false;
-  pedB: PedidoDetalle[] = [];
+  pedB: PedidoConReclamos[] = [];
   fecha: string = '';
   
    

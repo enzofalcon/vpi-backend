@@ -110,6 +110,8 @@ public class RestauranteService implements IRestauranteService {
         return altaPedidoDtos;
     }
 
+
+
     private List<PedidoDto> mapPedidoConReclamoToDtosManual(List<PedidoEntity> pedidoEntities)  {
         List<PedidoDto> pedidoDtos = new ArrayList<>();
 
