@@ -101,7 +101,7 @@ export class AltaMenuComponent implements OnInit {
       }  
       else{
         document.getElementById("progressBar").style.width = "66%";
-        this.router.navigate(['/index']);
+        this.router.navigate(['/homeRest']);
         localStorage.clear();
       }
         

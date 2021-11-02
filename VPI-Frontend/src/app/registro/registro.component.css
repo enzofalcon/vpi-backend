@@ -106,7 +106,8 @@ input {
 	background-color: #eee;
 	border: none;
     border-radius: 30px;
-	width: 200px;
+	width: 300px;
+	margin-bottom: 50px;
 }
 .container {
 	background-color: #fff;
@@ -278,4 +279,18 @@ footer a {
 }
 .form-label{
     width: 198px;
+}
+.form_cont{
+	margin-top: 200px;
+}
+.form_cont-res{
+	margin-top: -200px;
+}
+.title-log{
+	margin-top: -70px;
+	margin-bottom: 50px;
+}
+.title-log-r{
+	margin-bottom: 20px;
+	margin-top: 10px;
 }
