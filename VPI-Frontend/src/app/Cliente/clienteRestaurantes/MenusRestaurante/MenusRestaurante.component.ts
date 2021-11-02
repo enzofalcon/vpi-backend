@@ -85,6 +85,7 @@ export class MenusRestauranteComponent implements OnInit {
   busqueda: boolean = false;
   menusCat: Menu[] = [];
   menusB: Menu[] = [];
+  urlTweet: String;
   
   
   constructor(
@@ -531,6 +532,10 @@ agregarFavorito(){
         );
       }
       
+    
+    injectTweet(){       
+      this.urlTweet = 'https://twitter.com/intent/tweet?url=https%3A%2F%2Fvpi.com.uy&via=VPIUruguay&text=Necesitas%20comida%3F%20Te%20recomiendo%20el%20restaurante%20' + this.nombreRestaurante + '%21&hashtags=PediloPorVPI';
+    }
 }
 
 

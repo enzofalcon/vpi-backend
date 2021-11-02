@@ -8,7 +8,7 @@
             <div class="compartir_container">
                 <h6 class="compartir h6"><b>Hola {{email}}!</b></h6>
                 <p class="compartir p">Recomienda a tus seguidores este restaurante</p>
-                <i class="fab fa-twitter"></i>
+                <a target="_blank" href={{urlTweet}}><i class="fab fa-twitter" (click)="injectTweet()"></i></a>
             </div>
         </div>
         <div class="col-md-9">
@@ -321,3 +321,7 @@
                     </div>
                 </div>
             </div>
+
+
+
+
