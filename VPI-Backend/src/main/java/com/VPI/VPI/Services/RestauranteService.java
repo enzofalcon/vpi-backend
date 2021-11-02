@@ -842,4 +842,11 @@ public class RestauranteService implements IRestauranteService {
         return mapPedidoConReclamoToDtosManual(menuEntities);
     }
 
+    @Override
+    public Boolean existeAgregado(String idRestaurante, String nombreAgragado) {
+        Optional<RestauranteEntity> restOpt = restauranteRepository.findByEmail(idRestaurante);
+        RestauranteEntity restaurante = restOpt.get();
+        return agregadoRepository.existsByRestauranteAndNombre(restaurante, nombreAgragado);
+    }
+
 }

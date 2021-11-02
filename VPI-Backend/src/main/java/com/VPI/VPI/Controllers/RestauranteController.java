@@ -35,10 +35,14 @@ public class RestauranteController{
     private IAWSS3Service awss3Service;
 
     @PostMapping("/altaAgregado")
-    public ResponseEntity<?> altaAgregado (@RequestBody AltaAgregadoDto agregadoDto){
-        String idRest = agregadoDto.getRestaurante();
-        restauranteService.altaAgregado(agregadoDto,idRest);
-        return new ResponseEntity(HttpStatus.OK);
+    public ResponseEntity<?> altaAgregado (@RequestBody AltaAgregadoDto dto){
+        if(restauranteService.existeAgregado(dto.getRestaurante(),dto.getNombre())){
+
+            return new ResponseEntity(("Ya existe un agregado con este nombre" ),HttpStatus.BAD_REQUEST);
+        }else{
+        String idRest = dto.getRestaurante();
+        restauranteService.altaAgregado(dto,idRest);
+        return new ResponseEntity(HttpStatus.OK);}
     }
     @PostMapping("abrirCerrar")
     public ResponseEntity<?> abrirCerrarRestaurante(@RequestBody AbiertoDto abiertoDto){

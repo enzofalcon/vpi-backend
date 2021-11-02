@@ -62,5 +62,6 @@ public interface IRestauranteService {
     List<MenuDto> menuCatagorias(String idRestaurante, String categoria);
 
     List<PedidoDto> balance(BalanceDto dto);
+    Boolean existeAgregado(String idRestaurante, String nombreAgragado);
 
 }
