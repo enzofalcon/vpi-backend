@@ -34,6 +34,7 @@ public interface IPedidoRepository extends JpaRepository<PedidoEntity, Integer> 
 
 
 
+
 }
 
 

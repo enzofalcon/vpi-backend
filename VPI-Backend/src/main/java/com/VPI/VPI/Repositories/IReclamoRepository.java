@@ -28,7 +28,7 @@ public interface IReclamoRepository extends JpaRepository<ReclamoEntity, Integer
     List<ReclamoEntity> listReclamos(@Param("restaurante") RestauranteEntity restaurante, @Param("estado") ReclamoEntity.EstadoReclamo estado);
 
     @Query("select count(*) FROM ReclamoEntity r JOIN PedidoEntity p on r.pedido=p.idPedido where p.restaurante= :restaurante ")
-    Integer cantReclamos(@Param("restaurante")String restaurante);
+    Integer cantReclamos(@Param("restaurante")RestauranteEntity restaurante);
 
     @Query("select r FROM ReclamoEntity r JOIN PedidoEntity p on r.pedido=p.idPedido where p.restaurante=:restaurante")
     List<ReclamoEntity> listReclamosSinFiltro(@Param("restaurante") RestauranteEntity restaurante);

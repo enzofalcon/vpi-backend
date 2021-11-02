@@ -3,14 +3,12 @@ package com.VPI.VPI.Services;
 
 import com.VPI.VPI.Dtos.NuevoAdminDto;
 import com.VPI.VPI.Entities.*;
-import com.VPI.VPI.Repositories.IAdminRepository;
-import com.VPI.VPI.Repositories.IClienteRepository;
-import com.VPI.VPI.Repositories.IPedidoRepository;
-import com.VPI.VPI.Repositories.IRestauranteRepository;
+import com.VPI.VPI.Repositories.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.sql.Date;
 import java.util.List;
 import java.util.Optional;
@@ -40,6 +38,8 @@ public class AdminService implements IAdminService {
 
     @Autowired
     private IRestauranteService restauranteService;
+    @Autowired
+    private IReclamoRepository reclamoRepository;
 
     public List<AdminEntity> getAllAdmins() {
 
@@ -132,9 +132,42 @@ public class AdminService implements IAdminService {
         }
     }
 
+    @Override
+    public void calificacionVPI(String idRestaurante) {
+        Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(idRestaurante);
+        RestauranteEntity restaurante = restauranteOpt.get();
+        Double cantPedidos = Double.valueOf(pedidoRepository.cantPedidos(idRestaurante));
+        Double cantReclamos = Double.valueOf(reclamoRepository.cantReclamos(restaurante));
+        //Integer tiempoEntregaTotal = pedidoRepository.tiempoDeEntregaTotal(idRestaurante);
+
+        List<RestauranteEntity> restauranteEntities = restauranteRepository.findAll();
+        Integer max = 0;
+        for(RestauranteEntity r: restauranteEntities) {
+            if(pedidoRepository.cantPedidos(idRestaurante) > max){
+                max= pedidoRepository.cantPedidos(idRestaurante);
+            }
+
+        }
+
+        Double maxPedidos = Double.valueOf(max);
+        Double calificacion;
+
+        if(cantPedidos == 0.0 || ((cantPedidos/maxPedidos)<(cantReclamos/cantPedidos))){
+            calificacion = Double.valueOf(0);
+        }else{
+            Double c = 5*(cantPedidos/maxPedidos-cantReclamos/cantPedidos);
+            calificacion = new BigDecimal(c).setScale(1, BigDecimal.ROUND_HALF_UP).doubleValue();
+        }
 
 
+        restaurante.setCalificacionVPI(calificacion);
+        restauranteRepository.save(restaurante);
+    }
+
+    @Override
+    public Integer cantPedidos(String idRestaurante) {
+        return pedidoRepository.cantPedidos(idRestaurante);
+    }
 
 
-    
 }
