@@ -114,6 +114,7 @@ export class ClienteMisPedidosComponent implements OnInit {
         this.toastr.success('Reclamo enviado con exito', '',{
           timeOut: 3000, positionClass: 'toast-top-center'
         });
+        this.cargarPedidos()
         },
         err=>{
           //this.errMsj = err.error;

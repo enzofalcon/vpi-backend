@@ -42,7 +42,6 @@
                         <td>
                             <!-- aca debe dirigirse a realizar reclamo-->
                             <i *ngIf="pedido.reclamos.length == 0" class="fas fa-bookmark" data-mdb-toggle="modal" data-mdb-target="#realizarReclamo" (click)="seleccionPedido(pedido)"></i>
-                            <i *ngIf="pedido.reclamos.length > 0"> Reclamo nro: {{pedido.reclamos[0].idReclamo}} </i>
 
                             <i class="fas fa-plus-circle expanded" data-mdb-toggle="modal" data-mdb-target="#detallesPedido"></i>
                             <!-- Modal -->
@@ -61,13 +60,23 @@
                                                 <li *ngIf="!pedido.pagoAcreditado" class="item-list"><b>Pago:</b> Pendiente</li>
                                                 <li class="item-list"><b>Tiempo de entrega:</b> {{pedido.tiempoE}}</li>
                                                 <li class="list-unstyled_li item-list"><b>Items:</b> </li>
-                                                <!-- 
-                                              Aca se listarían los agregados del pedido-->
                                                 <table>
                                                     <tr *ngFor="let item of pedido.items">
                                                         <td>
                                                             {{item.nombre}}
                                                         </td>
+                                                    </tr>
+                                                </table>
+                                                <li class="list-unstyled_li item-list"><b>Reclamo:</b> </li>
+                                                <table *ngIf="pedido.reclamos.length > 0">
+                                                    <tr *ngFor="let item of pedido.items">
+                                                        <td>
+                                                            Reclamo nro: {{pedido.reclamos[0].idReclamo}},
+                                                        </td>
+                                                        <td>
+                                                            Estado: {{pedido.reclamos[0].estado}}
+                                                        </td>
+
                                                     </tr>
                                                 </table>
 
