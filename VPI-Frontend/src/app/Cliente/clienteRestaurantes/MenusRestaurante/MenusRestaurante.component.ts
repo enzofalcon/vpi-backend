@@ -86,6 +86,7 @@ export class MenusRestauranteComponent implements OnInit {
   menusCat: Menu[] = [];
   menusB: Menu[] = [];
   urlTweet: String;
+  caliRest: number = 0;
   
   
   constructor(
@@ -119,6 +120,7 @@ export class MenusRestauranteComponent implements OnInit {
     this.pagoOnline = false;
     this.getDirecciones();
     this.categoriaSeleccionada = "0" 
+   
 }
 
 
@@ -279,25 +281,25 @@ limpiarForm(){
   }
   
 
-agregarFavorito(){
-  this.cargarDatosRest();
-  this.idCliente = this.tokenService.getUsername();
-  this.favorito = new Favorito(this.idCliente, this.restaurante.email)      
-    this.clienteService.agregarFavorito(this.favorito).subscribe(
-      data=> {
-        this.toastr.success('Favorito agregado con exito', '',{
-          timeOut: 3000, positionClass: 'toast-top-center'
-        });
-        this.isFavorito = true;
-        },
-        err=>{
-          this.toastr.error( 'error', '',{
-            timeOut: 3000, positionClass: 'toast-top-center',
+  agregarFavorito(){
+    this.cargarDatosRest();
+    this.idCliente = this.tokenService.getUsername();
+    this.favorito = new Favorito(this.idCliente, this.restaurante.email)      
+      this.clienteService.agregarFavorito(this.favorito).subscribe(
+        data=> {
+          this.toastr.success('Favorito agregado con exito', '',{
+            timeOut: 3000, positionClass: 'toast-top-center'
           });
-         console.log(err);
-        }
-      );
-    }
+          this.isFavorito = true;
+          },
+          err=>{
+            this.toastr.error( 'error', '',{
+              timeOut: 3000, positionClass: 'toast-top-center',
+            });
+           console.log(err);
+          }
+        );
+      }
 
   cargarDatosRest() {
       this.clienteService.getDatosRestaurante(this.nombreRestaurante).subscribe(
@@ -305,6 +307,7 @@ agregarFavorito(){
         this.restaurante = data;
         this.buscarFavorito();
         this.puedeCalificar();
+        this.obtenerCalificacionRest()
       },
       err => {
         console.log(err);
@@ -325,29 +328,29 @@ agregarFavorito(){
       );
     }
 
-    puedeCalificar(){
-      this.idCliente = this.tokenService.getUsername();
-      
-      this.calificacion = new Calificacion(this.restaurante.email,this.idCliente,true,0);
-      
-      this.clienteService.puedeCalificar(this.calificacion).subscribe(
-        data=>{
-          this.puedeCalificarVar = data
-          if(this.puedeCalificarVar){
-              this.clienteService.obtenerCalificacionRestaurante(this.calificacion).subscribe(
-                data=>{
-                  this.micalificacion = data;
-                  
-                  if(this.micalificacion > 0){
-                    this.hoverState = this.micalificacion;
-                    this.rating = this.micalificacion;
-                  }
+  puedeCalificar(){
+    this.idCliente = this.tokenService.getUsername();
+    
+    this.calificacion = new Calificacion(this.restaurante.email,this.idCliente,true,0);
+    
+    this.clienteService.puedeCalificar(this.calificacion).subscribe(
+      data=>{
+        this.puedeCalificarVar = data
+        if(this.puedeCalificarVar){
+            this.clienteService.obtenerCalificacionRestaurante(this.calificacion).subscribe(
+              data=>{
+                this.micalificacion = data;
+                
+                if(this.micalificacion > 0){
+                  this.hoverState = this.micalificacion;
+                  this.rating = this.micalificacion;
                 }
-              )
-          }
+              }
+            )
         }
-      )
-    }
+      }
+    )
+  }
 
     eliminarCalificacion(){
 
@@ -533,9 +536,28 @@ agregarFavorito(){
       }
       
     
-    injectTweet(){       
-      this.urlTweet = 'https://twitter.com/intent/tweet?url=https%3A%2F%2Fvpi.com.uy&via=VPIUruguay&text=Necesitas%20comida%3F%20Te%20recomiendo%20el%20restaurante%20' + this.nombreRestaurante + '%21&hashtags=PediloPorVPI';
-    }
+  injectTweet(){       
+    this.urlTweet = 'https://twitter.com/intent/tweet?url=https%3A%2F%2Fvpi.com.uy&via=VPIUruguay&text=Necesitas%20comida%3F%20Te%20recomiendo%20el%20restaurante%20' + this.nombreRestaurante + '%21&hashtags=PediloPorVPI';
+  }
+
+  obtenerCalificacionRest(){
+    this.calificacion = new Calificacion(this.restaurante.email,this.idCliente,true,0)
+    this.clienteService.obtenerCalificacionRestaurante(this.calificacion).subscribe(
+        data=> {    
+      this.caliRest = data;
+      },
+      err=>{
+        this.toastr.error( 'error', '',{
+          timeOut: 3000, positionClass: 'toast-top-center',
+        });
+        console.log(err);
+      }
+    );
+  }
+      
+
+  
+
 }
 
 
