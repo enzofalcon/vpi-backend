@@ -117,15 +117,20 @@ public class AdministradorController {
     }
 
     @PostMapping("/calificacionVPI")
-    public ResponseEntity<?> calificacionVPI (String idRestaurante)  {
+    public ResponseEntity<?> calificacionVPI (@RequestBody String idRestaurante)  {
 
-        if(adminService.cantPedidos(idRestaurante) < 0){
+        if(adminService.cantPedidos(idRestaurante) < 10){
             Integer c = 10 - adminService.cantPedidos(idRestaurante) ;
             return new ResponseEntity(("Faltan " +c+" pedidos para poder calificar" ),HttpStatus.BAD_REQUEST);
         }else{
             adminService.calificacionVPI(idRestaurante);
             return new ResponseEntity(HttpStatus.OK);
         }
+    }
+
+    @GetMapping("/getRestaurantes")
+    public List<RestauranteDto> getRestaurantes() {
+        return this.clienteService.getRestaurantes();
     }
 
 

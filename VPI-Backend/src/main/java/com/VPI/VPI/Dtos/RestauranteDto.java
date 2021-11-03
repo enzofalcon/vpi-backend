@@ -24,6 +24,7 @@ public class RestauranteDto {
     private Integer precioEnvio;
     private String horario;
     private Boolean confirmado;
+    private Number calificacionVPI;
 
     public String getEmail() {
         return email;
@@ -120,5 +121,13 @@ public class RestauranteDto {
 
     public void setConfirmado(Boolean confirmado) {
         this.confirmado = confirmado;
+    }
+
+    public Number getCalificacionVPI() {
+        return calificacionVPI;
+    }
+
+    public void setCalificacionVPI(Number calificacionVPI) {
+        this.calificacionVPI = calificacionVPI;
     }
 }
