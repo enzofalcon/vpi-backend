@@ -20,8 +20,8 @@ public interface IPedidoRepository extends JpaRepository<PedidoEntity, Integer> 
    List<PedidoEntity> findByRestauranteAndEstadoOrderByIdPedidoDesc(RestauranteEntity restauranteEntity, PedidoEntity.EstadoPedido estado);
    List<PedidoEntity> findByRestauranteAndCliente(RestauranteEntity restauranteEntity, ClienteEntity clienteEntity);
 
-   @Query("select count(*) FROM PedidoEntity p JOIN RestauranteEntity r on p.restaurante=r.email where r.email=:restaurante")
-   Integer cantPedidos(@Param("restaurante")String restaurante);
+   @Query("select count(*) FROM PedidoEntity p JOIN RestauranteEntity r on p.restaurante=r.email where r.email=:restaurante and p.estado=:estado")
+   Integer cantPedidos(@Param("restaurante")String restaurante, @Param("estado") PedidoEntity.EstadoPedido estado);
 
    @Query("select sum(p.tiempoE) FROM PedidoEntity p JOIN RestauranteEntity r on p.restaurante=r.email where r.email=:restaurante")
    Integer tiempoDeEntregaTotal(@Param("restaurante")String restaurante);

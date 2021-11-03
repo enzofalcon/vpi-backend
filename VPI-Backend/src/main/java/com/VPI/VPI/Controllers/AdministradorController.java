@@ -130,7 +130,7 @@ public class AdministradorController {
 
     @GetMapping("/getRestaurantes")
     public List<RestauranteDto> getRestaurantes() {
-        return this.clienteService.getRestaurantes();
+        return this.adminService.getRestaurantes();
     }
 
 

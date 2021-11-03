@@ -2,14 +2,17 @@ package com.VPI.VPI.Services;
 
 
 import com.VPI.VPI.Dtos.NuevoAdminDto;
+import com.VPI.VPI.Dtos.RestauranteDto;
 import com.VPI.VPI.Entities.*;
 import com.VPI.VPI.Repositories.*;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.sql.Date;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -40,10 +43,17 @@ public class AdminService implements IAdminService {
     private IRestauranteService restauranteService;
     @Autowired
     private IReclamoRepository reclamoRepository;
+    @Autowired
+    private ModelMapper modelMapper;
 
     public List<AdminEntity> getAllAdmins() {
 
         return adminRepository.findAll();
+    }
+
+    private List<RestauranteDto> mapToDto(List<RestauranteEntity> restauranteEntities) {
+        List<RestauranteDto> restauranteDtos = Arrays.asList(modelMapper.map(restauranteEntities, RestauranteDto[].class));
+        return restauranteDtos;
     }
 
 
@@ -136,15 +146,15 @@ public class AdminService implements IAdminService {
     public void calificacionVPI(String idRestaurante) {
         Optional<RestauranteEntity> restauranteOpt = restauranteRepository.findByEmail(idRestaurante);
         RestauranteEntity restaurante = restauranteOpt.get();
-        Double cantPedidos = Double.valueOf(pedidoRepository.cantPedidos(idRestaurante));
+        Double cantPedidos = Double.valueOf(pedidoRepository.cantPedidos(idRestaurante, PedidoEntity.EstadoPedido.Confirmado));
         Double cantReclamos = Double.valueOf(reclamoRepository.cantReclamos(restaurante));
         //Integer tiempoEntregaTotal = pedidoRepository.tiempoDeEntregaTotal(idRestaurante);
 
         List<RestauranteEntity> restauranteEntities = restauranteRepository.findAll();
         Integer max = 0;
         for(RestauranteEntity r: restauranteEntities) {
-            if(pedidoRepository.cantPedidos(idRestaurante) > max){
-                max= pedidoRepository.cantPedidos(idRestaurante);
+            if(pedidoRepository.cantPedidos(idRestaurante, PedidoEntity.EstadoPedido.Confirmado) > max){
+                max= pedidoRepository.cantPedidos(idRestaurante, PedidoEntity.EstadoPedido.Confirmado);
             }
 
         }
@@ -166,7 +176,13 @@ public class AdminService implements IAdminService {
 
     @Override
     public Integer cantPedidos(String idRestaurante) {
-        return pedidoRepository.cantPedidos(idRestaurante);
+        return pedidoRepository.cantPedidos(idRestaurante, PedidoEntity.EstadoPedido.Confirmado);
+    }
+
+    @Override
+    public List<RestauranteDto> getRestaurantes() {
+        List<RestauranteDto> restauranteDtos = mapToDto(restauranteRepository.findByConfirmadoTrue());
+        return restauranteDtos;
     }
 
 

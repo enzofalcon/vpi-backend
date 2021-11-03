@@ -1,6 +1,7 @@
 package com.VPI.VPI.Services;
 
 import com.VPI.VPI.Dtos.NuevoAdminDto;
+import com.VPI.VPI.Dtos.RestauranteDto;
 import com.VPI.VPI.Entities.AdminEntity;
 
 import java.util.List;
@@ -17,6 +18,7 @@ public interface IAdminService {
     void eliminarUsuario(Boolean isCliente, String isUsuario);
     void calificacionVPI(String idRestaurante);
     Integer cantPedidos(String idRestautante);
+    List<RestauranteDto> getRestaurantes();
 
 
 

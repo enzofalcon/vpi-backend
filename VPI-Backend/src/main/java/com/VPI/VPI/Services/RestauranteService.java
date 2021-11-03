@@ -192,6 +192,7 @@ public class RestauranteService implements IRestauranteService {
         restauranteEntity.setFoto(restauranteDto.getUrlFoto());
         restauranteEntity.setPrecioEnvio(restaurante.getPrecioEnvio());
         restauranteEntity.setHorario(restaurante.getHorario());
+        restauranteEntity.setCalificacionVPI(0.0);
 
         return restauranteRepository.save(restauranteEntity);
     }
