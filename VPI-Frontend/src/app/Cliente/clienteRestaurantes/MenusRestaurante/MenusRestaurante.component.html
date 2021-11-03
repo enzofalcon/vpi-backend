@@ -17,6 +17,7 @@
                     <h3 class="title_h3">{{restaurante.nombreRestaurante}}</h3>
                     <p class="title_p">Horario: {{restaurante.horario}}</p>
                     <p class="title_p">Tel: {{restaurante.celular}}</p>
+                    <p class="calificacion-vpi">4</p><img src="../../../../assets/VPI-icon.png" class="img-calificacion">
                 </div>
                 <div class="col-3">
                     <i class="fas fa-map-marker-alt"></i>
@@ -162,48 +163,56 @@
                 </div>
                 <br>
                 <!-- <div class="items-oren" *ngFor="let item of pedidos"> -->
-                <div class="items-orden" *ngFor="let item of itemArray">
-                    <div>
-                        <p class="item-p"><b>{{item.nombre}}</b></p>
-                        <p class="item-precio"><b> ${{item.precio}}</b></p><br>
-                        <div class="info-orden">
-                            <p class="item-p">Cant: {{item.cantidad}}</p>
-                            <i class="fas fa-backspace" (click)="quitarItem(item.nombre)"></i>
+                <div *ngIf="itemArray.length!=0">
+                    <div class="items-orden" *ngFor="let item of itemArray">
+                        <div>
+                            <p class="item-p"><b>{{item.nombre}}</b></p>
+                            <p class="item-precio"><b> ${{item.precio}}</b></p><br>
+                            <div class="info-orden">
+                                <p class="item-p">Cant: {{item.cantidad}}</p>
+                                <i class="fas fa-backspace" (click)="quitarItem(item.nombre)"></i>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div>
-                    <p *ngIf="itemArray.length!=0" class="item-p"><b>Envio: ${{restaurante.precioEnvio}}</b></p>
-                </div>
-                <div class="total-price">
-                    <h4 class="total-price-h4">Total: <b>${{totalConEnvio}}</b></h4>
-                </div>
-
-                <div>
-                    <h4 style="font-weight: bold;">Detalles de entrega</h4>
-                    <hr>
-                    <h6>Dirección</h6>
-                    <i class="fas fa-map-marker-alt"> </i><b>       {{direccion}} 
-                        <button class="btn btn-warning btn-rounded" data-mdb-toggle="modal" data-mdb-target="#direModal"> Cambiar </button></b>
-                    <br><br>
-                    <div class="container">
-                        <h6>Forma de pago</h6>
-                        <select class="form-select" aria-label="Default select example" [(ngModel)]="pagoSeleccionado" (change)="seleccionarPago()">
-                        <option selected value="1">Efectivo</option>
-                        <option value="2">OnLine</option>
-                    </select>
+                    <div>
+                        <p *ngIf="itemArray.length!=0" class="item-p"><b>Envio: ${{restaurante.precioEnvio}}</b></p>
                     </div>
-                    <br>
-                    <div class="container">
-                        <div class="form-outline" (ngSubmit)="confirmarPedido()" novalidate>
-                            <textarea class="form-control" name="comentario" id="comentario" class="form-control" [(ngModel)]="comentario" rows="4"></textarea>
-                            <label class="form-label" for="textAreaExample">Comentarios</label>
+                    <div class="total-price">
+                        <h4 class="total-price-h4">Total: <b>${{totalConEnvio}}</b></h4>
+                    </div>
+
+                    <div>
+                        <h4 style="font-weight: bold;">Detalles de entrega</h4>
+                        <hr>
+                        <h6>Dirección</h6>
+                        <i class="fas fa-map-marker-alt"> </i><b>       {{direccion}} 
+                            <button class="btn btn-warning btn-rounded" data-mdb-toggle="modal" data-mdb-target="#direModal"> Cambiar </button></b>
+                        <br><br>
+                        <div class="container">
+                            <h6>Forma de pago</h6>
+                            <select class="form-select" aria-label="Default select example" [(ngModel)]="pagoSeleccionado" (change)="seleccionarPago()">
+                            <option selected value="1">Efectivo</option>
+                            <option value="2">OnLine</option>
+                        </select>
                         </div>
                         <br>
-                        <div class="container-btn">
-                            <button type="button" class="btn btn-warning btn-rounded btn-l" (click)="confirmarPedido()">Pagar</button>
+                        <div class="container">
+                            <div class="form-outline" (ngSubmit)="confirmarPedido()" novalidate>
+                                <textarea class="form-control" name="comentario" id="comentario" class="form-control" [(ngModel)]="comentario" rows="4"></textarea>
+                                <label class="form-label" for="textAreaExample">Comentarios</label>
+                            </div>
+                            <br>
+                            <div class="container-btn">
+                                <button type="button" class="btn btn-warning btn-rounded btn-l" (click)="confirmarPedido()">Pagar</button>
+                            </div>
                         </div>
                     </div>
+
+                </div>
+
+                <div *ngIf="itemArray.length==0" class="items-orden">
+                        <img src="../../../../assets/carrito-vacio.png" height="300"  loading="lazy">
+                        <span class="text21">Parece que no hay nada por aqui</span>
                 </div>
 
             </div>

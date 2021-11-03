@@ -52,7 +52,7 @@ p {
 .col-md-3 {
     background-color: #ffff;
     margin-top: 10px;
-    height: 150px;
+    height: 170px;
     width: 280px;
     padding: 50px;
     border-radius: 30px;
@@ -511,4 +511,20 @@ margin-left: 80px;
 .container-btn{
     display: flex;
     justify-content: center;
+}
+.calificacion-vpi{
+    font-size: 25px;
+    color: rgb(214, 29, 66);
+    font-weight: bold;
+    display: inline-block;
+}
+.img-calificacion{
+    width: 35px;
+    margin-top: -10px;
+    display: inline-block;
+}
+
+.text21{
+    text-align: center;
+    margin-left: 150px;
 }
