@@ -44,7 +44,7 @@ export class RestauranteReclamosComponent implements OnInit {
    }
 
   ngOnInit() {
-    this.filtro = 'Pendiente'
+    this.filtro = 'Todos'
     this.email = this.tokenService.getUsername(); 
     this.listarReclamos();
   }
@@ -153,6 +153,31 @@ export class RestauranteReclamosComponent implements OnInit {
     }
 
   }
+
+  ordenarAsc(){
+    this.reclamos.sort(function (a, b) {
+    if (a.idReclamo > b.idReclamo) {
+      return 1;
+    }
+    if (a.idReclamo < b.idReclamo) {
+      return -1;
+    }   
+      return 0;
+    });
+  }
+
+  ordenarDesc(){
+    this.reclamos.sort(function (a, b) {
+    if (a.idReclamo < b.idReclamo) {
+      return 1;
+    }
+    if (a.idReclamo > b.idReclamo) {
+      return -1;
+    }   
+    return 0;
+    });
+   }
+
 
 
 }

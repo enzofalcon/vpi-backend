@@ -110,38 +110,63 @@ export class RestauranteHistoricoPedidosComponent implements OnInit {
       this.hoverState = 0;
     }
 
-    updateRating(i) {
-      this.rating = i;
-      this.calificacion = new Calificacion(this.tokenService.getUsername(),this.idCliente ,false,this.rating);
-      console.log(this.calificacion);
-      this.restauranteService.calificarCliente(this.calificacion).subscribe(
-        data=>{
-          this.toastr.success('Gracias por su calificacion', '',{
-            timeOut: 3000, positionClass: 'toast-top-center'
-          });
-          this.micalificacion = this.rating;
-        }
-      )
-      console.log(this.rating);
+  updateRating(i) {
+    this.rating = i;
+    this.calificacion = new Calificacion(this.tokenService.getUsername(),this.idCliente ,false,this.rating);
+    console.log(this.calificacion);
+    this.restauranteService.calificarCliente(this.calificacion).subscribe(
+      data=>{
+        this.toastr.success('Gracias por su calificacion', '',{
+          timeOut: 3000, positionClass: 'toast-top-center'
+        });
+        this.micalificacion = this.rating;
+      }
+    )
+    console.log(this.rating);
+  }
+
+  eliminarCalificacion(){
+
+    this.calificacion = new Calificacion(this.tokenService.getUsername(),this.idCliente,false,0);
+
+    this.restauranteService.eliminarCalificacion(this.calificacion).subscribe(
+      data=>{
+
+        this.toastr.success('Calificacion eliminada con exito', '',{
+          timeOut: 3000, positionClass: 'toast-top-center'
+        });
+
+        this.micalificacion = 0;
+        this.hoverState = 0;
+        this.rating = 0;
+
+      }
+    )
+
+  }
+
+  ordenarAsc(){
+    this.pedidos.sort(function (a, b) {
+    if (a.idPedido > b.idPedido) {
+      return 1;
     }
+    if (a.idPedido < b.idPedido) {
+      return -1;
+    }   
+      return 0;
+    });
+  }
 
-    eliminarCalificacion(){
-
-      this.calificacion = new Calificacion(this.tokenService.getUsername(),this.idCliente,false,0);
-
-      this.restauranteService.eliminarCalificacion(this.calificacion).subscribe(
-        data=>{
-
-          this.toastr.success('Calificacion eliminada con exito', '',{
-            timeOut: 3000, positionClass: 'toast-top-center'
-          });
-
-          this.micalificacion = 0;
-          this.hoverState = 0;
-          this.rating = 0;
-
-        }
-      )
-
+  ordenarDesc(){
+    this.pedidos.sort(function (a, b) {
+    if (a.idPedido < b.idPedido) {
+      return 1;
     }
+    if (a.idPedido > b.idPedido) {
+      return -1;
+    }   
+    return 0;
+    });
+   }
+
 }
