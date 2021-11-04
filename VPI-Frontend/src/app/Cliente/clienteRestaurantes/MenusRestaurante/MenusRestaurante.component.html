@@ -130,7 +130,7 @@
                     <ng-container *ngIf="!menu.promocion">
                         <div class="col">
                             <div class="card" style="max-width: 30rem;">
-                                <img src="{{this.s3Url}}/{{menu.imagen}}" class="card-img-top redondo" alt="...">
+                                <img src="{{this.s3Url}}/{{menu.imagen}}" height="200px" width="100%" loading="lazy" class="card-img-top redondo" alt="...">
                                 <div class="card-body">
                                     <h5 class="card-title">{{menu.nombre}}</h5>
                                     <p class="card-text"> {{menu.descripcion}}</p><br>
@@ -145,7 +145,7 @@
                         <div class="col">
                             <div class="card  promo" style="max-width: 30rem;">
                                 <img src="https://www.pngplay.com/wp-content/uploads/7/Discount-PNG-Free-File-Download.png" class="img-promo">
-                                <img src="{{this.s3Url}}/{{menu.imagen}}" class="card-img-top redondo" alt="...">
+                                <img src="{{this.s3Url}}/{{menu.imagen}}" class="card-img-top redondo" alt="..." height="200px" width="100%" loading="lazy">
                                 <div class="card-body">
                                     <h5 class="card-title">{{menu.nombre}}</h5>
                                     <p class="card-text"> {{menu.descripcion}}</p><br>

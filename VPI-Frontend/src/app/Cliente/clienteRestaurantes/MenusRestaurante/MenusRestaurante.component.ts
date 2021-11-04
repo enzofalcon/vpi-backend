@@ -142,6 +142,7 @@ export class MenusRestauranteComponent implements OnInit {
           timeOut: 3000, positionClass: 'toast-top-center'
         });
         this.micalificacion = this.rating;
+        this.obtenerCalificacionRest();
       }
     )
     console.log(this.rating);

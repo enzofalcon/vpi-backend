@@ -15,6 +15,7 @@ import { Cliente } from 'src/app/models/Cliente/Cliente';
 import { Calificacion } from 'src/app/models/Cliente/Calificacion';
 import { MenuCategoria } from 'src/app/models/Cliente/MenuCategoria';
 import { PedidoConReclamos } from '../../models/Pedido/PedidoConReclamos';
+import { TopRest } from 'src/app/models/Cliente/TopRest';
 
 
 @Injectable({
@@ -125,6 +126,10 @@ public quitarFavorito(favorito: Favorito): Observable<Favorito>{
 
 public restFavoritos(idCliente: string): Observable<Restaurante[]> {
   return this.httpClient.get<Restaurante[]>(  `${this.Base}cliente/restFavoritos/${idCliente}`);
+}
+
+public getTop(): Observable<TopRest[]> {
+  return this.httpClient.get<TopRest[]>( `${this.Base+'cliente/restaurantesMasVentas'}`);
 }
 
 }

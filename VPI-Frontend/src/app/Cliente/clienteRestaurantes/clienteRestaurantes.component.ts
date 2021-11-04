@@ -7,6 +7,7 @@ import { AuthService } from 'src/app/service/auth.service';
 import { TokenService } from 'src/app/service/token.service';
 import { environment } from 'src/environments/environment';
 import { ClienteService } from '../../service/Cliente/cliente.service';
+import { TopRest } from '../../models/Cliente/TopRest';
 
 @Component({
   selector: 'app-clienteRestaurantes',
@@ -34,6 +35,8 @@ export class ClienteRestaurantesComponent implements OnInit {
   sinPromos: boolean;
   resF: Restaurante[] = [];
   resP: Restaurante[] = [];
+  resT: TopRest [] = [];
+  resTop: TopRest [] = [];
 
 
 
@@ -52,6 +55,7 @@ export class ClienteRestaurantesComponent implements OnInit {
     this.cargarRestaurantes();
     this.cargarRestaurantesFavoritos();
     this.cargarRestaurantesConPromo();
+    this.cargarTop();
 
    // this.filtro = 'none';
     
@@ -178,5 +182,37 @@ export class ClienteRestaurantesComponent implements OnInit {
       }
     );
   }
+
+  cargarTop() {
+    this.clienteService.getTop().subscribe(
+      data => {
+        this.resTop = data;
+        this.ordenarTop();
+        
+      },
+      err => {
+        console.log(err);
+      }
+    );
+  }
+
+ 
+
+  ordenarTop(){
+    this.resTop.sort(function (a, b) {
+      if (a.cantidadVentas < b.cantidadVentas) {
+        return 1;
+      }
+      if (a.cantidadVentas > b.cantidadVentas) {
+        return -1;
+      }
+     
+      return 0;
+    
+    });
+  }
+  
+
+
 
 }

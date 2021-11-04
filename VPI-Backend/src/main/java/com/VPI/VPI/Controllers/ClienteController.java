@@ -2,6 +2,7 @@ package com.VPI.VPI.Controllers;
 
 import com.VPI.VPI.Dtos.*;
 import com.VPI.VPI.Services.IClienteService;
+import com.VPI.VPI.Services.IRestauranteService;
 import io.swagger.annotations.Api;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -20,6 +21,8 @@ import java.util.List;
 public class ClienteController {
     @Autowired
     IClienteService clienteService;
+    @Autowired
+    IRestauranteService restauranteService;
 
     @PostMapping("/altaPedido")
     public ResponseEntity<?> altaPedido (@Valid @RequestBody AltaPedidoDto altaPedidoDto, BindingResult bindingResult){
@@ -182,7 +185,11 @@ public class ClienteController {
         return clienteService.buscarRestaurantesAbiertos(busqueda);
     }
 
+    @GetMapping("restaurantesMasVentas")
+    public List<RestaurantesMasVentasDto> restaurantesMasVentas(){
 
+        return restauranteService.restaurantesMasVentas();
+    }
 
 
 

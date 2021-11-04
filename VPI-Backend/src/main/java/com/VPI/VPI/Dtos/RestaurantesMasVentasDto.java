@@ -4,6 +4,7 @@ public class RestaurantesMasVentasDto implements Comparable<RestaurantesMasVenta
 
     private String nombreRestaurante;
     private Integer cantidadVentas;
+    private String foto;
 
     public String getNombreRestaurante() {
         return nombreRestaurante;
@@ -19,6 +20,14 @@ public class RestaurantesMasVentasDto implements Comparable<RestaurantesMasVenta
 
     public void setCantidadVentas(Integer cantidadVentas) {
         this.cantidadVentas = cantidadVentas;
+    }
+
+    public String getFoto() {
+        return foto;
+    }
+
+    public void setFoto(String foto) {
+        this.foto = foto;
     }
 
     @Override
