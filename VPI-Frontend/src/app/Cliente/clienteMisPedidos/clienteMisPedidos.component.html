@@ -19,6 +19,8 @@
                         <label for="search-box"><span class="fas fa-search"></span></label>
                         <input type="submit" (keyup)="onKey($event)" id="search-submit" />
                     </form>
+                    <button (click)="ordenarAsc()" type="button" class="btn btn-warning px-3"><i class="fas fa-lg fa-sort-numeric-up-alt"> </i></button>
+                    <button (click)="ordenarDesc()" type="button" class="btn btn-warning px-3"><i class="fas fa-lg fa-sort-numeric-down-alt"> </i></button>
                 </div>
             </nav>
 

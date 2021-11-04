@@ -43,6 +43,7 @@ export class ClienteMisPedidosComponent implements OnInit {
   busqueda: boolean = false;
   pedB: PedidoConReclamos[] = [];
   fecha: string = '';
+  pedOrder: PedidoConReclamos[]=[];
   
    
 
@@ -157,6 +158,45 @@ export class ClienteMisPedidosComponent implements OnInit {
     this.pedidos = of(this.pedFiltro);
   }
   }
+
+  ordenarAsc(){
+    this.pedidos.subscribe(
+      data => {
+        this.pedOrder = data;           
+      }
+    );
+    this.pedOrder.sort(function (a, b) {
+      if (a.idPedido > b.idPedido) {
+        return 1;
+      }
+      if (a.idPedido < b.idPedido) {
+        return -1;
+      }   
+      return 0;
+    });
+
+    this.pedidos = of(this.pedOrder);
+  }
+
+  ordenarDesc(){
+    this.pedidos.subscribe(
+      data => {
+        this.pedOrder = data;           
+      }
+    );
+    this.pedOrder.sort(function (a, b) {
+      if (a.idPedido < b.idPedido) {
+        return 1;
+      }
+      if (a.idPedido > b.idPedido) {
+        return -1;
+      }   
+      return 0;
+    });
+
+    this.pedidos = of(this.pedOrder);
+  }
+
 
 
 }
