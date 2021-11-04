@@ -69,6 +69,8 @@
                         <label for="search-box"><span class="fas fa-search"></span></label>
                         <input (keyup)="onKey($event)" type="submit" id="search-submit" />
                     </form>
+                    <button (click)="ordenarRestDesc()" type="button" class="btn btn-warning px-3"><i class="fas fa-lg fa-sort-alpha-up-alt"> </i></button>
+                    <button (click)="ordenarRestAsc()" type="button" class="btn btn-warning px-3"><i class="fas fa-lg fa-sort-alpha-down-alt"></i> </button>
                 </div>
                 <!--  <div class="input-group justify-content-center align-items-center text-center mb-2">
             <div class="form-outline">

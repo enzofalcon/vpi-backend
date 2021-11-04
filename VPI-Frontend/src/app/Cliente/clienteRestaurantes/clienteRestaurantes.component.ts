@@ -37,13 +37,13 @@ export class ClienteRestaurantesComponent implements OnInit {
   resP: Restaurante[] = [];
   resT: TopRest [] = [];
   resTop: TopRest [] = [];
+  resOrder: Restaurante[] = [];
 
 
 
 
   constructor(
     private clienteService: ClienteService, 
-    private restauranteService: RestauranteService,
     private router : Router,
     private activatedRoute : ActivatedRoute,
     private tokenService : TokenService,
@@ -205,13 +205,48 @@ export class ClienteRestaurantesComponent implements OnInit {
       }
       if (a.cantidadVentas > b.cantidadVentas) {
         return -1;
-      }
-     
+      }   
       return 0;
-    
     });
   }
   
+  ordenarRestAsc(){
+    this.restaurantes.subscribe(
+      data => {
+        this.resOrder = data;           
+      }
+    );
+    this.resOrder.sort(function (a, b) {
+      if (a.nombreRestaurante < b.nombreRestaurante) {
+        return 1;
+      }
+      if (a.nombreRestaurante > b.nombreRestaurante) {
+        return -1;
+      }   
+      return 0;
+    });
+
+    this.restaurantes = of(this.resOrder);
+  }
+
+  ordenarRestDesc(){
+    this.restaurantes.subscribe(
+      data => {
+        this.resOrder = data;           
+      }
+    );
+    this.resOrder.sort(function (a, b) {
+      if (a.nombreRestaurante > b.nombreRestaurante) {
+        return 1;
+      }
+      if (a.nombreRestaurante < b.nombreRestaurante) {
+        return -1;
+      }   
+      return 0;
+    });
+
+    this.restaurantes = of(this.resOrder);
+  }
 
 
 
