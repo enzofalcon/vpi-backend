@@ -86,6 +86,7 @@ export class AltaMenuComponent implements OnInit {
       });
       console.log(data);
       this.limpiarForm();
+      this.promocion = false;
       if((this.cantMenu = parseInt(localStorage.getItem('cantMenu')))<2){
         this.cantMenu++;
         localStorage.setItem('cantMenu', this.cantMenu.toString());
@@ -96,7 +97,7 @@ export class AltaMenuComponent implements OnInit {
           if(this.cantMenu==2)
           document.getElementById("progressBar").style.width = "66%"; 
                
-        this.promocion = false;
+       
        
       }  
       else{
