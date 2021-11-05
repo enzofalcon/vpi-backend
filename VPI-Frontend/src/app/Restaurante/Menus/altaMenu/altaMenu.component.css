@@ -30,7 +30,7 @@
 }
 select{
     border-radius: 30px;
-    width: 40vw;
+    width: 700px;
     margin-top: -25px;
 }
 .cont-select{
@@ -40,7 +40,7 @@ select{
 }
 .form-control{
     border-radius: 30px;
-    width: 30vw;
+    width: 420px;
 }
 .cont-form{
     display: flex;
