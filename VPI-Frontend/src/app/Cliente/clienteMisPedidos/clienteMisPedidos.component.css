@@ -112,7 +112,8 @@
 
 .item-list {
     font-family: 'Poppins', sans-serif;
-    font-size: 13px;
+    /* font-size: 13px; */
+    font-size: 15px;
 }
 
 .container {
@@ -146,6 +147,10 @@
 }
 
 td {
+    font-size: 18px;
+}
+
+th {
     font-size: 18px;
 }
 

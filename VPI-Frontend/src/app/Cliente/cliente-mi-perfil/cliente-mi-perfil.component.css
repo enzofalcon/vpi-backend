@@ -35,6 +35,14 @@ td > p{
     margin-top: 10px;
 }
 
+/* td {
+    font-size: 18px;
+} */
+
+th {
+    font-size: 18px;
+}
+
 table, .contitulo {
     margin-top: 25px;
 }

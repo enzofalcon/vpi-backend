@@ -43,8 +43,17 @@
 td > p{
     text-align: left;
     font-family: 'Poppins',sans-serif ;
-    font-size: 15px;
+    /* font-size: 15px; */
+    font-size: 18px;
     margin-top: 10px;
+}
+
+/* td {
+    font-size: 18px;
+} */
+
+th {
+    font-size: 18px;
 }
 
 table, .contitulo {

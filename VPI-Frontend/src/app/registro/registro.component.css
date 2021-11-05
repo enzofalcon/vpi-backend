@@ -54,7 +54,8 @@ p {
 	margin: 20px 0 30px;
 }
 span {
-	font-size: 12px;
+	/* font-size: 12px; */
+	font-size: 15px;
 }
 a {
 	color: #333;
@@ -66,7 +67,8 @@ button {
 	border-radius: 20px;
 	background-color: #ecb725;
 	color: #FFFFFF;
-	font-size: 12px;
+	/* font-size: 12px; */
+	font-size: 15px;
 	font-weight: bold;
 	padding: 12px 45px;
 	letter-spacing: 1px;

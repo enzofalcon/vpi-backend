@@ -3,9 +3,10 @@
 <div class="container">
     <div class=" row">
         <div id="eltitulo" class="contitulo redondo col-md-10">
-            <h3>Selecciona un período de tiempo para obtener</h3>
-
-            <div>
+            <div class="div-s title"><span>Balance de Ventas</span></div>
+            <h5 class="h5_t">Selecciona un período de tiempo para obtener el balance adecuado:</h5>
+            
+            <div class="fechas">
 
                 <mat-form-field>
                     <input [(ngModel)]="fechaSelec1" #minmaxInput matInput [min]="minDate" [max]="maxDate" [matDatepicker]="disabletext" placeholder="desde" disabled>
@@ -23,23 +24,14 @@
                     </mat-datepicker>
                 </mat-form-field>
 
-
-                <button mat-raised-button color="warn" (click)="buscar()" class="button">Buscar</button>
+<!-- color="warn" -->
+                <button mat-raised-button  (click)="buscar()" class="btn redondo btn-warning btn-rounded">Buscar</button>
             </div>
-
-
-
-            <div class="title div-s">
-                <span>Balance de Ventas</span>
-            </div>
-
         </div>
-
-
         <div id="div_balance" class="redondo col-md-10 bg-white">
 
 
-            <select class="filtro1" aria-label="Default select example" [(ngModel)]="opcionSeleccionada" (change)="seleccionarOpcion()">
+            <select class="filtro1 form-select" aria-label="Default select example" [(ngModel)]="opcionSeleccionada" (change)="seleccionarOpcion()">
                   <option value="0">Tipo de Venta</option>
                   <option value="Todo">Todo</option>
                   <option value="Efectivo">Efectivo</option>
@@ -55,7 +47,7 @@
                             <th>Fecha</th>
                             <th>Pago</th>
                             <th>Venta</th>
-                            <th>Devolucion</th>
+                            <th>Devolución</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -69,9 +61,7 @@
                             <td>${{pedido.precioTotal}}</td>
                             <td *ngIf="pedido.reclamos[0].estado === 'Reembolsado'"> ${{pedido.precioTotal}} </td>
 
-                            <td>
-
-                            </td>
+                            <td></td>
                         </tr>
                     </tbody>
                 </table>
@@ -81,13 +71,6 @@
                     <h5 class="total-price-h4">Total devoluciones: <b>${{totalDev}}</b></h5>
                     <h3 class="total-price-h4">Total : <b>${{total}}</b></h3>
                 </div>
-
-
-
-                <canvas id="myChart" width="400" height="400"></canvas>
-
-
-
             </div>
         </div>
     </div>

@@ -6,8 +6,8 @@
     width: auto;
     position: absolute;
     border-radius: 40px;
-    margin-top: 20px;
-    align-self: end;
+    margin-top: -20px;
+    margin-left: -20px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -19,6 +19,9 @@
     color: #ffff;
     font-size: 20px;
 } */
+
+.btn-warning{
+background-color: #fdcc46;}
 
 .title span{
     color: #ffff;
@@ -52,6 +55,13 @@ h2, h3, h4 {
     margin-left: 15px;
     color: #FDCB46;
 }
+
+.h5_t{
+    margin-top: 50px;
+    margin-left: 15px;
+    color: #FDCB46;
+}
+
 #div_balance {
     min-height: 400px;
     margin-left: auto;
@@ -66,12 +76,28 @@ h2, h3, h4 {
 .fecha{
     margin-left: 40px;
 }
+.fechas{
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 .filtro2{
-
     margin-left: 80px;
 }
 .filtro1{
-    margin-top: 100px;
-    margin-left: 30px;
+    margin-top: 40px;
+    margin-left: 20px;
+}
+td{
+    font-size: 18px;
+}
+th{
+    font-size: 18px;
+}
 
+select {
+    width: 300px;
+    border-radius: 30px;
 }

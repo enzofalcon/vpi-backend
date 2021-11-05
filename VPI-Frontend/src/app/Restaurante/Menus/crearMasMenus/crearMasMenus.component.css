@@ -3,7 +3,7 @@
 .title{
     background-color: #fdcc46;
     height: 50px;
-    width: 350px;
+    width: auto;
     position: absolute;
     border-radius: 40px;
     margin-top: -20px;
@@ -67,6 +67,8 @@
 
 .item-list{
     text-align: left;
+    /*  */
+    font-size: 15px;
 }
 
 .centrado{
