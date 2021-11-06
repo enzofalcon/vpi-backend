@@ -67,3 +67,7 @@ select{
 .progress-bar{
     background-color: #28a35a;
 }
+.titulo{
+    font-size: 17px;
+    font-weight: bold;
+}
