@@ -50,7 +50,8 @@ select{
 .imagen-select{
     margin-top: 35px;
 }
-.btn-primary{
+.btn-warning{
+    margin-top: 25px;
     width: 300px;
     border-radius: 30px;
 }

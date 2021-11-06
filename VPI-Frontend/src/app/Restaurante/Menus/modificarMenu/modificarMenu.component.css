@@ -26,7 +26,11 @@
     margin-left: 15px;
     margin-right: 15px;
 }
-
+.fa-times{
+    color: #ffff;
+    margin-right: 15px;
+    cursor: pointer;
+}
 .div-s:hover{
     background-color: #daa924;
     cursor: pointer;

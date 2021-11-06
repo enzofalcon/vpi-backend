@@ -169,6 +169,11 @@
     font-size: 19px;
     color: rgb(214, 70, 99);
 }
+.fa-times{
+    color: #ffff;
+    margin-right: 15px;
+    cursor: pointer;
+}
 .fa-clipboard-check{
     font-size: 20px;
     color: rgb(119, 241, 103); 

@@ -227,3 +227,8 @@ th {
     font-size: 19px;
     color: rgb(214, 70, 99);
 }
+.fa-times{
+    color: #ffff;
+    margin-right: 15px;
+    cursor: pointer;
+}
