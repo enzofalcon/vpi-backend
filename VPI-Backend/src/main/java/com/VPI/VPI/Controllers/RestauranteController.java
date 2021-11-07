@@ -266,4 +266,10 @@ public class RestauranteController{
         return restauranteService.balance(dto);
     }
 
+    @PostMapping("rechazarPedido")
+    public ResponseEntity<?> rechazarPedido (@RequestBody RechazoPedidoDto dto){
+        restauranteService.rechazarPedido(dto.getIdPedido(),dto.getMotivoRechazo());
+        return new ResponseEntity(HttpStatus.OK);
+    }
+
 }

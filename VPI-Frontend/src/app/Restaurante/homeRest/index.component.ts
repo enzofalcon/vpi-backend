@@ -7,6 +7,7 @@ import { Pedido } from 'src/app/models/Pedido/Pedido';
 import { PedidoConfirmar } from '../../models/Pedido/PedidoConfirmar';
 import { ToastrService } from 'ngx-toastr';
 import { Observable } from 'rxjs';
+import { RechazoPedido } from '../../models/Pedido/RechazoPedido';
 
 @Component({
   selector: 'app-index',
@@ -24,6 +25,8 @@ export class IndexComponent implements OnInit {
   tiempoE: number;
   pedidoConfirmar: PedidoConfirmar;
   abrirModal: boolean = false;
+  rechazo: RechazoPedido;
+  motivo: string;
 
 
   constructor(
@@ -96,6 +99,28 @@ export class IndexComponent implements OnInit {
           sessionStorage.setItem('fotoPerfil', data.foto)
       });
   
+    }
+
+    
+  rechazarPedido(){
+    this.rechazo = new RechazoPedido( this.pedidoSelecionado.idPedido, this.motivo);
+          
+    this.restauranteService.rechazarPedido(this.rechazo).subscribe(
+      data=> {
+        this.toastr.success('Pedido rechazado con exito', '',{
+          timeOut: 3000, positionClass: 'toast-top-center'
+        });
+        console.log(data);
+        this.cargarPedidosPendientes();
+        },
+        err=>{
+          //this.errMsj = err.error;
+         this.toastr.error( 'error', '',{
+            timeOut: 3000, positionClass: 'toast-top-center',
+          });
+         console.log(err);
+        }
+      );
     }
 
     

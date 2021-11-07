@@ -63,5 +63,6 @@ public interface IRestauranteService {
 
     List<PedidoDto> balance(BalanceDto dto);
     Boolean existeAgregado(String idRestaurante, String nombreAgragado);
+    void rechazarPedido(Integer idPedido, String motivo);
 
 }

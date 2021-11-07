@@ -19,6 +19,7 @@ import { MenuCategoria } from '../../models/Cliente/MenuCategoria';
 import { BalanceDto } from '../../models/Restaurante/BalanceDto';
 import { PedidoConReclamos } from '../../models/Pedido/PedidoConReclamos';
 import { ReclamoFiltro } from '../../models/Reclamo/ReclamoFiltro';
+import { RechazoPedido } from '../../models/Pedido/RechazoPedido';
 
 
 @Injectable({
@@ -137,6 +138,9 @@ constructor( private httpClient:HttpClient) { }
     return this.httpClient.post<PedidoConReclamos[]>(this.Base + 'restaurante/balance', dto);
   }
   
+  public rechazarPedido(dto: RechazoPedido): Observable<RechazoPedido> {
+    return this.httpClient.post<RechazoPedido>(this.Base + 'restaurante/rechazarPedido', dto);
+  }
   
 
 

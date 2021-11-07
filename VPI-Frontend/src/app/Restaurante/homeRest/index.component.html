@@ -36,35 +36,14 @@
                                 <td>{{pedido.precioTotal}}</td>
                                 <td>
                                     <a data-mdb-toggle="tooltip" title="Información Adicional"><i class="fas fa-search expanded" data-mdb-toggle="modal" attr.data-mdb-target="#detallesPedidosPendientes{{pedido.idPedido}}" aria-expanded="false" aria-controls="test"></i></a>
- 
+
                                     <!--ACÁ REDIRIGE A CALIFICAR CLIENTE-->
                                     <a data-mdb-toggle="tooltip" title="Calificar Cliente" href=""><i class="fas fa-star"></i></a>
                                 </td>
                             </tr>
-                            <!-- <tr *ngFor="let item of pedido.items" class=" collapse" id="test">
-                                <td>
-                                    <ul class=" list-unstyled fw-normal pb-1 small mt-1 mb-0 ">
-                                        <li class="item-list"><b>Comentario:</b> {{pedido.comentario}}</li>
-                                        <li *ngIf="pedido.pagoAcreditado" class="item-list"><b>Pago:</b> Acreditado </li>
-                                        <li *ngIf="!pedido.pagoAcreditado" class="item-list"><b>Pago:</b> Pendiente </li>
-                                        <li class="item-list"><b>Tiempo de entrega:</b>{{pedido.tiempoE}} </li>
 
-                                    </ul>
-                                </td>
-                                <li class="list-unstyled_li item-list"><b>Items:</b> </li>
-                                <td>Cantidad: {{item.cantidad}}</td>
-                                <td>Menu y extras: {{item.nombre}}</td>
-                                <td>
-                                    <!--ACÁ REDIRIGE A APROBAR PEDIDO
-                                    <a><i class="fas fa-clipboard-check"  data-mdb-toggle="modal" data-mdb-target="#confirmacionModal"
-                                     (click)="seleccionar(pedido)"></i></a>
 
-                                    <!--ACÁ REDIRIGE A RECHAZAR PEDIDO
-                                    <a href=""><i class="fas fa-times"></i></a>
-                                </td>
-                            </tr> -->
-
-                             <div class="modal fade" attr.id="detallesPedidosPendientes{{pedido.idPedido}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal fade" id="detalleModal" attr.id="detallesPedidosPendientes{{pedido.idPedido}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                                 <div class="modal-dialog">
                                     <div class="modal-content">
                                         <div class="modal-header">
@@ -81,67 +60,67 @@
                                             </ul>
                                             <li class="list-unstyled_li item-list"><b>Items:</b> </li>
                                             <ul *ngFor="let item of pedido.items" class=" fw-normal pb-1 small mt-1 mb-0 ">
-                                            <li class="item-list"><b>Menu y extras: </b>{{item.nombre}}</li>
-                                            <li class="item-list"><b>Cantidad: </b>{{item.cantidad}}</li>
-                                            
+                                                <li class="item-list"><b>Menu y extras: </b>{{item.nombre}}</li>
+                                                <li class="item-list"><b>Cantidad: </b>{{item.cantidad}}</li>
+
                                             </ul>
                                         </div>
 
                                         <div class="modal-footer">
                                             <!--ACÁ REDIRIGE A APROBAR PEDIDO-->
-                                            <a data-mdb-toggle="tooltip" title="Confirmar Pedido"><i class="fas fa-clipboard-check"  data-mdb-toggle="modal" data-mdb-target="#confirmacionModal"
-                                                (click)="seleccionar(pedido)"></i></a>
+                                            <a data-mdb-toggle="tooltip" title="Confirmar Pedido"><i class="fas fa-clipboard-check"  data-mdb-toggle="modal" data-mdb-target="#confirmacionModal" (click)="seleccionar(pedido)" data-mdb-dismiss="modal" ></i></a>
                                             <!--ACÁ REDIRIGE A RECHAZAR PEDIDO-->
-                                            <a href="" data-mdb-toggle="tooltip" title="Rechazar Pedido"><i class="fas fa-times fa-times_rechazar"></i></a>
-
+                                            <a data-mdb-toggle="tooltip" title="Rechazar Pedido"><i class="fas fa-times fa-times_rechazar" data-mdb-toggle="modal" data-mdb-target="#rechazoModal" (click)="seleccionar(pedido)" data-mdb-dismiss="modal" ></i></a>
                                             <button type="button" class="btn btn-danger btn-rounded" data-mdb-ripple-color="dark" data-mdb-dismiss="modal"> Cerrar</button>
                                         </div>
                                     </div>
                                 </div>
-                            </div> 
+                            </div>
                         </tbody>
                     </table>
                 </div>
 
-                <!--Modal Confirmar Pedido-->
-                <div *ngIf="abrirModal" class="modal top fade" id="confirmacionModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-mdb-backdrop="static" data-mdb-keyboard="false">
+
+                <!-- Second Confirmar Pedido -->
+                <div class="modal top fade" id="confirmacionModal" aria-hidden="true" aria-labelledby="exampleModalToggleLabel22" tabindex="-1">
                     <div class="modal-dialog modal-lg  modal-dialog-centered">
                         <div class="modal-content">
                             <div class="modal-header">
-                                <h5 class="modal-title" id="exampleModalLabel">Confirmar Pedido</h5>
+                                <h5 class="modal-title" id="exampleModalToggleLabel22">Confirmar Pedido</h5>
                                 <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
                             </div>
                             <div class="modal-body">
-                                <table class="table table-striped">
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">Id Pedido</th>
-                                            <th scope="col">Costo</th>
-                                            <th scope="col">Dirección</th>
-                                            <th scope="col">Ingrese tiempo de entrega</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td>{{pedidoSelecionado.idPedido}}</td>
-                                            <td>{{pedidoSelecionado.precioTotal}}</td>
-                                            <td>{{pedidoSelecionado.direccion}}</td>
-                                            <td>
-                                                <div class="form-outline" (ngSubmit)="confirmarPedido()" novalidate>
-                                                    <input type="number" id="form12" class="form-control" [(ngModel)]="tiempoE" />
-                                                    <label class="form-label" for="form12">Minutos</label>
-                                                </div>
-                                            </td>
-                                        </tr>
+                                <div class="modal-body text-center" *ngIf="abrirModal">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Id Pedido</th>
+                                                <th scope="col">Costo</th>
+                                                <th scope="col">Dirección</th>
+                                                <th scope="col">Ingrese tiempo de entrega</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>{{pedidoSelecionado.idPedido}}</td>
+                                                <td>{{pedidoSelecionado.precioTotal}}</td>
+                                                <td>{{pedidoSelecionado.direccion}}</td>
+                                                <td>
+                                                    <div class="form-outline" (ngSubmit)="confirmarPedido()" novalidate>
+                                                        <input type="number" id="form12" class="form-control" [(ngModel)]="tiempoE" />
+                                                        <label class="form-label" for="form12">Minutos</label>
+                                                    </div>
+                                                </td>
+                                            </tr>
 
-                                    </tbody>
-                                </table>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                             <div class="modal-footer">
-                                <button type="button" class="btn btn-rounded btn-outline-danger" data-mdb-dismiss="modal">
-                                Cancelar
-                            </button>
-                                <button type="button" class="btn btn-rounded btn-warning" (click)="confirmarPedido()" data-mdb-dismiss="modal">Confirmar</button>
+                                <button class="btn btn-danger btn-rounded btn-lg" data-mdb-toggle="modal" data-mdb-dismiss="modal"> Cancelar </button>
+                                <button type="button" class="centrado btn btn-warning btn-rounded" (click)="confirmarPedido()" data-mdb-toggle="modal" data-mdb-dismiss="modal">Confirmar</button>
+
                             </div>
                         </div>
                     </div>
@@ -205,3 +184,51 @@
 
 
 </div>
+
+
+
+<!-- Second rechazar Pedido -->
+<div class="modal top fade" id="rechazoModal" aria-hidden="true" aria-labelledby="exampleModalToggleLabel22" tabindex="-1">
+    <div class="modal-dialog modal-lg  modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalToggleLabel22">Rechazar Pedido</h5>
+                <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-body text-center" *ngIf="abrirModal">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th scope="col">Id Pedido</th>
+                                <th scope="col">Costo</th>
+                                <th scope="col">Dirección</th>
+                                <th scope="col">Ingrese motivo de rechazo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>{{pedidoSelecionado.idPedido}}</td>
+                                <td>{{pedidoSelecionado.precioTotal}}</td>
+                                <td>{{pedidoSelecionado.direccion}}</td>
+                                <td>
+                                    <div class="form-outline" (ngSubmit)="rechazarPedido()" novalidate>
+                                        <input type="text" id="form12" class="form-control" [(ngModel)]="motivo" />
+                                        <label class="form-label" for="form12">Motivo</label>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger btn-rounded btn-lg" data-mdb-toggle="modal" data-mdb-dismiss="modal"> Cancelar </button>
+                <button type="button" class="centrado btn btn-warning btn-rounded" (click)="rechazarPedido()" data-mdb-toggle="modal" data-mdb-dismiss="modal">Confirmar</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Cierre modal -->

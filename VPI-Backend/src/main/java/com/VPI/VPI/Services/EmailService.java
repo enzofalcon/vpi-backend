@@ -190,6 +190,8 @@ public class EmailService {
         }catch (MessagingException e){
             e.printStackTrace();
         }
+
+
     }
 
 
@@ -217,6 +219,31 @@ public class EmailService {
         }catch (MessagingException e){
             e.printStackTrace();
         }
+    }
+
+    public void sendEmailRechazarPedido(String email , String motivo){
+        MimeMessage message =  javaMailSender.createMimeMessage();
+        try{
+            MimeMessageHelper helper = new MimeMessageHelper( message,true);
+            Context context = new Context();
+
+            Map<String, Object> model = new HashMap<>();
+            //model.put("userName", emailDto.getUserName());
+            model.put("motivo",motivo);
+            context.setVariables(model);
+
+
+            String htmlText= templateEngine.process("email-template-rechazo-pedido",context);
+            helper.setFrom("notificacionesVPI@gmail.com");
+            helper.setTo(email);
+            helper.setSubject("Pedido rechazado");
+            helper.setText(htmlText,true);
+            javaMailSender.send(message);
+        }catch (MessagingException e){
+            e.printStackTrace();
+        }
+
+
     }
 
 

@@ -851,4 +851,16 @@ public class RestauranteService implements IRestauranteService {
         return agregadoRepository.existsByRestauranteAndNombre(restaurante, nombreAgragado);
     }
 
+    @Override
+    public void rechazarPedido(Integer idPedido, String motivo) {
+        Optional<PedidoEntity> pedidoOpt = pedidoRepository.findByIdPedido(idPedido);
+        PedidoEntity pedidoEntity = pedidoOpt.get();
+        if(pedidoEntity.getEstado().equals(PedidoEntity.EstadoPedido.Pendiente)){
+            pedidoEntity.setComentarioEstado(motivo);
+            pedidoEntity.setEstado(PedidoEntity.EstadoPedido.Rechazado);
+        }
+        pedidoRepository.save(pedidoEntity);
+        emialService.sendEmailRechazarPedido(pedidoEntity.getClienteEmail(), motivo);
+    }
+
 }
