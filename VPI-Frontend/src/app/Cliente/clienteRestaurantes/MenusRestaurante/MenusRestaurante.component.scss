@@ -52,7 +52,8 @@ p {
 .col-md-3 {
     background-color: #ffff;
     margin-top: 10px;
-    height: 170px;
+    min-height: 170px;
+    max-height: 210px;
     width: 280px;
     padding: 50px;
     border-radius: 30px;
@@ -74,7 +75,7 @@ p {
 }
 
 .p {
-    font-size: 12px;
+    font-size: 15px;
 }
 
 .fa-twitter {
@@ -95,7 +96,8 @@ p {
 .col-md-9 {
     background-color: #fff0cc;
     margin-top: 10px;
-    height: 290px;
+    min-height: 290px;
+    max-height: 310px;
     width: 1000px;
     padding: 50px;
     border-radius: 30px;
@@ -277,6 +279,11 @@ select {
 .fa-times-circle {
     font-size: 19px;
     color: rgb(214, 70, 99);
+}
+.fa-times{
+    color: #ffff;
+    margin-right: 15px;
+    cursor: pointer;
 }
 
 .navbar {

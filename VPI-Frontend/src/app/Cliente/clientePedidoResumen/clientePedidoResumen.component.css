@@ -58,7 +58,11 @@
 .card-menu {
     margin-top: 5px;
 }
-
+.fa-times{
+    color: #ffff;
+    margin-right: 15px;
+    cursor: pointer;
+}
 .container-btn {
     margin-top: 50px;
     display: flex;

@@ -59,7 +59,11 @@ th {
 table, .contitulo {
     margin-top: 25px;
 }
-
+.fa-times{
+    color: #ffff;
+    margin-right: 15px;
+    cursor: pointer;
+}
 .redondo {
     border-radius: 30px;
 }

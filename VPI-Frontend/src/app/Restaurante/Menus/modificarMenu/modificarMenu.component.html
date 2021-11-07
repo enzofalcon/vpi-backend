@@ -90,8 +90,9 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalToggleLabel1">Agregados del menu: {{menu.nombre}}</h5>
-                <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
-            </div>
+                <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+<!--                 <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
+ -->            </div>
             <div class="modal-body" *ngIf="abrirModal">
                 <h5 *ngIf="!(agregados.length > 0)"> Este menu no tiene agregados</h5>
                 <table *ngIf="agregados.length>0" class="table">
@@ -119,8 +120,9 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalToggleLabel22">Quitar agregado</h5>
-                <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
-            </div>
+                <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+<!--                 <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
+ -->            </div>
             <div class="modal-body">
                 <div class="modal-body text-center" *ngIf="abrirModalE">
                     <h6 class="delete-h6">Se quitara el agregado: {{agregadoSeleccionado.nombre}}</h6>
@@ -142,8 +144,9 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalToggleLabel22">Asociar Agregados</h5>
-                <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
-            </div>
+                <i class="fas fa-times" data-mdb-dismiss="modal"></i>
+<!--                 <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Close"></button>
+ -->            </div>
             <div class="modal-body">
                 <form [formGroup]="checkArray" (ngSubmit)="asociarAgregados()">
                     <div class="card  shadow-0 " style="max-width: 30rem;">
