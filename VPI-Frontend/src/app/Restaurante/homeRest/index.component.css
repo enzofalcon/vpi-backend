@@ -154,3 +154,8 @@ td, th{
     color: #ec2525;
     cursor: pointer;
 }
+.fa-times{
+    color: #ffff;
+    margin-right: 15px;
+    cursor: pointer;
+}
