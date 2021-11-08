@@ -6,6 +6,8 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { StarComponent } from './Cliente/clienteRestaurantes/MenusRestaurante/star/star.component';
 
+import { NgxPayPalModule } from 'ngx-paypal';
+
 
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -95,6 +97,7 @@ import { MomentDateModule } from '@angular/material-moment-adapter';
     MatInputModule,
     MatButtonModule,
     MatSelectModule,
+    NgxPayPalModule
     //MomentDateModule
   ],
   providers: [ interceptorProvider,

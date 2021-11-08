@@ -7,7 +7,8 @@ export const environment = {
   emailChangePassUrl: 'http://localhost:8282/auth/emailChangePassword',
   changePassUrl: 'http://localhost:8282/auth/changePassword',
   base: 'http://localhost:8282/',
-  s3url: 'https://vapaistorage.s3.sa-east-1.amazonaws.com'
+  s3url: 'https://vapaistorage.s3.sa-east-1.amazonaws.com',
+  clientid: 'AdCO55idlXWVGn-k9OwWplYcPz-5ehRapJGdXkbWM20puVfRali0wOI000qEJF67lwgPc1vcqD3lJPQs'
 };
 
 /*

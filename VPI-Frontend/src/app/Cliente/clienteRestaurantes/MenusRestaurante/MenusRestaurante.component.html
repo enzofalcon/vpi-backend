@@ -197,7 +197,7 @@
                             <h6>Forma de pago</h6>
                             <select class="form-select" aria-label="Default select example" [(ngModel)]="pagoSeleccionado" (change)="seleccionarPago()">
                             <option selected value="1">Efectivo</option>
-                            <option value="2">OnLine</option>
+                            <option value="2">PayPal</option>
                         </select>
                         </div>
                         <br>
@@ -207,9 +207,14 @@
                                 <label class="form-label" for="textAreaExample">Comentarios</label>
                             </div>
                             <br>
-                            <div class="container-btn">
-                                <button type="button" class="btn btn-warning btn-rounded btn-l" (click)="confirmarPedido()">Pagar</button>
+                            <div *ngIf="!pagoOnline" class="container-btn">
+                                <button type="button" class="btn btn-warning btn-rounded btn-l" (click)="confirmarPedido()">Realizar pedido</button>
+                                
                             </div>
+                            <div *ngIf="pagoOnline">
+                                <ngx-paypal [config]="payPalConfig"></ngx-paypal>
+                            </div>
+                           
                         </div>
                     </div>
 

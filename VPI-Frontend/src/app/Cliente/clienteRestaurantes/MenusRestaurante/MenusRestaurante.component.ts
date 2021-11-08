@@ -14,6 +14,8 @@ import { Calificacion } from 'src/app/models/Cliente/Calificacion';
 import { Direccion } from 'src/app/models/Cliente/Direccion';
 import { Pedido } from 'src/app/models/Pedido/Pedido';
 import { MenuCategoria } from '../../../models/Cliente/MenuCategoria';
+import { ICreateOrderRequest, IPayPalConfig } from 'ngx-paypal';
+import { throwToolbarMixedModesError } from '@angular/material';
 
 @Component({
   selector: 'app-MenusRestaurante',
@@ -21,6 +23,8 @@ import { MenuCategoria } from '../../../models/Cliente/MenuCategoria';
   styleUrls: ['./MenusRestaurante.component.scss']
 })
 export class MenusRestauranteComponent implements OnInit {
+
+  public payPalConfig ? : IPayPalConfig;
 
   s3Url: string = environment.s3url;
   nombreRestaurante: string;
@@ -100,6 +104,7 @@ export class MenusRestauranteComponent implements OnInit {
     
 }
   ngOnInit(){
+   
     this.cargarMenus();
     this.costoAgregdo=0;
     this.cantModal=1;
@@ -435,10 +440,16 @@ limpiarForm(){
   }
 
   seleccionarPago() {
-    if (this.pagoSeleccionado === '2')
+    if (this.pagoSeleccionado === '2'){
       this.pagoOnline = true;
-      else
-      this.pagoOnline = false;
+      console.log('seleccionarPago ' + this.totalConEnvio.toString())
+      this.initConfig();
+      this.pagoAcreditado = true
+    }
+      else{
+        this.pagoOnline = false;
+        this.pagoAcreditado = false
+      }
   }
 
   cambiarDireccion(direccion: Direccion){
@@ -447,6 +458,7 @@ limpiarForm(){
   }
 
   confirmarPedido(){
+    
     this.pedido = new Pedido(null, this.email, this.restaurante.email, this.pagoOnline, this.pagoAcreditado,
     this.comentario, this.totalConEnvio, this.itemArray, this.direccion);
           
@@ -555,6 +567,77 @@ limpiarForm(){
       }
     );
   }
+
+  initConfig() {
+    
+    let preciopaypal = this.totalConEnvio/45;
+    let preciofinalpaypal = preciopaypal.toFixed(2)
+
+    this.payPalConfig = {
+        currency: 'USD',
+        clientId: environment.clientid,
+        createOrderOnClient: (data) => < ICreateOrderRequest > {
+            intent: 'CAPTURE',
+            purchase_units: [{
+                amount: {
+                    currency_code: 'USD',
+                    value: preciofinalpaypal,
+                    breakdown: {
+                        item_total: {
+                            currency_code: 'USD',
+                            value: preciofinalpaypal,
+                        }
+                    }
+                },
+
+                
+                items: [{
+                    name: 'Pedido de comida',
+                    quantity: '1',
+                    category: 'DIGITAL_GOODS',
+                    unit_amount: {
+                        currency_code: 'USD',
+                        value: preciofinalpaypal,
+                    },
+                }]
+            }]
+        },
+        advanced: {
+            commit: 'true'
+        },
+        style: {
+            label: 'paypal',
+            layout: 'vertical'
+        },
+        onApprove: (data, actions) => {
+            console.log('onApprove - transaction was approved, but not authorized', data, actions);
+            actions.order.get().then(details => {
+                console.log('onApprove - you can get full order details inside onApprove: ', details);
+            });
+
+            this.confirmarPedido();
+
+        },
+        onClientAuthorization: (data) => {
+            console.log('onClientAuthorization - you should probably inform your server about completed transaction at this point', data);
+            
+        },
+        onCancel: (data, actions) => {
+            console.log('OnCancel', data, actions);
+            
+
+        },
+        onError: err => {
+            console.log('OnError', err);
+            
+        },
+        onClick: (data, actions) => {
+            console.log('onClick', data, actions);
+            
+        },
+    };
+}
+
       
 
   
