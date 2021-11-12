@@ -121,6 +121,9 @@ public class ClienteService implements IClienteService {
             pedidoDto.setPrecioTotal(p.getPrecioTotal());
             pedidoDto.setEstado(p.getEstado());
             pedidoDto.setFecha(p.getFecha());
+            pedidoDto.setDireccion(p.getDireccion());
+            pedidoDto.setTiempoE(p.getTiempoE());
+            pedidoDto.setComentarioEstado(p.getComentarioEstado());
 
             List<ItemEntity> items = itemRepository.findByPedido(p);
             List<AltaItemDto> itemDtos = new ArrayList<>();
