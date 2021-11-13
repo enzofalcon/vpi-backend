@@ -42,13 +42,23 @@
               <div class="col-md-6">
                 <div class="mb-3">
                   <label class="form-label" for="registerUsername">Celular</label>
-                  <input type="number"  name="celular" id="celular" class="form-control" [(ngModel)]="celular" required />
+                  <input type="text" name="celular" id="celular" [(ngModel)]="celular" required class="form-control"  pattern="^\d{8,9}$" #celularref="ngModel"/>
+                  <div *ngIf="celularref.errors &&(celularref.touched || celularref.dirty)" class ="alert alert-danger">
+                  <div [hidden]="!celularref.errors?.pattern">
+                    Celular inválido
+                  </div>
+                  </div>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="mb-3">
-                  <label class="form-label" for="registerEmail">Email</label>
-                  <input type="email"  name="email" id="email" class="form-control" [(ngModel)]="email" required />
+                <label class="form-label" for="registerUsername">Email</label>
+                <input type="email" name="email" id="email" class="form-control"  pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$" #emailref="ngModel" [(ngModel)]="email" required/>
+                <div *ngIf="emailref.errors &&(emailref.touched || emailref.dirty)" class ="alert alert-danger">
+                 <div [hidden]="!emailref.errors?.pattern">
+                   Correo inválido
+                 </div> 
+                </div>
                 </div>
               </div>
             </div>
@@ -66,8 +76,13 @@
                 </div>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary btn-block mb-3" style="background-color: #FFA900;" >Registrarse</button>
-        </form>
+            <div *ngIf="!((emailref.errors &&(emailref.touched || emailref.dirty)) || (celularref.errors &&(celularref.touched || celularref.dirty))|| email == '' || nombre == '' || apellido == '' || celular == '' || password == '')">
+              <button type="submit" class="btn btn-primary btn-block mb-3" style="background-color: #FFA900;"  >Registrarse</button>
+            </div>
+            <div *ngIf="((emailref.errors &&(emailref.touched || emailref.dirty)) || (celularref.errors &&(celularref.touched || celularref.dirty))|| email == '' || nombre == '' || apellido == '' || celular == '' || password == '')">
+              <button type="submit" class="btn btn-primary btn-block mb-3" style="background-color: #FFA900;" disabled >Registrarse</button>
+            </div>
+         </form>
         </div>
     
     
@@ -102,21 +117,43 @@
             <div class="row">
               <div class="col-md-6">
                 <label class="form-label" for="registerUsername">Celular</label>
-                <input type="number" name="celular" id="celular" class="form-control" [(ngModel)]="celular" required />
+                <input type="text" name="celular" id="celular" [(ngModel)]="celular" required class="form-control"  pattern="^\d{8,9}$" #celularref="ngModel"/>
+                <div *ngIf="celularref.errors &&(celularref.touched || celularref.dirty)" class ="alert alert-danger">
+                <div [hidden]="!celularref.errors?.pattern">
+                  Celular inválido
+                </div>
+                </div>
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="registerUsername">Número de habilitación</label>
-                <input type="number" name="nroHabilitacion" id="nroHa" class="form-control" [(ngModel)]="nroHabilitacion" required />
+                <input type="text" name="nroHabilitacion" id="nroHabilitacion" [(ngModel)]="nroHabilitacion" required class="form-control"  pattern="^\d+$" #nroHabref="ngModel"/>
+                <div *ngIf="nroHabref.errors &&(nroHabref.touched || nroHabref.dirty)" class ="alert alert-danger">
+                <div [hidden]="! nroHabref.errors?.pattern">
+                  Número de habilitación inválido
+                </div>
+                </div>
               </div>
             </div>
             <div class="row">
               <div class="col-md-6">
                 <label class="form-label" for="registerUsername">RUT</label>
-                <input type="number" name="rut" id="rut" class="form-control" [(ngModel)]="rut" required />
+                <input type="text" name="rut" id="rut" [(ngModel)]="rut"  required class="form-control"  pattern="^\d+$" #rutref="ngModel"/>
+                <div *ngIf="rutref.errors &&(rutref.touched || rutref.dirty)" class ="alert alert-danger">
+                <div [hidden]="! rutref.errors?.pattern">
+                  RUT inválido
+                </div>
+                </div>
+
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="registerUsername">Precio de envío</label>
-                <input type="number" name="precioEnvio" id="precioEnvio" class="form-control" [(ngModel)]="precioEnvio" required />
+                <input type="number" name="precioEnvio" id="precioEnvio" [(ngModel)]="precioEnvio" required class="form-control"  pattern="^\d+$" #precioref="ngModel"/>
+                <div *ngIf="precioref.errors &&(precioref.touched || precioref.dirty)" class ="alert alert-danger">
+                <div [hidden]="! precioref.errors?.pattern">
+                  Precio de envío inválido
+                </div>
+                </div>
+
               </div>
             </div>
             <div class="row">
@@ -126,7 +163,14 @@
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="registerUsername">Email</label>
-                <input type="email" name="email" id="email" class="form-control" [(ngModel)]="email" required/>
+                <input type="email" name="email" id="email" class="form-control"  pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$" #emailref="ngModel" [(ngModel)]="email" required/>
+                <div *ngIf="emailref.errors &&(emailref.touched || emailref.dirty)" class ="alert alert-danger">
+                 <div [hidden]="!emailref.errors?.pattern">
+                   Correo inválido
+                 </div> 
+                </div>
+              
+              
               </div>
             </div>
             <div class="row">
@@ -139,7 +183,14 @@
                 <input class="form-outline form-control form-control-lg" type="file" #file placeholder="Subir foto" (change)="subirIcono(file.files)" class="file"/>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary btn-block mb-3" style="background-color: #FFA900;" >Registrarse</button>
+            <div *ngIf="!((emailref.errors &&(emailref.touched || emailref.dirty)) || (celularref.errors &&(celularref.touched || celularref.dirty)) || (nroHabref.errors &&(nroHabref.touched || nroHabref.dirty)) || 
+            (rutref.errors &&(rutref.touched || rutref.dirty)) || (precioref.errors &&(precioref.touched || precioref.dirty)) || email=='' || razonSocial=='' || horario=='' || celular=='' ||nroHabilitacion=='' || rut=='' || direccion=='' || password=='')">
+              <button type="submit" class="btn btn-primary btn-block mb-3" style="background-color: #FFA900;"  >Registrarse</button>
+            </div>
+            <div *ngIf="((emailref.errors &&(emailref.touched || emailref.dirty)) || (celularref.errors &&(celularref.touched || celularref.dirty)) || (nroHabref.errors &&(nroHabref.touched || nroHabref.dirty)) || 
+            (rutref.errors &&(rutref.touched || rutref.dirty)) || (precioref.errors &&(precioref.touched || precioref.dirty)) || email==''  || razonSocial=='' || horario=='' || celular=='' ||nroHabilitacion=='' || rut=='' || direccion=='' || password=='')">
+              <button type="submit" class="btn btn-primary btn-block mb-3" style="background-color: #FFA900;" disabled >Registrarse</button>
+            </div>
             <br>
          </form>
         </div>
