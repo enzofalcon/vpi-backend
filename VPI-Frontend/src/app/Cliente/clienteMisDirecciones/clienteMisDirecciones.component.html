@@ -66,15 +66,24 @@
                                                 <div class="row">
                                                     <div class="col-sm-3">
                                                         <div class="form-outline">
-                                                            <label>Numero</label>
-                                                            <input type="text" id="numero" name="numero" class="form-control form-control-lg" [(ngModel)]="numero" value="{{direccionSeleccionada.numero}}" />
-
+                                                            <input type="text" name="nro" id="nro" class="form-control" [(ngModel)]="numero" required pattern="\d+$" #nroref="ngModel" value="{{direccionSeleccionada.numero}}"/>
+                                                            <label class="form-label" for="formControlLg">Número</label>
+                                                        </div>
+                                                        <div *ngIf="nroref.errors &&(nroref.touched || nroref.dirty)" class ="alert alert-danger">
+                                                            <div [hidden]="! nroref.errors?.pattern">
+                                                              Número inválido
+                                                            </div>
                                                         </div>
                                                     </div>
                                                     <div class="col-sm-3">
                                                         <div class="form-outline">
-                                                            <label>Apto</label>
-                                                            <input type="text" id="formControlLg" name="apto" class="form-control form-control-lg" [(ngModel)]="apto" value="{{direccionSeleccionada.apto}}" />
+                                                            <input type="text" name="apto" id="nro" class="form-control"  [(ngModel)]="apto" required pattern="^\d+$" #aptoref="ngModel" value="{{direccionSeleccionada.apto}}"/>
+                                                            <label class="form-label" for="formControlLg">Apto</label>
+                                                        </div>
+                                                        <div *ngIf="aptoref.errors &&(aptoref.touched || aptoref.dirty)" class ="alert alert-danger">
+                                                            <div [hidden]="! aptoref.errors?.pattern">
+                                                              Apto inválido
+                                                            </div>
                                                         </div>
                                                     </div>
                                                     <div class="col">
@@ -167,14 +176,24 @@
                                         <div class="row">
                                             <div class="col-sm-3">
                                                 <div class="form-outline">
-                                                    <input type="number" name="numero" id="nombre" class="form-control" [(ngModel)]="numero" required />
-                                                    <label class="form-label" for="formControlLg">Numero</label>
+                                                    <input type="text" name="nro" id="nro" class="form-control" [(ngModel)]="numero" required pattern="^\d+$" #nroref="ngModel"/>
+                                                    <label class="form-label" for="formControlLg">Número</label>
+                                                </div>
+                                                <div *ngIf="nroref.errors &&(nroref.touched || nroref.dirty)" class ="alert alert-danger">
+                                                    <div [hidden]="! nroref.errors?.pattern">
+                                                      Número inválido
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="col-sm-3">
                                                 <div class="form-outline">
-                                                    <input type="text" name="apto" id="nombre" class="form-control" [(ngModel)]="apto" required />
+                                                    <input type="text" name="apto" id="nro" class="form-control"  [(ngModel)]="apto" required pattern="^\d+$" #aptoref="ngModel"/>
                                                     <label class="form-label" for="formControlLg">Apto</label>
+                                                </div>
+                                                <div *ngIf="aptoref.errors &&(aptoref.touched || aptoref.dirty)" class ="alert alert-danger">
+                                                    <div [hidden]="! aptoref.errors?.pattern">
+                                                      Apto inválido
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="col">
@@ -199,9 +218,14 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="modal-footer text-center">
+                                    <div class="modal-footer text-center" *ngIf="!( numero == '' || apto == '' || nombre=='' || calle == '' || esquina=='' || barrio == '' || (nroref.errors &&(nroref.touched || nroref.dirty))|| (aptoref.errors &&(aptoref.touched || aptoref.dirty))); else btnDisabled">
                                         <button type="submit" class="centrado btn btn-warning btn-rounded" (click)="registrarDireccion()" data-mdb-dismiss="modal">Confirmar Dirección</button>
                                     </div>
+                                    <ng-template #btnDisabled>
+                                        <div class="modal-footer text-center">
+                                            <button type="submit" class="centrado btn btn-warning btn-rounded" (click)="registrarDireccion()" data-mdb-dismiss="modal" disabled>Confirmar Dirección</button>
+                                        </div>
+                                    </ng-template>
                                 </div>
                             </form>
                         </div>

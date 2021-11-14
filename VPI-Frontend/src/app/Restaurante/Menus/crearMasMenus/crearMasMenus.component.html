@@ -62,12 +62,22 @@
                     <div class="border border-warning col-md-2">
                         <div>
                             <div class="form-outline">
-                                <input type="number" id="typeNumber" name="costo" class=" border form-control form-control-lg" [(ngModel)]="costo" required />
+                                <input type="number" id="typeNumber" name="costo" class=" border form-control form-control-lg" [(ngModel)]="costo" required pattern="^\d+$" #costoref="ngModel"/>
                                 <label class="form-label" for="typeNumber">Costo</label>
                             </div>
+                            <div *ngIf="costoref.errors &&(costoref.touched || costoref.dirty)" class ="alert alert-danger">
+                                <div [hidden]="! costoref.errors?.pattern">
+                                  Costo inválido
+                                </div>
+                            </div>
                             <div class="form-outline" *ngIf="isPromo">
-                                <input type="number" name="descuento" id="typeNumber" class=" border form-control form-control-lg" [(ngModel)]="descuento" />
+                                <input type="number" name="descuento" id="typeNumber" class=" border form-control form-control-lg" [(ngModel)]="descuento" required pattern="^\d+$" #descuentoref="ngModel" />
                                 <label class="form-label" for="typeNumber">Descuento</label>
+                            </div>
+                            <div *ngIf="descuento > 100 || descuento < 0" class ="alert alert-danger">
+                                <div [hidden]="! descuentoref.errors?.pattern">
+                                  Descuento inválido
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -81,9 +91,15 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col text-center">
+                    <div class="col text-center" *ngIf="!((costoref.errors &&(costoref.touched || costoref.dirty) || nombre == '' || descripcion == '' || costo == undefined || categoria == '0' || categoria == undefined || descuento > 100 || descuento < 0)); else btnDisabled">
                         <button type="submit" data-mdb-toggle="modal" data-mdb-target="#crearMenuModal" class="btn btn-warning btn-rounded">Confirmar Menú / Promoción</button>
                     </div>
+                    <ng-template #btnDisabled>
+                        <div class="col text-center">
+                            <button type="submit" data-mdb-toggle="modal" data-mdb-target="#crearMenuModal" class="btn btn-warning btn-rounded" disabled>Confirmar Menú / Promoción</button>
+                        </div>
+                    </ng-template>
+\
                     <div class="modal fade" id="crearMenuModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                         <div class="modal-dialog">
                             <div class="modal-content">
