@@ -45,6 +45,9 @@ public class ClienteController {
 
     @PostMapping("/agregarDireccion")
     public ResponseEntity<?> agregarDireccion (@RequestBody DireccionDto direccionDto){
+        if(clienteService.existsDireccion(direccionDto.getIdCliente(),direccionDto.getNombre())) {
+            return new ResponseEntity(("Ya tienes una direccion con el nombre: "+ direccionDto.getNombre()), HttpStatus.BAD_REQUEST);
+        }
         clienteService.agregarDireccion(direccionDto);
         return new ResponseEntity(HttpStatus.OK);
     }
@@ -70,7 +73,7 @@ public class ClienteController {
 
     @PostMapping("altaReclamo")
     public ResponseEntity<?> altaReclamo ( @RequestBody ReclamoDto reclamoDto){
-        clienteService.altaReclamo(reclamoDto);
+            clienteService.altaReclamo(reclamoDto);
         return new ResponseEntity(HttpStatus.OK);
     }
 

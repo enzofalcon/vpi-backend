@@ -553,5 +553,12 @@ public class ClienteService implements IClienteService {
         return restauranteDtos;
     }
 
+    @Override
+    public boolean existsDireccion(String idCliente, String nombre) {
+        Optional<ClienteEntity> clienteOpt = clienteRepository.findByEmail(idCliente);
+        ClienteEntity cliente = clienteOpt.get();
+        return direccionRepository.existsByClienteAndNombre(cliente,nombre);
+    }
+
 
 }
