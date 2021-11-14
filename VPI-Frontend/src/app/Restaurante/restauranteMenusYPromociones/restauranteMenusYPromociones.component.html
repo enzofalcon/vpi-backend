@@ -135,22 +135,32 @@
                             <div class="modal-body">
 
                                 <div class="form-outline mb-4">
-                                    <input type="text" id="form5Example1" class="form-control" name="nombre" [(ngModel)]="nombre" required/>
+                                    <input type="text" id="form5Example1" class="form-control" name="nombre" [(ngModel)]="nombre" required />
                                     <label class="form-label" for="form5Example1">Nombre</label>
                                 </div>
 
                                 <div class="form-outline mb-4">
-                                    <input type="number" id="form5Example2" class="form-control" name="precio" [(ngModel)]="precio" required />
+                                    <input type="number" id="form5Example2" class="form-control" name="precio" [(ngModel)]="precio" required pattern="\d+$" #precioref="ngModel"/>
                                     <label class="form-label" for="form5Example2">Precio</label>
                                 </div>
-
+                                <div *ngIf="precioref.errors &&(precioref.touched || precioref.dirty)" class ="alert alert-danger">
+                                    <div [hidden]="! precioref.errors?.pattern">
+                                      Precio inválido
+                                    </div>
+                                </div>
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-outline-danger btn-rounded" data-mdb-ripple-color="dark" data-mdb-dismiss="modal">
                   Cancelar
                 </button>
-                                <button type="submit" class="btn btn-warning btn-rounded">Confirmar</button>
-
+                                <div class="modal-footer text-center" *ngIf="!((precioref.errors &&(precioref.touched || precioref.dirty)) || nombre == ''  || precio == undefined || nombre == undefined); else btnDisabled">
+                                    <button type="submit" class="btn btn-warning btn-rounded">Confirmar</button>
+                                </div>
+                                <ng-template #btnDisabled>
+                                    <div class="modal-footer text-center">
+                                        <button type="submit" class="btn btn-warning btn-rounded" disabled>Confirmar</button>
+                                    </div>
+                                </ng-template>
                             </div>
                         </form>
                     </div>
@@ -186,10 +196,14 @@
                                                             <div class="form-outline mb-4">
                                                                 <input class="form-control" id="formControlDisabled" type="text" placeholder="Nombre" aria-label="disabled input example" value="{{agregadoSeleccionado.nombre}}" disabled />
                                                             </div>
-
                                                             <div class="form-outline mb-4">
-                                                                <input type="number" id="formControlLg" name="costo" class="form-control form-control-lg" [(ngModel)]="costo" />
+                                                                <input type="number" id="form5Example2" class="form-control" name="precio" [(ngModel)]="costo" required pattern="\d+$" #costoref="ngModel"/>
                                                                 <label class="form-label" for="form5Example2">Precio</label>
+                                                            </div>
+                                                            <div *ngIf="costoref.errors &&(costoref.touched || costoref.dirty)" class ="alert alert-danger">
+                                                                <div [hidden]="! costoref.errors?.pattern">
+                                                                  Precio inválido
+                                                                </div>
                                                             </div>
                                                         </form>
                                                     </div>

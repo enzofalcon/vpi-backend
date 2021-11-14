@@ -16,10 +16,10 @@ export class CrearMasMenusComponent implements OnInit {
 
   nuevoMenu : NuevoMenu;
   restaurante: string;
-  nombre: string;
+  nombre: string = '';
   categoria: string;
   promocion: boolean;
-  descripcion: string;
+  descripcion: string = '';
   costo: number;
   descuento: number;
   imagen: string;
@@ -59,7 +59,6 @@ export class CrearMasMenusComponent implements OnInit {
     this.lista.push("Otros")
     
     this.promocion = false;
-    
   }
 
 
