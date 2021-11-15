@@ -101,7 +101,7 @@ export class ClienteMisDireccionesComponent implements OnInit {
             
           },
           err=>{
-              this.toastr.error( 'error', '',{
+              this.toastr.error( err.error, '',{
               timeOut: 3000, positionClass: 'toast-top-center',
             });
            console.log(err);

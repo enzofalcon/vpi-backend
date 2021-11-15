@@ -9,6 +9,7 @@ import { Pedido } from '../../models/Pedido/Pedido';
 import { PedidoDetalle } from '../../models/Pedido/PedidoDetalle';
 import { equal } from 'assert';
 import { PedidoConReclamos } from '../../models/Pedido/PedidoConReclamos';
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 
 @Component({
   selector: 'app-clienteMisPedidos',
@@ -51,7 +52,7 @@ export class ClienteMisPedidosComponent implements OnInit {
   ngOnInit() {
     this.cargarPedidos();
     this.filtro = 'none';
-     
+    this.seleccionado = "Compensacion";     
  
     
   }
@@ -116,6 +117,7 @@ export class ClienteMisPedidosComponent implements OnInit {
           timeOut: 3000, positionClass: 'toast-top-center'
         });
         this.cargarPedidos()
+        this.comentario = '';
         },
         err=>{
           //this.errMsj = err.error;

@@ -125,6 +125,7 @@ public class ClienteService implements IClienteService {
             pedidoDto.setTiempoE(p.getTiempoE());
             pedidoDto.setComentarioEstado(p.getComentarioEstado());
 
+
             List<ItemEntity> items = itemRepository.findByPedido(p);
             List<AltaItemDto> itemDtos = new ArrayList<>();
             for (int i=0;i<items.size();i++) {
@@ -144,6 +145,9 @@ public class ClienteService implements IClienteService {
 
                 reclamoDto.setIdReclamo(reclamos.get(i).getIdReclamo());
                 reclamoDto.setEstado(String.valueOf(reclamos.get(i).getEstado()));
+                reclamoDto.setTipo(reclamos.get(i).getTipo());
+                reclamoDto.setComentario(reclamos.get(i).getComentario());
+                reclamoDto.setFecha(reclamos.get(i).getFecha());
                 reclamoDtos.add(reclamoDto);
             }
             pedidoDto.setReclamos(reclamoDtos);
@@ -551,6 +555,13 @@ public class ClienteService implements IClienteService {
     public List<RestauranteDto> buscarRestaurantesAbiertos(String busqueda) {
         List<RestauranteDto> restauranteDtos = mapToDto(restauranteRepository.findByConfirmadoTrueAndAbiertoTrueAndBloqueadoFalseAndEmailIgnoreCaseContainingOrConfirmadoTrueAndAbiertoTrueAndBloqueadoFalseAndNombreRestauranteIgnoreCaseContainingOrConfirmadoTrueAndAbiertoTrueAndBloqueadoFalseAndCelularIgnoreCaseContaining(busqueda,busqueda,busqueda));
         return restauranteDtos;
+    }
+
+    @Override
+    public boolean existsDireccion(String idCliente, String nombre) {
+        Optional<ClienteEntity> clienteOpt = clienteRepository.findByEmail(idCliente);
+        ClienteEntity cliente = clienteOpt.get();
+        return direccionRepository.existsByClienteAndNombre(cliente,nombre);
     }
 
 

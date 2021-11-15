@@ -15,5 +15,6 @@ public interface IDireccionRepository extends JpaRepository<DireccionEntity, Int
     List<DireccionEntity> findByCliente(ClienteEntity clienteEntity);
     @Query("select count(*) FROM DireccionEntity where cliente=:cliente")
     Integer cantDirecciones(@Param("cliente")ClienteEntity cliente);
+    boolean existsByClienteAndNombre(ClienteEntity cliente, String nombre);
 
 }

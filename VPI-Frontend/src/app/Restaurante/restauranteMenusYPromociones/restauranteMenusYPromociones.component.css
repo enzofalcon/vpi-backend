@@ -245,4 +245,14 @@ td{
     font-weight: 300;
     margin: 50px 0 40px 0;
 }
-
+.alert-danger{
+	background-color: rgba(255, 255, 255, 0);
+}
+.alert{
+	font-family: 'Poppins', sans-serif;
+	color: rgb(211, 7, 85);
+	font-weight: bold;
+	font-size: 14px;
+    padding: 0;
+    margin-bottom: 0;
+}
