@@ -43,7 +43,7 @@
                         <td>{{pedido.fecha}}</td>
                         <td>
                             <!-- aca debe dirigirse a realizar reclamo-->
-                            <i *ngIf="pedido.reclamos.length == 0" class="fas fa-bookmark" data-mdb-toggle="modal" data-mdb-target="#realizarReclamo" (click)="seleccionPedido(pedido)"></i>
+                            <i *ngIf="pedido.reclamos.length == 0" class="fas fa-bookmark" data-mdb-toggle="modal" attr.data-mdb-target="#realizarReclamo{{pedido.idPedido}}" (click)="seleccionPedido(pedido)"></i>
 
                             <i class="fas fa-plus-circle expanded" data-mdb-toggle="modal" attr.data-mdb-target="#detallesPedido{{pedido.idPedido}}"></i>
                             <!-- Modal -->
@@ -95,7 +95,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="modal fade" id="realizarReclamo" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal fade" attr.id="realizarReclamo{{pedido.idPedido}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                                 <div class="modal-dialog">
                                     <div class="modal-content">
                                         <div class="modal-header">
