@@ -2,7 +2,7 @@
 <div class="container">
     <div class="row ">
         <div class="wrapper col-md-12">
-            <div class="outer">
+            <div class="outer" *ngIf="resTop.length >= 5">
                 <div class="card">
                     <div class="content">
                         <div class="card-img"><img src="{{this.s3Url}}/{{resTop[0].foto}}" alt=""></div>
