@@ -53,12 +53,22 @@
                     <div class="border border-warning col-md-2">
                         <div>
                             <div class="form-outline">
-                                <label>Costo: </label>
-                                <input type="number" id="costo" name="costo" class="form-control form-control-lg" value="{{menu.costo}}" [(ngModel)]="costo" />
+                                <input type="number" id="typeNumber" name="costo" class=" border form-control form-control-lg" value="{{menu.costo}}" [(ngModel)]="costo" required pattern="^\d+$" #costoref="ngModel"/>
+                                <label class="form-label" for="typeNumber">Costo</label>
+                            </div>
+                            <div *ngIf="costoref.errors &&(costoref.touched || costoref.dirty)" class ="alert alert-danger">
+                                <div [hidden]="! costoref.errors?.pattern">
+                                  Costo inválido
+                                </div>
                             </div>
                             <div class="form-outline" *ngIf="isPromo">
-                                <label>Descuento: </label>
-                                <input type="number" id="descuento" name="descuento" class="form-control form-control-lg" value="{{menu.descuento}}" [(ngModel)]="descuento" />
+                                <input type="number" name="descuento" id="typeNumber" class=" border form-control form-control-lg" value="{{menu.descuento}}"  [(ngModel)]="descuento" required pattern="^\d+$" #descuentoref="ngModel" />
+                                <label class="form-label" for="typeNumber">Descuento</label>
+                            </div>
+                            <div *ngIf="descuento > 100 || descuento < 0" class ="alert alert-danger">
+                                <div [hidden]="! descuentoref.errors?.pattern">
+                                  Descuento inválido
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -74,8 +84,10 @@
                 <div class="row">
                     <div class="col text-center">
                         <button (click)="cargarAgregados(menu)" type="button" data-mdb-toggle="modal" href="#agragadosModal" class="btn btn-warning btn-rounded">Agregados</button>
-                        <button type="submit" class="btn btn-warning btn-rounded">Confirmar Menú / Promoción</button>
-
+                            <button *ngIf="!( (costoref.errors &&(costoref.touched || costoref.dirty)) || descuento > 100 || descuento < 0); else btnDisabled" type="submit" class="btn btn-warning btn-rounded">Confirmar Menú / Promoción</button>
+                        <ng-template #btnDisabled>
+                                <button type="submit" class="btn btn-warning btn-rounded" disabled>Confirmar Menú / Promoción</button>
+                        </ng-template>
                     </div>
                 </div>
             </form>
