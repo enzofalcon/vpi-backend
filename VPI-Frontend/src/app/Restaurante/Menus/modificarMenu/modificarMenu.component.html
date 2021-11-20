@@ -14,7 +14,7 @@
                             Ingrese Nombre:
                             <div class="form-outline">
                                 <input type="text" id="formControlLg" name="nombre" class="form-control form-control-lg" [(ngModel)]="nombre" />
-                                <label class="form-label" for="typeNumber">{{menu.nombre}}</label>
+                                
                             </div>
                         </div>
                     </div>
@@ -33,7 +33,7 @@
                             Descripción:
                             <div class="form-outline">
                                 <textarea class="form-control" id="textAreaExample" rows="3" d="formControlLg" name="descripcion" class="form-control form-control-lg" [(ngModel)]="descripcion"></textarea>
-                                <label class="form-label" for="textAreaExample">{{menu.descripcion}}</label>
+                                
                             </div>
                         </div>
                     </div>
@@ -76,7 +76,10 @@
                         <div>
                             <div class="mb-3">
                                 <label for="formFileLg" class="form-label">Imagen:</label>
-                                <input class="form-outline form-control form-control-lg" id="formFileLg" type="file" />
+
+
+                                <img id="blah" src="{{imageSrc}}" alt="your image" />
+                                <input class="form-outline form-control form-control-lg" id="formFileLg" type="file" #file (change)="subirIcono(file.files)" />
                             </div>
                         </div>
                     </div>

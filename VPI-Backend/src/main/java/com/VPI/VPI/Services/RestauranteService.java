@@ -709,6 +709,7 @@ public class RestauranteService implements IRestauranteService {
         MenuEntity.Categoria categoria   = MenuEntity.Categoria.valueOf(menuDto.getCategoria());
         menu.setCategoria(categoria);
         menu.setNombre(menuDto.getNombre());
+        menu.setImagen(menuDto.getImagen());
 
         menuRepository.save(menu);
 
