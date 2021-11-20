@@ -761,6 +761,7 @@ public class RestauranteService implements IRestauranteService {
                 restaurantesMasVentasDto.setFoto(r.getFoto());
 
                 restaurantesMasVentasDto.setCantidadVentas(contador);
+                restaurantesMasVentasDto.setAbierto(r.getAbierto());
 
                 restaurantesMasVentasDtoList.add(restaurantesMasVentasDto);
             }
