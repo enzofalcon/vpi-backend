@@ -242,4 +242,8 @@ th{
     color: rgb(214, 70, 99);
     margin-top: 10px;
 }
-
+.estrellas{
+    display: flex;
+    justify-content: center;
+    margin-top: -20px;
+}
