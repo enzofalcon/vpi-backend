@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.sql.Date;
 import java.text.DecimalFormat;
 import java.util.*;
@@ -913,13 +914,16 @@ public class RestauranteService implements IRestauranteService {
 
                 List<PedidoEntity> pedidos = pedidoRepository.findByRestauranteOrderByIdPedidoDesc(r);
                 Integer tiempoE = 0;
+                Double tiempoPromedio;
                 for(PedidoEntity p :pedidos){
                     if(p.getTiempoE()!=null) {
                         tiempoE +=p.getTiempoE();
                     }
                 }
                 if(cantPedidos!=0.0) {
-                    Double tiempoPromedio = tiempoE / cantPedidos;
+                    Double t = tiempoE / cantPedidos;
+                    tiempoPromedio = new BigDecimal(t).setScale(1, BigDecimal.ROUND_HALF_UP).doubleValue();
+
                     dto.setCalificacion(tiempoPromedio);
                     dtoList.add(dto);
                 }
