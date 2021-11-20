@@ -323,6 +323,7 @@ select {
     position: absolute;
     margin-left: 78%;
     margin-top: -7%;
+    z-index: 40;
 }
 
 .price {
@@ -337,12 +338,17 @@ select {
 }
 
 .card-body {
-    min-height: 180px;
+    min-height: 187px;
+    padding: 0.7rem;
 }
 
 .card-body button{
     margin-top: 10px;
-    width: 100%;
+    width: 90%;
+    position: absolute;
+    right: auto;
+    /* left: auto; */
+    bottom: 15px;
 }
 
 .list-unstyled li{
@@ -577,4 +583,21 @@ select {
     border-radius: 30px;
     overflow-x: scroll;
     /* margin-top: 30px; */
+}
+.cont-btn{
+    display: flex;
+    justify-content: center;
+}
+.my-custom-scrollbar{
+    position: relative;
+    height: 200px;
+    overflow-y: scroll;
+    margin-bottom: 20px;
+}
+[type=button]:not(:disabled), [type=reset]:not(:disabled), [type=submit]:not(:disabled), button:not(:disabled) {
+    cursor: pointer;
+    margin-top: 0;
+}
+.btn-outline-warning {
+    margin-right: 20px;
 }

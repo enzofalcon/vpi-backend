@@ -38,7 +38,12 @@
               <div class="col-md-6">
                 <div class="mb-3">
                   <label class="form-label" for="registerUsername">Descripción</label>
-                  <input type="text"  name="descripcion" id="descripcion" class="form-control" [(ngModel)]="descripcion" required />
+                  <input type="text"  name="descripcion" id="descripcion" class="form-control" [(ngModel)]="descripcion" required pattern="^.{1,30}$" #descref="ngModel"/>
+                  <div *ngIf="descref.errors &&(descref.touched || descref.dirty)" class ="alert alert-danger">
+                  <div [hidden]="!descref.errors?.pattern">
+                    La descripción supera los 30 caracteres
+                  </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -74,15 +79,15 @@
                   <label class="form-label"  for="registerPassword">Descuento</label>
                   <input type="number" name="descuento" id="typeNumber" class=" border form-control form-control-lg" [(ngModel)]="descuento" required pattern="^\d+$" #descuentoref="ngModel" />
                 </div>
-              <div *ngIf="descuento > 100 || descuento < 0" class ="alert alert-danger">
-                  <div [hidden]="! descuentoref.errors?.pattern">
-                    Descuento inválido
-                  </div>
-              </div>
+                <div *ngIf="descuento > 100 || descuento < 0" class ="alert alert-danger">
+                    <div [hidden]="! descuentoref.errors?.pattern">
+                      Descuento inválido
+                    </div>
+                </div>
               </div>
             </div>
 
-            <div class="col text-center" *ngIf="!((costoref.errors &&(costoref.touched || costoref.dirty) || nombre == '' || descripcion == '' || costo == undefined || categoria == '0' || categoria == undefined || descuento > 100 || descuento < 0)); else btnDisabled">
+            <div class="col text-center" *ngIf="!((costoref.errors &&(costoref.touched || costoref.dirty) || descref.errors &&(descref.touched || descref.dirty) || nombre == '' || descripcion == '' || costo == undefined || categoria == '0' || categoria == undefined || descuento > 100 || descuento < 0)); else btnDisabled">
               <button type="submit" class="btn btn-warning btn-block mb-3" style="background-color: #FFA900;" >Crear Menú</button>
           </div>
           <ng-template #btnDisabled>

@@ -58,10 +58,16 @@ h2, h3, h4 {
 
 .h5_t{
     margin-top: 50px;
-    margin-left: 15px;
+    margin-left: 20px;
     color: #FDCB46;
 }
-
+h5{
+    margin-left: 20px;
+    font-weight: 400;
+}
+h3{
+    margin-left: 20px;
+}
 #div_balance {
     min-height: 400px;
     margin-left: auto;

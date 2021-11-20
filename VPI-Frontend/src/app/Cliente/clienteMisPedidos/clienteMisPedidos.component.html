@@ -108,7 +108,7 @@
 
                                             <span>Tipo de reclamo</span>
                                             <select class="form-select" aria-label="Default select example" [(ngModel)]="seleccionado">
-                                                <option value selected="Reembolso">Reembolso</option>
+                                                <option value="Reembolso" selected="Reembolso">Reembolso</option>
                                                 <option value="Compensacion">Compensación</option>
                                                 </select>
                                             <form (ngSubmit)="realizarReclamo()" novalidate #f="ngForm">

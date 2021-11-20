@@ -43,8 +43,8 @@
                             </tr>
 
 
-                            <div class="modal fade" id="detalleModal" attr.id="detallesPedidosPendientes{{pedido.idPedido}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                                <div class="modal-dialog">
+                            <div class="modal top fade" id="detalleModal" attr.id="detallesPedidosPendientes{{pedido.idPedido}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-lg  modal-dialog-centered">
                                     <div class="modal-content">
                                         <div class="modal-header">
                                             <h5 class="modal-title" id="exampleModalLabel">Información del pedido</h5>
@@ -108,8 +108,13 @@
                                                 <td>{{pedidoSelecionado.direccion}}</td>
                                                 <td>
                                                     <div class="form-outline" (ngSubmit)="confirmarPedido()" novalidate>
-                                                        <input type="number" id="form12" class="form-control" [(ngModel)]="tiempoE" />
+                                                        <input type="number" id="form12" class="form-control" [(ngModel)]="tiempoE" required pattern="^[1-9][0-9]*$" #tiemporef="ngModel"/>
                                                         <label class="form-label" for="form12">Minutos</label>
+                                                    </div>
+                                                    <div *ngIf="tiempoE == 0 || tiempoE < 0" class ="alert alert-danger">
+                                                        <div [hidden]="! tiemporef.errors?.pattern">
+                                                          Tiempo de entrega inválido
+                                                        </div>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -120,8 +125,12 @@
                             </div>
                             <div class="modal-footer">
                                 <button class="btn btn-danger btn-rounded btn-lg" data-mdb-toggle="modal" data-mdb-dismiss="modal"> Cancelar </button>
-                                <button type="button" class="centrado btn btn-warning btn-rounded" (click)="confirmarPedido()" data-mdb-toggle="modal" data-mdb-dismiss="modal">Confirmar</button>
-
+                                <div *ngIf="(tiempoE > 0 ); else btnDisabled">
+                                    <button type="button" class="centrado btn btn-warning btn-rounded" (click)="confirmarPedido()" data-mdb-toggle="modal" data-mdb-dismiss="modal">Confirmar</button>
+                                </div>
+                                <ng-template #btnDisabled>
+                                        <button type="button" class="centrado btn btn-warning btn-rounded" disabled data-mdb-toggle="modal" data-mdb-dismiss="modal">Confirmar</button>
+                                </ng-template>
                             </div>
                         </div>
                     </div>

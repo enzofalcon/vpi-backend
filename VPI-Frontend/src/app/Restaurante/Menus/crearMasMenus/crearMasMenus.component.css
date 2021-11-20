@@ -83,7 +83,6 @@
 }
 
 .modal-content{
-    margin-top: 30vh;
     border-radius: 30px;
 }
 
@@ -111,4 +110,13 @@
 	font-size: 14px;
     padding: 0;
     margin-bottom: 0;
+}
+.agregados-mod{
+    width: 100%;
+    padding-right: var(--mdb-gutter-x,.75rem);
+    padding-left: var(--mdb-gutter-x,.75rem);
+    margin-right: auto;
+    margin-left: auto;
+    height: 500px;
+    overflow-y: scroll;
 }
