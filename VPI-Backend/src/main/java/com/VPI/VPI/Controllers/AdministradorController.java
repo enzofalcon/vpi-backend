@@ -133,5 +133,23 @@ public class AdministradorController {
         return this.adminService.getRestaurantes();
     }
 
+    @GetMapping("restaurantesMejorVPI")
+    public List<RestaurantesMejorCaliDto> restaurantesMejorVPI(){
+
+        return restauranteService.restaurantesMejorVPI();
+    }
+
+    @GetMapping("restaurantesMejorTiempo")
+    public List<RestaurantesMejorCaliDto> restaurantesMejorTiempo(){
+
+        return restauranteService.restaurantesMejorTiempo();
+    }
+
+    @GetMapping("restaurantesMejorCali")
+    public List<RestaurantesMejorCaliDto> restaurantesMejorCali(){
+
+        return restauranteService.restaurantesMejorCaliCliente();
+    }
+
 
 }

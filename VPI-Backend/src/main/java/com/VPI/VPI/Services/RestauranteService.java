@@ -864,4 +864,126 @@ public class RestauranteService implements IRestauranteService {
         emialService.sendEmailRechazarPedido(pedidoEntity.getClienteEmail(), motivo);
     }
 
+    @Override
+    public List<RestaurantesMejorCaliDto> restaurantesMejorVPI(){
+
+        List<RestaurantesMejorCaliDto> dtoList = new ArrayList<>();
+        List<RestauranteEntity> restaurantes = restauranteRepository.findByConfirmado(true);
+
+        for(RestauranteEntity r :restaurantes){
+            if(!r.getEmail().equals("deleteUserRest")) {
+                RestaurantesMejorCaliDto dto = new RestaurantesMejorCaliDto();
+                dto.setNombreRestaurante(r.getNombreRestaurante());
+                dto.setCalificacion(r.getCalificacionVPI());
+                dtoList.add(dto);
+            }
+        }
+
+        Collections.sort(dtoList,Collections.reverseOrder());
+
+        List<RestaurantesMejorCaliDto> restaurantesFinal = new ArrayList<>();
+        Integer contador = 0;
+
+        for(RestaurantesMejorCaliDto re: dtoList){
+
+            if(contador > 9)
+                break;
+            else {
+                restaurantesFinal.add(re);
+                contador++;
+            }
+        }
+        return restaurantesFinal;
+
+    }
+
+    @Override
+    public List<RestaurantesMejorCaliDto> restaurantesMejorTiempo(){
+
+        List<RestaurantesMejorCaliDto> dtoList = new ArrayList<>();
+        List<RestauranteEntity> restaurantes = restauranteRepository.findByConfirmado(true);
+
+
+        for(RestauranteEntity r :restaurantes){
+            if(!r.getEmail().equals("deleteUserRest")) {
+                RestaurantesMejorCaliDto dto = new RestaurantesMejorCaliDto();
+                dto.setNombreRestaurante(r.getNombreRestaurante());
+                Double cantPedidos = Double.valueOf(pedidoRepository.cantPedidos(r.getEmail(), PedidoEntity.EstadoPedido.Confirmado));
+
+                List<PedidoEntity> pedidos = pedidoRepository.findByRestauranteOrderByIdPedidoDesc(r);
+                Integer tiempoE = 0;
+                for(PedidoEntity p :pedidos){
+                    if(p.getTiempoE()!=null) {
+                        tiempoE +=p.getTiempoE();
+                    }
+                }
+                if(cantPedidos!=0.0) {
+                    Double tiempoPromedio = tiempoE / cantPedidos;
+                    dto.setCalificacion(tiempoPromedio);
+                    dtoList.add(dto);
+                }
+
+            }
+        }
+
+        Collections.sort(dtoList,Collections.reverseOrder());
+
+        List<RestaurantesMejorCaliDto> restaurantesFinal = new ArrayList<>();
+        Integer contador = 0;
+
+        for(RestaurantesMejorCaliDto re: dtoList){
+
+            if(contador > 9)
+                break;
+            else {
+                restaurantesFinal.add(re);
+                contador++;
+            }
+        }
+        return restaurantesFinal;
+
+    }
+
+    @Override
+    public List<RestaurantesMejorCaliDto> restaurantesMejorCaliCliente(){
+
+        List<RestaurantesMejorCaliDto> dtoList = new ArrayList<>();
+        List<RestauranteEntity> restaurantes = restauranteRepository.findByConfirmado(true);
+
+
+        for(RestauranteEntity r :restaurantes){
+            if(!r.getEmail().equals("deleteUserRest")) {
+                RestaurantesMejorCaliDto dto = new RestaurantesMejorCaliDto();
+                dto.setNombreRestaurante(r.getNombreRestaurante());
+
+                Double cali = obtenerCalificacionGlobal(r.getEmail());
+                    dto.setCalificacion(cali);
+                    dtoList.add(dto);
+
+            }
+        }
+        Collections.sort(dtoList,Collections.reverseOrder());
+
+        List<RestaurantesMejorCaliDto> restaurantesFinal = new ArrayList<>();
+        Integer contador = 0;
+
+        for(RestaurantesMejorCaliDto re: dtoList){
+
+            if(contador > 9)
+                break;
+            else {
+                restaurantesFinal.add(re);
+                contador++;
+            }
+        }
+        return restaurantesFinal;
+
+    }
+
+
+
+
+
+
+
 }
