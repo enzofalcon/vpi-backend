@@ -261,3 +261,16 @@ footer a {
 .img-password{
   border-radius: 30px;
 }
+@media screen and (max-width: 1380PX) {
+	.container{
+	  min-height: 520px;
+	  width: 800px;
+	}
+}
+
+
+@media (min-width: 1200px){
+	.h1, h1 {
+		font-size: 2rem;
+	}
+}

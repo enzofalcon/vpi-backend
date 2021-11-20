@@ -229,3 +229,24 @@ h2, h3, h4 {
     padding: 0;
     margin-bottom: 0;
 }
+@media (max-width: 1380px){
+    .container{
+        margin-left: 83px;
+    }
+    .col-md-7{
+        margin-top: 0;
+        height: 500px;
+    }
+    .col-md-4{
+        margin-top: 0;
+    }
+    th, td > p{
+        font-size: 14px;
+    }
+    .title{
+        height: 43px;
+    }
+    .title span{
+        font-size: 16px;
+    }
+}

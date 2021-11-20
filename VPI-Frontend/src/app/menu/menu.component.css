@@ -139,6 +139,7 @@ h5{
     font-weight: bold;
     margin-top: 10px;
     font-size: 15px;
+    margin-left: -20px;
 }
 i{
     color: #ecb725;
@@ -220,4 +221,23 @@ a:hover{
     color: #ffff;
     margin-right: 15px;
     cursor: pointer;
+}
+.modal-content{
+    margin-top: 30vh;
+    border-radius: 30px;
+}
+.modal-header{
+    background-color: #ecb725;
+    color: #ffff;
+    border-radius: 30px;
+    margin: -20px -20px;
+    width: 350px;
+    height: 55px;
+}
+.modal-body{
+    margin-top: 20px;
+}
+.modal-title{
+    margin-left: 20px;
+    color: #ffff;
 }
