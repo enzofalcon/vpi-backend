@@ -229,12 +229,41 @@ public class RestauranteController{
         return restauranteService.agregadosQueNoEstanEnElMenu(restMenuDto);
     }
 
-    @PostMapping("modificarMenu")
-    public ResponseEntity<?> modificarMenu(@RequestBody MenuDto menuDto){
+//    @PostMapping("modificarMenu")
+//    public ResponseEntity<?> modificarMenu(@RequestBody MenuDto menuDto){
+//
+//        restauranteService.modificarMenu(menuDto);
+//        return  new ResponseEntity<>(HttpStatus.OK);
+//    }
 
-        restauranteService.modificarMenu(menuDto);
-        return  new ResponseEntity<>(HttpStatus.OK);
+    @PostMapping("modificarMenu")
+    public ResponseEntity<?> modificarMenu (@RequestParam("file") MultipartFile file, @RequestParam("menuDto") String menuDto) throws IOException {
+
+        MenuDto menu = new MenuDto();
+        try {
+            menu = new ObjectMapper().readValue(menuDto, MenuDto.class);
+        } catch (JsonMappingException e) {
+            e.printStackTrace();
+        } catch (JsonGenerationException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        if(restauranteService.existsMenu(menu.getNombre(),menu.getRestaurante())){
+            return new ResponseEntity(("El menu ya se encuentra registrado"),HttpStatus.BAD_REQUEST);
+        }
+
+        String urlFoto = awss3Service.uploadFile(file);
+        menu.setImagen(urlFoto);
+
+
+        restauranteService.modificarMenu(menu);
+        File tempFile = convertMultiPartToFile(file);
+        tempFile.delete();
+        return new ResponseEntity(HttpStatus.OK);
     }
+
 
     @GetMapping("getAgregados")
     public List<AltaAgregadoDto> getAgregados(Integer idMenu) {

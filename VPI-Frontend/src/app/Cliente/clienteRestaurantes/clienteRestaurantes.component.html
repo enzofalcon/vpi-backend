@@ -10,9 +10,9 @@
                             <span class="name">{{resTop[0].nombreRestaurante}} TOP5 1</span>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-outline-warning btn-rounded card-a" (click)="menus(resTop[0].nombreRestaurante)">Comprar</button>
+                    <i *ngIf="!resTop[0].abierto" class="fas fa-store-alt-slash" style="color: #da0707"> Cerrado, abriremos pronto! </i>
+                    <button *ngIf="resTop[0].abierto" type="button" class="btn btn-outline-warning btn-rounded card-a" (click)="menus(resTop[0].nombreRestaurante)">Comprar</button>
                 </div>
-
                 <div class="card" style="--delay:2;">
                     <div class="content">
                         <div class="card-img"><img src="{{this.s3Url}}/{{resTop[1].foto}}" alt=""></div>
@@ -20,9 +20,9 @@
                             <span class="name">{{resTop[1].nombreRestaurante}} TOP5 2</span>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-outline-warning btn-rounded card-a" (click)="menus(resTop[1].nombreRestaurante)">Comprar</button>
+                    <i *ngIf="!resTop[1].abierto" class="fas fa-store-alt-slash" style="color: #da0707"> Cerrado, abriremos pronto! </i>
+                    <button *ngIf="resTop[1].abierto" type="button" class="btn btn-outline-warning btn-rounded card-a" (click)="menus(resTop[1].nombreRestaurante)">Comprar</button>
                 </div>
-
                 <div class="card" style="--delay:3;">
                     <div class="content">
                         <div class="card-img"><img src="{{this.s3Url}}/{{resTop[2].foto}}" alt=""></div>
@@ -30,9 +30,9 @@
                             <span class="name">{{resTop[2].nombreRestaurante}} TOP5 3</span>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-outline-warning btn-rounded card-a" (click)="menus(resTop[2].nombreRestaurante)">Comprar</button>
+                    <i *ngIf="!resTop[2].abierto" class="fas fa-store-alt-slash" style="color: #da0707"> Cerrado, abriremos pronto! </i>
+                    <button *ngIf="resTop[2].abierto" type="button" class="btn btn-outline-warning btn-rounded card-a" (click)="menus(resTop[2].nombreRestaurante)">Comprar</button>
                 </div>
-
                 <div class="card" style="--delay:4;">
                     <div class="content">
                         <div class="card-img"><img src="{{this.s3Url}}/{{resTop[3].foto}}" alt=""></div>
@@ -40,9 +40,9 @@
                             <span class="name">{{resTop[3].nombreRestaurante}} TOP5 4</span>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-outline-warning btn-rounded card-a" (click)="menus(resTop[3].nombreRestaurante)">Comprar</button>
+                    <i *ngIf="!resTop[3].abierto" class="fas fa-store-alt-slash" style="color: #da0707"> Cerrado, abriremos pronto! </i>
+                    <button *ngIf="resTop[3].abierto" type="button" class="btn btn-outline-warning btn-rounded card-a" (click)="menus(resTop[3].nombreRestaurante)">Comprar</button>
                 </div>
-
                 <div class="card" style="--delay:5;">
                     <div class="content">
                         <div class="card-img"><img src="{{this.s3Url}}/{{resTop[4].foto}}" alt=""></div>
@@ -50,7 +50,8 @@
                             <span class="name">{{resTop[4].nombreRestaurante}} TOP5 5</span>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-outline-warning btn-rounded card-a" (click)="menus(resTop[4].nombreRestaurante)">Comprar</button>
+                    <button *ngIf="resTop[4].abierto" type="button" class="btn btn-outline-warning btn-rounded card-a" (click)="menus(resTop[4].nombreRestaurante)">Comprar</button>
+                    <i *ngIf="!resTop[4].abierto" class="fas fa-store-alt-slash" style="color: #da0707"> Cerrado, abriremos pronto! </i>
                 </div>
             </div>
         </div>

@@ -37,7 +37,7 @@ export class CrearMasMenusComponent implements OnInit {
   lista: string[]=[];
   opcionSeleccionado: string = '0';
   menu: Menu;
-  isPromo: boolean;
+  isPromo: boolean = false;
   agregados: Agregado[] = [];
   abrirModal: boolean = false;
   checkArray: FormArray = new FormArray([]);
@@ -143,6 +143,7 @@ export class CrearMasMenusComponent implements OnInit {
     this.descuento = 0;
     this.imagen = '';
     this.opcionSeleccionado = '0';
+    this.isPromo= false;
   }
 
   subirIcono(files) {

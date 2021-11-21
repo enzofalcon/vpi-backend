@@ -7,21 +7,6 @@
 } */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300&family=Roboto:wght@100&display=swap');
 
-/* .title{
-    background-color: #fdcc46;
-    height: 50px;
-    width: auto;
-    position: absolute;
-    border-radius: 40px;
-    margin-top: -20px;
-    margin-left: -20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: 'Poppins', sans-serif;
-    font-weight: bold;
-} */
-
 .title span{
     color: #ffff;
     font-size: 20px;
@@ -73,6 +58,7 @@ table, .contitulo {
 
 .redondo {
     border-radius: 30px;
+    object-fit: cover;
 }
 
 .row {
@@ -328,4 +314,12 @@ margin-bottom: 150px;
 .textpedido{
     text-align: center;
     margin-left: 30px;
+}
+.px-3{
+    margin-right: 10px;
+}
+.my-custom-scrollbar{
+    position: relative;
+    height: 200px;
+    overflow-y: scroll;
 }

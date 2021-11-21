@@ -8,6 +8,7 @@ import { RestMenu } from '../../../models/Restaurante/RestMenu';
 import { TokenService } from '../../../service/token.service';
 import { AsociarAgregados } from '../../../models/Restaurante/AsociarAgregados';
 import { QuitarAgregadoDto } from '../../../models/Restaurante/QuitarAgregadoDto';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-modificarMenu',
@@ -28,6 +29,7 @@ export class ModificarMenuComponent implements OnInit {
   opcionSeleccionado: string;
   categoria: string;
   foto: string;
+  imageSrc:string;
   agregados: Agregado[] = [];
   abrirModal: boolean = false;
   checkArray: FormArray = new FormArray([]);
@@ -39,7 +41,9 @@ export class ModificarMenuComponent implements OnInit {
   idMenu: number;
   agregadoSeleccionado: Agregado;
   abrirModalE: boolean = false;
+  fotofile: File;
   dtoEliminar: QuitarAgregadoDto;
+  s3Url: string = environment.s3url;
 
   constructor(
     private restauranteService: RestauranteService,
@@ -79,7 +83,9 @@ export class ModificarMenuComponent implements OnInit {
     this.menu = JSON.parse(array);
     this.ready = true;
     this.isPromo = this.menu.promocion;
-    
+    this.imageSrc = this.s3Url+"/"+this.menu.imagen;
+    this.descripcion = this.menu.descripcion
+    this.nombre = this.menu.nombre
    }
 
   
@@ -106,12 +112,15 @@ export class ModificarMenuComponent implements OnInit {
     if(this.descuento == undefined){
       this.descuento = this.menu.descuento;
     }
-    if(this.foto == undefined){
-      this.foto = this.menu.imagen;
-    }
+    
     this.menu = new Menu(this.menu.idMenu, this.nombre, this.categoria, this.isPromo, this.descripcion, this.costo,
       this.descuento, this.foto, this.menu.restaurante);
-      this.restauranteService.modificarMenu(this.menu).subscribe(
+
+      const formData = new FormData();
+      formData.append('menuDto', JSON.stringify(this.menu));
+      formData.append('file',this.fotofile);
+      sessionStorage.setItem('altaMenu', "true");
+      this.restauranteService.modificarMenu(formData).subscribe(
         data=> {
         this.toastr.success('Menu modificado con exito', '',{
           timeOut: 3000, positionClass: 'toast-top-center'
@@ -220,6 +229,18 @@ seleccionarAgre(agre: Agregado){
         console.log(err);
       }
     );
+  }
+
+  subirIcono(files) {
+
+    let icono = <File>files[0];
+    this.fotofile = icono;
+    
+    var reader = new FileReader();
+    reader.readAsDataURL(icono);
+    reader.onload=(e:any)=>{
+      this.imageSrc= e.target.result;
+    }
   }
 
 }

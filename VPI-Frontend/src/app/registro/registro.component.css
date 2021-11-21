@@ -307,4 +307,8 @@ footer a {
 	font-weight: bold;
 	font-size: 15px;
 }
-
+@media screen and (max-width: 1380px) {
+	.login {
+	  height: 155%;
+	}
+  }

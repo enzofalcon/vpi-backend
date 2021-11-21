@@ -46,8 +46,6 @@ export class ObtenerBalanceComponent implements OnInit {
     this.opcionSeleccionada = "0" 
     this.tipoDeVenta = "Todo";
     this.cargarBalance();
-
-    
   }
 
   buscar(){
@@ -65,6 +63,7 @@ export class ObtenerBalanceComponent implements OnInit {
   }
 
   cargarBalance() {
+    
     this.email = this.tokenService.getUsername();
     this.dto = new BalanceDto(this.email,this.tipoDeVenta,this.fecha1,this.fecha2)
     this.restauranteService.getBalance(this.dto).subscribe(
@@ -81,14 +80,18 @@ export class ObtenerBalanceComponent implements OnInit {
   }
 
   cargarTotales(){
+  
     this.totalVentas = 0;
     this.totalDev = 0;
     this.total = 0;
     for(let i in this.pedidos){
       this.totalVentas = this.totalVentas + this.pedidos[i].precioTotal;
-      if(this.pedidos[i].reclamos[0].estado === 'Reembolsado'){
-        this.totalDev = this.totalDev + this.pedidos[i].precioTotal;
-      }     
+      if(this.pedidos[i].reclamos.length > 0){
+        if(this.pedidos[i].reclamos[0].estado === 'Reembolsado'){
+          this.totalDev = this.totalDev + this.pedidos[i].precioTotal;
+        }  
+      }
+   
     }
     
     this.total = this.totalVentas - this.totalDev;
