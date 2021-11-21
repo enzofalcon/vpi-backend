@@ -42,6 +42,16 @@ public class ClienteController {
         clienteService.agregarFavorito(favoritoDto.getIdCliente(),favoritoDto.getIdRestaurante());
         return new ResponseEntity(HttpStatus.OK);
     }
+    //rafa empieza
+    @PostMapping("/agregarToken")
+    public ResponseEntity<?> agregarToken (@Valid @RequestBody TokenMobileDto tokenDto, BindingResult bindingResult){
+        if(bindingResult.hasErrors())
+            return  new ResponseEntity(("Datos invalidos"), HttpStatus.BAD_REQUEST);
+
+        clienteService.agregarTokenMobile(tokenDto.getIdCliente(),tokenDto.getToken());
+        return new ResponseEntity(HttpStatus.OK);
+    }
+    // rafa termina
 
     @PostMapping("/agregarDireccion")
     public ResponseEntity<?> agregarDireccion (@RequestBody DireccionDto direccionDto){

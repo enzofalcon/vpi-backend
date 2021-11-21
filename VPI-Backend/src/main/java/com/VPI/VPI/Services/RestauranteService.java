@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.io.IOException;
 import java.sql.Date;
 import java.text.DecimalFormat;
 import java.util.*;
@@ -19,6 +20,8 @@ public class RestauranteService implements IRestauranteService {
     @Autowired
     private IRestauranteRepository restauranteRepository;
     @Autowired
+    private IClienteRepository clienteRepository;
+    @Autowired
     private IMenuRepository menuRepository;
     @Autowired
     private ModelMapper modelMapper;
@@ -28,6 +31,8 @@ public class RestauranteService implements IRestauranteService {
     private IAgregadoRepository agregadoRepository;
     @Autowired
     private  EmailService emialService;
+    @Autowired
+    private  NotificationService notificationervice;
     @Autowired
     private IPedidoRepository pedidoRepository;
     @Autowired
@@ -314,7 +319,7 @@ public class RestauranteService implements IRestauranteService {
     }
 
     @Override
-    public void confirmarPedido(Integer idPedido, Integer tiempoE) {
+    public void confirmarPedido(Integer idPedido, Integer tiempoE) throws IOException {
         Optional<PedidoEntity> pedidoOpt = pedidoRepository.findByIdPedido(idPedido);
         PedidoEntity pedidoEntity = pedidoOpt.get();
         if(pedidoEntity.getEstado().equals(PedidoEntity.EstadoPedido.Pendiente)){
@@ -323,6 +328,12 @@ public class RestauranteService implements IRestauranteService {
         }
         pedidoRepository.save(pedidoEntity);
         emialService.sendEmailConfirmarPedido(pedidoEntity.getClienteEmail(), tiempoE);
+
+        String emailClienteNoti = pedidoEntity.getClienteEmail();
+        Optional<ClienteEntity> clienteEntity = clienteRepository.findByEmail(emailClienteNoti);
+
+        String token = clienteEntity.get().getToken();
+        notificationervice.sendNotifiction(token, tiempoE);
     }
     public void aceptarReclamo(Integer idReclamo, String tipo) {
         Optional<ReclamoEntity> reclamoOpt = reclamoRepository.findByIdReclamo(idReclamo);

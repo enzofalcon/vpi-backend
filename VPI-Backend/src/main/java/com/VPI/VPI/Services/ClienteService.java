@@ -254,6 +254,15 @@ public class ClienteService implements IClienteService {
 
         favoritoRepository.save(favorito);
     }
+    // rafa empieza
+    public void agregarTokenMobile(String idCliente, String token){
+
+        Optional<ClienteEntity> cliente = clienteRepository.findByEmail(idCliente);
+        ClienteEntity clienteEntity = cliente.get();
+        clienteEntity.setToken(token);
+        clienteRepository.save(clienteEntity);
+    }
+    // rafa termina
 
     public void agregarDireccion (DireccionDto direccion){
 

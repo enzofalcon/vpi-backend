@@ -14,6 +14,7 @@ public class ClienteEntity extends UsuarioEntity{
     private Boolean bloqueado;
     private String celular;
     private String foto;
+    private String token;
 
     public ClienteEntity() {
     }
@@ -50,6 +51,14 @@ public class ClienteEntity extends UsuarioEntity{
     }
     public void setFoto(String foto) {
         this.foto = foto;
+    }
+
+    @Column(name = "token", nullable = true) // rafa
+    public String getToken() {
+        return token;
+    }
+    public void setToken(String token) {
+        this.token = token;
     }
 
     public Set<PedidoEntity> getPedido() {

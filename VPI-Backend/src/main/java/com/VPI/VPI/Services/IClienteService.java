@@ -16,6 +16,7 @@ public interface IClienteService {
     List<MenuDto> getMenusResturante(String nomRestaurante);
     List<AltaAgregadoDto> agragadosByMenu(Integer idMenu);
     void agregarFavorito(String idCliente, String idRestaurante);
+    void agregarTokenMobile(String idCliente, String token); // rafa
     void agregarDireccion(DireccionDto direccion);
     ReclamoEntity altaReclamo(ReclamoDto reclamoDto);
     RestauranteDto getDatosRestaurante(String nomRestaurante);

@@ -62,7 +62,7 @@ public class RestauranteController{
     }
 
     @PostMapping("confirmarPedido")
-    public ResponseEntity<?> confirmarPedido(@RequestBody ConfirmarPedidoDto confirmarPedidoDto){
+    public ResponseEntity<?> confirmarPedido(@RequestBody ConfirmarPedidoDto confirmarPedidoDto) throws IOException {
         restauranteService.confirmarPedido(confirmarPedidoDto.getIdPedido(),confirmarPedidoDto.getTiempoE());
         return new ResponseEntity(HttpStatus.OK);
     }
