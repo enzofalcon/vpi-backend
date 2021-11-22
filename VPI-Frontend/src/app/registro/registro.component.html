@@ -107,7 +107,12 @@
             <div class="row">
               <div class="col-md-6">
                   <label class="form-label" for="registerUsername">Descripción</label>
-                  <input type="text" name="descripcionMenues" id="descripcionMenues" class="form-control" [(ngModel)]="descripcionMenues" required />
+                  <input type="text" name="descripcionMenues" id="descripcionMenues" class="form-control" [(ngModel)]="descripcionMenues" required pattern="^.{1,30}$" #descref="ngModel"/>
+                  <div *ngIf="descref.errors &&(descref.touched || descref.dirty)" class ="alert alert-danger">
+                  <div [hidden]="!descref.errors?.pattern">
+                    La descripción supera los 30 caracteres
+                  </div>
+                  </div>
               </div>
               <div class="col-md-6">
                   <label class="form-label" for="registerUsername">Horario</label>
@@ -169,8 +174,6 @@
                    Correo inválido
                  </div> 
                 </div>
-              
-              
               </div>
             </div>
             <div class="row">
@@ -183,14 +186,13 @@
                 <input class="form-outline form-control form-control-lg" type="file" #file placeholder="Subir foto" (change)="subirIcono(file.files)" class="file"/>
               </div>
             </div>
-            <div *ngIf="!((emailref.errors &&(emailref.touched || emailref.dirty)) || (celularref.errors &&(celularref.touched || celularref.dirty)) || (nroHabref.errors &&(nroHabref.touched || nroHabref.dirty)) || 
-            (rutref.errors &&(rutref.touched || rutref.dirty)) || (precioref.errors &&(precioref.touched || precioref.dirty)) || email=='' || razonSocial=='' || horario=='' || celular=='' ||nroHabilitacion=='' || rut=='' || direccion=='' || password=='')">
+            <div *ngIf="!((emailref.errors &&(emailref.touched || emailref.dirty)) || (descref.errors &&(descref.touched || descref.dirty)) || (celularref.errors &&(celularref.touched || celularref.dirty)) || (nroHabref.errors &&(nroHabref.touched || nroHabref.dirty)) || 
+            (rutref.errors &&(rutref.touched || rutref.dirty)) || (precioref.errors &&(precioref.touched || precioref.dirty)) || email=='' || razonSocial=='' || horario=='' || celular=='' ||nroHabilitacion=='' || rut=='' || direccion=='' || password=='') ; else btnDisabledRest">
               <button type="submit" class="btn btn-primary btn-block mb-3" style="background-color: #FFA900;"  >Registrarse</button>
             </div>
-            <div *ngIf="((emailref.errors &&(emailref.touched || emailref.dirty)) || (celularref.errors &&(celularref.touched || celularref.dirty)) || (nroHabref.errors &&(nroHabref.touched || nroHabref.dirty)) || 
-            (rutref.errors &&(rutref.touched || rutref.dirty)) || (precioref.errors &&(precioref.touched || precioref.dirty)) || email==''  || razonSocial=='' || horario=='' || celular=='' ||nroHabilitacion=='' || rut=='' || direccion=='' || password=='')">
+            <ng-template #btnDisabledRest>
               <button type="submit" class="btn btn-primary btn-block mb-3" style="background-color: #FFA900;" disabled >Registrarse</button>
-            </div>
+            </ng-template>
             <br>
          </form>
         </div>

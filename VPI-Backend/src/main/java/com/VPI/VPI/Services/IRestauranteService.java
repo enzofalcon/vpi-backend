@@ -24,10 +24,10 @@ public interface IRestauranteService {
     Boolean abrirCerrar (AbiertoDto abiertoDto);
     void pagoEnEfectivo(Integer idPedido);
     void confirmarPedido(Integer idPedido, Integer tiempoE) throws IOException;
-    void aceptarReclamo(Integer idReclamo, String estado);
+    void aceptarReclamo(Integer idReclamo, String estado) throws IOException;
     List<UsuarioDto> buscarRestaurantes(Boolean bloqueado, String busqueda);
     Double obtenerCalificacionGlobal(String idRestaurante);
-    void rechazarReclamo(Integer idReclamo, String motivo);
+    void rechazarReclamo(Integer idReclamo, String motivo) throws IOException;
     List<PedidoDto> pedidosPendienteRestaurante(String idRestaurante);
     List<ReclamoDto> listarReclamos(BusquedaReclamoDto busquedaReclamoDto);
     Boolean isAbierto(String idRestaurante);
@@ -64,6 +64,9 @@ public interface IRestauranteService {
 
     List<PedidoDto> balance(BalanceDto dto);
     Boolean existeAgregado(String idRestaurante, String nombreAgragado);
-    void rechazarPedido(Integer idPedido, String motivo);
+    void rechazarPedido(Integer idPedido, String motivo) throws IOException;
+    List<RestaurantesMejorCaliDto> restaurantesMejorVPI();
+    List<RestaurantesMejorCaliDto> restaurantesMejorTiempo();
+    List<RestaurantesMejorCaliDto> restaurantesMejorCaliCliente();
 
 }

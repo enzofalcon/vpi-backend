@@ -84,3 +84,6 @@ select{
     padding: 0;
     margin-bottom: 0;
 }
+app-footer{
+    margin-top: -20px;
+}

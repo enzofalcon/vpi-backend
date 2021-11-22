@@ -137,6 +137,10 @@ export class AltaMenuComponent implements OnInit {
     this.descuento = 0;
     this.imagen = '';
     this.opcionSeleccionado = '0';
+    this.isPromo = false;
+  }
+  limpiarPromo(){
+    this.promocion = false;
   }
 
   subirIcono(files) {

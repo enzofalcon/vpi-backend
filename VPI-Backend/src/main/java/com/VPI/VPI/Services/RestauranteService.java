@@ -9,7 +9,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+
 import java.io.IOException;
+
+import java.math.BigDecimal;
+
 import java.sql.Date;
 import java.text.DecimalFormat;
 import java.util.*;
@@ -333,9 +337,11 @@ public class RestauranteService implements IRestauranteService {
         Optional<ClienteEntity> clienteEntity = clienteRepository.findByEmail(emailClienteNoti);
 
         String token = clienteEntity.get().getToken();
-        notificationervice.sendNotifiction(token, tiempoE);
+        if(token != null) {
+            notificationervice.sendNotifiction(token, tiempoE);
+        }
     }
-    public void aceptarReclamo(Integer idReclamo, String tipo) {
+    public void aceptarReclamo(Integer idReclamo, String tipo) throws IOException {
         Optional<ReclamoEntity> reclamoOpt = reclamoRepository.findByIdReclamo(idReclamo);
         ReclamoEntity reclamoEntity = reclamoOpt.get();
         if(tipo.equals("Reembolso")) {
@@ -347,6 +353,13 @@ public class RestauranteService implements IRestauranteService {
         reclamoRepository.save(reclamoEntity);
 
         emialService.sendEmailAceptaReclamo(reclamoEntity.getPedido().getCliente().getEmail(), tipo);
+
+        Optional<ClienteEntity> clienteEntity = clienteRepository.findByEmail(reclamoEntity.getPedido().getCliente().getEmail());
+
+        String token = clienteEntity.get().getToken();
+        if(token != null) {
+            notificationervice.sendNotifictionAceptarReclamo(token, tipo);
+        }
 
 //restauranteEntity.setRol(ClienteEntity.Rol.Restaurante);
 
@@ -409,7 +422,7 @@ public class RestauranteService implements IRestauranteService {
         return  calificacionGlobal;
     }
 
-    public void rechazarReclamo(Integer idReclamo, String motivo){
+    public void rechazarReclamo(Integer idReclamo, String motivo) throws IOException {
 
         Optional<ReclamoEntity> reclamo = reclamoRepository.findByIdReclamo(idReclamo);
 
@@ -422,6 +435,13 @@ public class RestauranteService implements IRestauranteService {
         reclamoRepository.save(reclamo.get());
 
         emialService.sendEmailRechazarReclamo(mailCliente,motivo);
+
+        Optional<ClienteEntity> clienteEntity = clienteRepository.findByEmail(mailCliente);
+
+        String token = clienteEntity.get().getToken();
+        if(token != null) {
+            notificationervice.sendNotifictionRechazoReclamo(token, motivo);
+        }
 
     }
 
@@ -720,6 +740,7 @@ public class RestauranteService implements IRestauranteService {
         MenuEntity.Categoria categoria   = MenuEntity.Categoria.valueOf(menuDto.getCategoria());
         menu.setCategoria(categoria);
         menu.setNombre(menuDto.getNombre());
+        menu.setImagen(menuDto.getImagen());
 
         menuRepository.save(menu);
 
@@ -772,6 +793,7 @@ public class RestauranteService implements IRestauranteService {
                 restaurantesMasVentasDto.setFoto(r.getFoto());
 
                 restaurantesMasVentasDto.setCantidadVentas(contador);
+                restaurantesMasVentasDto.setAbierto(r.getAbierto());
 
                 restaurantesMasVentasDtoList.add(restaurantesMasVentasDto);
             }
@@ -863,7 +885,7 @@ public class RestauranteService implements IRestauranteService {
     }
 
     @Override
-    public void rechazarPedido(Integer idPedido, String motivo) {
+    public void rechazarPedido(Integer idPedido, String motivo) throws IOException {
         Optional<PedidoEntity> pedidoOpt = pedidoRepository.findByIdPedido(idPedido);
         PedidoEntity pedidoEntity = pedidoOpt.get();
         if(pedidoEntity.getEstado().equals(PedidoEntity.EstadoPedido.Pendiente)){
@@ -872,6 +894,139 @@ public class RestauranteService implements IRestauranteService {
         }
         pedidoRepository.save(pedidoEntity);
         emialService.sendEmailRechazarPedido(pedidoEntity.getClienteEmail(), motivo);
+
+        String emailClienteNoti = pedidoEntity.getClienteEmail();
+        Optional<ClienteEntity> clienteEntity = clienteRepository.findByEmail(emailClienteNoti);
+
+        String token = clienteEntity.get().getToken();
+        if(token != null) {
+            notificationervice.sendNotifictionRechazoPedido(token, motivo);
+        }
     }
+
+    @Override
+    public List<RestaurantesMejorCaliDto> restaurantesMejorVPI(){
+
+        List<RestaurantesMejorCaliDto> dtoList = new ArrayList<>();
+        List<RestauranteEntity> restaurantes = restauranteRepository.findByConfirmado(true);
+
+        for(RestauranteEntity r :restaurantes){
+            if(!r.getEmail().equals("deleteUserRest")) {
+                RestaurantesMejorCaliDto dto = new RestaurantesMejorCaliDto();
+                dto.setNombreRestaurante(r.getNombreRestaurante());
+                dto.setCalificacion(r.getCalificacionVPI());
+                dtoList.add(dto);
+            }
+        }
+
+        Collections.sort(dtoList,Collections.reverseOrder());
+
+        List<RestaurantesMejorCaliDto> restaurantesFinal = new ArrayList<>();
+        Integer contador = 0;
+
+        for(RestaurantesMejorCaliDto re: dtoList){
+
+            if(contador > 9)
+                break;
+            else {
+                restaurantesFinal.add(re);
+                contador++;
+            }
+        }
+        return restaurantesFinal;
+
+    }
+
+    @Override
+    public List<RestaurantesMejorCaliDto> restaurantesMejorTiempo(){
+
+        List<RestaurantesMejorCaliDto> dtoList = new ArrayList<>();
+        List<RestauranteEntity> restaurantes = restauranteRepository.findByConfirmado(true);
+
+
+        for(RestauranteEntity r :restaurantes){
+            if(!r.getEmail().equals("deleteUserRest")) {
+                RestaurantesMejorCaliDto dto = new RestaurantesMejorCaliDto();
+                dto.setNombreRestaurante(r.getNombreRestaurante());
+                Double cantPedidos = Double.valueOf(pedidoRepository.cantPedidos(r.getEmail(), PedidoEntity.EstadoPedido.Confirmado));
+
+                List<PedidoEntity> pedidos = pedidoRepository.findByRestauranteOrderByIdPedidoDesc(r);
+                Integer tiempoE = 0;
+                Double tiempoPromedio;
+                for(PedidoEntity p :pedidos){
+                    if(p.getTiempoE()!=null) {
+                        tiempoE +=p.getTiempoE();
+                    }
+                }
+                if(cantPedidos!=0.0) {
+                    Double t = tiempoE / cantPedidos;
+                    tiempoPromedio = new BigDecimal(t).setScale(1, BigDecimal.ROUND_HALF_UP).doubleValue();
+
+                    dto.setCalificacion(tiempoPromedio);
+                    dtoList.add(dto);
+                }
+
+            }
+        }
+
+        Collections.sort(dtoList,Collections.reverseOrder());
+
+        List<RestaurantesMejorCaliDto> restaurantesFinal = new ArrayList<>();
+        Integer contador = 0;
+
+        for(RestaurantesMejorCaliDto re: dtoList){
+
+            if(contador > 9)
+                break;
+            else {
+                restaurantesFinal.add(re);
+                contador++;
+            }
+        }
+        return restaurantesFinal;
+
+    }
+
+    @Override
+    public List<RestaurantesMejorCaliDto> restaurantesMejorCaliCliente(){
+
+        List<RestaurantesMejorCaliDto> dtoList = new ArrayList<>();
+        List<RestauranteEntity> restaurantes = restauranteRepository.findByConfirmado(true);
+
+
+        for(RestauranteEntity r :restaurantes){
+            if(!r.getEmail().equals("deleteUserRest")) {
+                RestaurantesMejorCaliDto dto = new RestaurantesMejorCaliDto();
+                dto.setNombreRestaurante(r.getNombreRestaurante());
+
+                Double cali = obtenerCalificacionGlobal(r.getEmail());
+                    dto.setCalificacion(cali);
+                    dtoList.add(dto);
+
+            }
+        }
+        Collections.sort(dtoList,Collections.reverseOrder());
+
+        List<RestaurantesMejorCaliDto> restaurantesFinal = new ArrayList<>();
+        Integer contador = 0;
+
+        for(RestaurantesMejorCaliDto re: dtoList){
+
+            if(contador > 9)
+                break;
+            else {
+                restaurantesFinal.add(re);
+                contador++;
+            }
+        }
+        return restaurantesFinal;
+
+    }
+
+
+
+
+
+
 
 }
